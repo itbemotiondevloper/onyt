@@ -64,7 +64,7 @@ const OFFERINGS: Offering[] = [
     number: '06',
     title: 'BRAND STRATEGY & IDENTITY',
     category: 'Identity Systems',
-    href: '/services/website-development',
+    href: '/services/brand-identity',
     tagline: 'Category-defining market positioning, typographic systems, design tokens, and visual languages.',
     metric: 'Signature Identity',
   },
@@ -80,11 +80,11 @@ const OFFERINGS: Offering[] = [
   {
     id: '08',
     number: '08',
-    title: 'CREATIVE & ART DIRECTION',
-    category: 'Visual Storytelling',
-    href: '/services/content-strategy-creation',
-    tagline: 'Cinematic brand media, interactive 3D motion, and avant-garde editorial execution.',
-    metric: 'Award-Grade Motion',
+    title: 'DIGITAL ENGINEERING',
+    category: 'Flagship Platforms',
+    href: '/services/digital-engineering',
+    tagline: 'Sub-second web platforms, headless architectures, and interactive digital ecosystems.',
+    metric: '180ms TTFB Speed',
   },
   {
     id: '09',
@@ -130,12 +130,13 @@ export default function SolutionsRail() {
       const scale = 0.65 + 0.35 * Math.cos(rad);
       const opacity = Math.pow(Math.max(0, Math.cos(rad)), 2.2);
 
+      const isVisible = Math.abs(theta) <= 65;
       const isActive = Math.abs(d) < 0.45;
 
       el.style.visibility = 'visible';
       el.style.transform = `translate3d(-50%, calc(-50% + ${y}px), ${z}px) rotateX(${rotX}deg) scale(${scale})`;
       el.style.opacity = `${opacity}`;
-      el.style.pointerEvents = isActive ? 'auto' : 'none';
+      el.style.pointerEvents = isVisible ? 'auto' : 'none';
       el.style.zIndex = `${Math.round(100 - Math.abs(d) * 10)}`;
 
       if (isActive) {
@@ -240,7 +241,7 @@ export default function SolutionsRail() {
                   ref={(el) => { itemRefs.current[i] = el; }}
                   data-cursor
                   data-cursor-label="EXPLORE"
-                  className="absolute left-1/2 top-1/2 will-change-transform text-center whitespace-nowrap cursor-pointer transition-colors duration-300 group block focus:outline-none"
+                  className="absolute left-1/2 top-1/2 will-change-transform text-center whitespace-nowrap cursor-pointer transition-all duration-300 group block focus:outline-none"
                   style={{
                     transformOrigin: '50% 50%',
                     backfaceVisibility: 'hidden',
@@ -248,10 +249,13 @@ export default function SolutionsRail() {
                   }}
                 >
                   <span
-                    className="block font-extrabold tracking-[-0.03em] uppercase transition-colors duration-300 text-[var(--fg)] group-hover:text-[var(--ac)] group-data-[active=true]:text-[var(--fg)] text-[32px] sm:text-[50px] md:text-[64px] lg:text-[80px] leading-none"
+                    className="inline-flex items-center justify-center gap-2 sm:gap-3 font-extrabold tracking-[-0.03em] uppercase transition-all duration-300 text-[var(--fg)] group-hover:text-[var(--ac)] text-[32px] sm:text-[50px] md:text-[64px] lg:text-[80px] leading-none"
                     style={{ fontFamily: 'var(--d)' }}
                   >
-                    {svc.title}
+                    <span>{svc.title}</span>
+                    <span className="text-[0.45em] opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-[var(--ac)] inline-block">
+                      ↗
+                    </span>
                   </span>
                 </Link>
               );

@@ -55,6 +55,7 @@ export default function Footer() {
           </div>
           <div>
             <h4>Quick links</h4>
+            <Link href="/about">About Studio</Link>
             <Link href="/services">Services</Link>
             <Link href="/industries">Industries</Link>
             <Link href="/blogs">Blog &amp; Insights</Link>

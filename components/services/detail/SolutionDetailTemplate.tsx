@@ -3,66 +3,66 @@
 import React from 'react';
 import SmoothScrollProvider from '@/components/services/SmoothScrollProvider';
 import Nav from '@/components/Nav';
-import CustomCursor from '@/components/services/CustomCursor';
 import Footer from '@/components/Footer';
 
-import { getSolutionDetailData, SolutionDetailData } from './solutionData';
-import DetailHero from './DetailHero';
-import DetailWhyMatters from './DetailWhyMatters';
-import DetailBusinessNeeds from './DetailBusinessNeeds';
-import DetailProcessJourney from './DetailProcessJourney';
-import DetailWebsiteAnatomy from './DetailWebsiteAnatomy';
-import DetailProofResults from './DetailProofResults';
-import DetailFAQ from './DetailFAQ';
-import DetailFinalCTA from './DetailFinalCTA';
+import { getServiceDetailData, ServiceDetailData } from './serviceDetailData';
+import ServiceHero from './ServiceHero';
+import ServiceValue from './ServiceValue';
+import ServiceCapabilities from './ServiceCapabilities';
+import ServiceApproach from './ServiceApproach';
+import ServiceWork from './ServiceWork';
+import ServiceWhyOnyt from './ServiceWhyOnyt';
+import ServiceFAQ from './ServiceFAQ';
+import ServiceFinalCTA from './ServiceFinalCTA';
 
-interface SolutionDetailTemplateProps {
+export interface SolutionDetailTemplateProps {
   slug?: string;
-  overrideData?: Partial<SolutionDetailData>;
+  overrideData?: Partial<ServiceDetailData>;
 }
 
 export default function SolutionDetailTemplate({
-  slug = 'website-development',
+  slug = 'performance-marketing',
   overrideData,
 }: SolutionDetailTemplateProps) {
-  // Load structured data for this solution slug
-  const baseData = getSolutionDetailData(slug);
-  const data: SolutionDetailData = overrideData
+  // Load structured data for this service slug
+  const baseData = getServiceDetailData(slug);
+  const data: ServiceDetailData = overrideData
     ? { ...baseData, ...overrideData }
     : baseData;
 
   return (
     <SmoothScrollProvider>
-      {/* Custom Cursor — Desktop only */}
-      <CustomCursor />
-
       {/* Navigation */}
       <Nav />
 
-      <main id="main-content" className="bg-[var(--bg)] text-[var(--fg)] min-h-screen">
-        {/* 01 — HERO SECTION */}
-        <DetailHero data={data} />
+      <main
+        id="main-content"
+        className="relative w-full bg-[#070605] text-[#F2EDE6] overflow-x-hidden"
+        style={{ fontFamily: 'var(--b)' }}
+      >
+        {/* SECTION 01 — HERO */}
+        <ServiceHero data={data} />
 
-        {/* 02 — WHY IT MATTERS */}
-        <DetailWhyMatters data={data} />
+        {/* SECTION 02 — SERVICE OVERVIEW / VALUE */}
+        <ServiceValue data={data} />
 
-        {/* 03 — BUILT FOR DIFFERENT BUSINESS NEEDS (Interactive Showcase Stage) */}
-        <DetailBusinessNeeds data={data} />
+        {/* SECTION 03 — WHAT WE DO */}
+        <ServiceCapabilities data={data} />
 
-        {/* 04 — PROCESS / BUILD JOURNEY (Spatial Staircase Pathway) */}
-        <DetailProcessJourney data={data} />
+        {/* SECTION 04 — OUR APPROACH */}
+        <ServiceApproach data={data} />
 
-        {/* 05 — WHAT GOES INTO AN ONYT WEBSITE (Website Anatomy Breakdown) */}
-        <DetailWebsiteAnatomy data={data} />
+        {/* SECTION 05 — SELECTED WORK */}
+        <ServiceWork data={data} />
 
-        {/* 06 — PROOF & RESULTS (Asymmetrical Showcase) */}
-        <DetailProofResults data={data} />
+        {/* SECTION 06 — WHY ONYT */}
+        <ServiceWhyOnyt data={data} />
 
-        {/* 07 — FAQ (Minimal Accordion) */}
-        <DetailFAQ data={data} />
+        {/* SECTION 07 — FAQ */}
+        <ServiceFAQ data={data} />
 
-        {/* 08 — FINAL CTA */}
-        <DetailFinalCTA data={data} />
+        {/* SECTION 08 — FINAL CTA */}
+        <ServiceFinalCTA data={data} />
       </main>
 
       {/* Footer */}

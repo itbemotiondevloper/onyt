@@ -13,31 +13,67 @@ interface Capability {
 const CAPABILITIES: Capability[] = [
   {
     num: '01',
-    title: 'Performance Marketing',
-    desc: 'High-ROI acquisition funnels, paid media scale, and conversion engineering.',
-    tags: ['Paid Social', 'Google Ads 360', 'Technical SEO', 'Klaviyo CRM', 'CRO Funnels', 'Attribution'],
+    title: 'Digital Marketing',
+    desc: 'Data-driven marketing strategies that build visibility, attract the right audience, and drive measurable business growth.',
+    tags: [
+      'Social Media Marketing',
+      'Performance Marketing',
+      'Google & Meta Ads',
+      'Search Engine Optimisation (SEO)',
+      'Email & CRM Marketing',
+    ],
     href: '/services/performance-marketing',
   },
   {
     num: '02',
-    title: 'Brand & Identity',
-    desc: 'Distinctive visual language, identity systems, and category-defining positioning.',
-    tags: ['Brand Strategy', 'Logo Systems', 'Packaging', 'Motion Graphics', '3D Visuals', 'Design Systems'],
-    href: '/services/content-strategy-creation',
+    title: 'Branding',
+    desc: 'Building distinctive brand identities that communicate value, create recognition, and establish a strong market presence.',
+    tags: [
+      'Brand strategy & positioning',
+      'Logo & visual identity',
+      'Packaging design',
+      'Brand Communication',
+    ],
+    href: '/services/brand-identity',
   },
   {
     num: '03',
-    title: 'Websites & Digital Flagships',
-    desc: 'Immersive interactive experiences built for sub-second speeds and maximum conversion.',
-    tags: ['UI/UX Design', 'Next.js & React', 'Shopify Plus', 'Custom Webflow', 'Headless CMS', 'Speed 99+'],
+    title: 'Web Development',
+    desc: 'Creating high-performance digital experiences that strengthen your online presence and turn visitors into customers.',
+    tags: [
+      'Website Design & Development',
+      'UI/UX Design',
+      'E-commerce development',
+      'Custom web applications',
+      'Website maintenance',
+    ],
     href: '/services/website-development',
   },
   {
     num: '04',
-    title: 'Application Engineering',
-    desc: 'Enterprise software architectures, native mobile apps, and autonomous workflows.',
-    tags: ['iOS & Android', 'SaaS Platforms', 'Analytics Dashboards', 'REST & GraphQL', 'AI Automations'],
-    href: '/services/application-development',
+    title: 'Scaling',
+    desc: 'Optimising every stage of the customer journey to improve conversions, maximise performance, and accelerate sustainable growth.',
+    tags: [
+      'Conversion Rate Optimisation (CRO)',
+      'Landing Page Optimisation',
+      'Funnel Development',
+      'Performance Analytics',
+    ],
+    href: '/services/performance-marketing',
+  },
+  {
+    num: '05',
+    title: 'Cyber security',
+    desc: 'Protecting your digital infrastructure, business data, and online assets through proactive security solutions.',
+    tags: [
+      'Website Security Audits',
+      'Vulnerability Assessment',
+      'Penetration Testing',
+      'Data & Infrastructure Protection',
+      'Security Monitoring',
+      'Risk Management',
+    ],
+    href: '/services',
   },
 ];
 
@@ -45,7 +81,7 @@ export default function Capabilities() {
   return (
     <section className="caps-sec" id="capabilities">
       <div className="rv">
-        <h2>Engineered for compound growth & category leadership.</h2>
+        <h2>Engineered for compound growth &amp; category leadership.</h2>
       </div>
 
       <div className="caps-list">
@@ -79,57 +115,53 @@ export default function Capabilities() {
         ))}
       </div>
 
-      {/* Compact Studio Telemetry & Impact Strip */}
+      {/* Studio Telemetry & Impact Strip */}
       <div className="caps-strip">
         <div className="caps-strip-top">
           <div className="strip-live-badge">
             <span className="live-ping-dot"></span>
-            <span>Live Studio Telemetry & Global Deployments</span>
+            <span>Clientele ranging internationally</span>
           </div>
           <div className="strip-status">
-            <span>Sprint 26 Active</span>
-            <span className="strip-divider">/</span>
-            <span>100% In-House</span>
-            <span className="strip-divider">/</span>
-            <span className="status-live-text">All Systems Operational</span>
+            <span>India · UAE · UK · USA · Norway · Greece · Australia · Canada · Bahrain</span>
           </div>
         </div>
 
         <div className="caps-strip-grid">
           <div className="strip-col">
             <div className="strip-stat-row">
-              <span className="strip-val">14+</span>
-              <span className="strip-pill">EMEA · APAC · US</span>
+              <span className="strip-val">₹1,500 Cr+</span>
+              <span className="strip-pill pill-accent">Impact</span>
             </div>
-            <div className="strip-label">Global Markets Active</div>
-            <div className="strip-sub">Sub-100ms first paint worldwide</div>
+            <div className="strip-label">Revenue generated for clients</div>
+            <div className="strip-sub">Compounding commercial returns</div>
           </div>
 
           <div className="strip-col">
             <div className="strip-stat-row">
-              <span className="strip-val">&lt; 14d</span>
-              <span className="strip-pill pill-accent">Guaranteed</span>
+              <span className="strip-val">4.5 / 5</span>
+              <span className="strip-pill pill-green">Verified</span>
             </div>
-            <div className="strip-label">Concept to Production</div>
-            <div className="strip-sub">High-tempo sprints, zero agency fluff</div>
+            <div className="strip-label">Reviews on Internshala</div>
+            <div className="strip-sub">Client &amp; team satisfaction</div>
           </div>
 
           <div className="strip-col">
             <div className="strip-stat-row">
-              <span className="strip-val">99.98%</span>
-              <span className="strip-pill pill-green">SLA Uptime</span>
+              <span className="strip-val">25+</span>
+              <span className="strip-pill">In-House</span>
             </div>
-            <div className="strip-label">Production SLA Uptime</div>
-            <div className="strip-sub">Zero-downtime automated CI/CD</div>
+            <div className="strip-label">Multidisciplinary team members</div>
+            <div className="strip-sub">Strategists, designers &amp; engineers</div>
           </div>
 
           <div className="strip-col">
             <div className="strip-stat-row">
-              <span className="strip-val">99+</span>
-              <span className="strip-pill pill-green">CWV Score</span>
+              <span className="strip-val">300+</span>
+              <span className="strip-pill pill-green">Delivered</span>
             </div>
-            <div className="strip-label">Lighthouse Performance</div>
-            <div className="strip-sub">Sub-second LCP &amp; 0ms layout shift</div>
+            <div className="strip-label">Brand flagships worked on</div>
+            <div className="strip-sub">Across 9+ global markets</div>
           </div>
         </div>
       </div>

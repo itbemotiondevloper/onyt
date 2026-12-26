@@ -1,6 +1,6 @@
 import React from 'react';
 import SolutionDetailTemplate from '@/components/services/detail/SolutionDetailTemplate';
-import { getSolutionDetailData } from '@/components/services/detail/solutionData';
+import { getServiceDetailData } from '@/components/services/detail/serviceDetailData';
 import { Metadata } from 'next';
 import { generateSeoMetadata } from '@/lib/seo';
 
@@ -10,16 +10,16 @@ interface RouteProps {
 
 export async function generateMetadata({ params }: RouteProps): Promise<Metadata> {
   const { slug } = await params;
-  const data = getSolutionDetailData(slug);
+  const data = getServiceDetailData(slug);
 
-  const cleanTitle = data.heroTitleLines ? data.heroTitleLines.join(' ') : 'Website Development';
+  const cleanTitle = data.title || 'Performance Marketing';
 
   return await generateSeoMetadata('Solution', slug, {
     title: `${cleanTitle} | ONYT Studio`,
-    description: data.intro,
+    description: data.subcopy,
     openGraph: {
       title: `${cleanTitle} | ONYT Studio`,
-      description: data.intro,
+      description: data.subcopy,
       type: 'website',
     },
   });
@@ -27,16 +27,18 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
 
 export async function generateStaticParams() {
   return [
+    { slug: 'performance-marketing' },
+    { slug: 'brand-identity' },
+    { slug: 'digital-engineering' },
     { slug: 'website-development' },
     { slug: 'search-engine-optimization' },
     { slug: 'content-strategy-creation' },
-    { slug: 'performance-marketing' },
     { slug: 'custom-technology-development' },
   ];
 }
 
 export default async function Page({ params }: RouteProps) {
   const resolvedParams = await params;
-  const slug = resolvedParams?.slug || 'website-development';
+  const slug = resolvedParams?.slug || 'performance-marketing';
   return <SolutionDetailTemplate slug={slug} />;
 }

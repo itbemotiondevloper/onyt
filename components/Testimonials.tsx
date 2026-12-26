@@ -15,36 +15,36 @@ interface Testimonial {
 const TESTIMONIALS: Testimonial[] = [
   {
     num: '01',
-    company: 'Aura Lifestyle',
-    industry: 'D2C & Performance',
+    company: 'Surat Brand Partner',
+    industry: 'Brand & Marketing',
     quote:
-      'ONYT completely restructured our acquisition engine. In just 90 days, our blended ROAS scaled from 1.8x to 4.2x while customer acquisition cost dropped by 38%. They treat every rupee of growth capital like it is their own.',
-    author: 'Aarav Mehta',
-    role: 'Founder & CEO',
-    metricNum: '4.2x',
-    metricLabel: 'Blended ROAS',
+      'Astronuts creative lab is one of only marketing agency in surat who truly works on your brand and provide tailored solution. Krupa Dalal has a unique perspective that can give your brand a needed x-factor. They provide all the services at one place including brand creation, brand guidelines, social media marketing, performance marketing and strategies.',
+    author: 'Mayank Thakkar',
+    role: '5 ★ Google Review',
+    metricNum: '5.0 ★',
+    metricLabel: 'Highly Recommended',
   },
   {
     num: '02',
-    company: 'Verve Technologies',
-    industry: 'Brand & Digital Flagship',
+    company: 'Growth Partner',
+    industry: 'Digital Strategy',
     quote:
-      'The brand overhaul and high-speed digital flagship ONYT created elevated our brand from a boutique player to a category authority. Conversion rate jumped 3.4x in our very first month post-launch.',
-    author: 'Elena Rostova',
-    role: 'Chief Marketing Officer',
-    metricNum: '3.4x',
-    metricLabel: 'Conversion Lift',
+      'We had pleasure working with Astronuts. The founder Krupa Dalal and team is highly professional, data driven and proactive in identifying growth opportunities. We highly recommend Astronuts — reliable and result oriented digital marketing partner!',
+    author: 'Jaya Pahlajani',
+    role: '5 ★ Google Review',
+    metricNum: '5.0 ★',
+    metricLabel: 'Data-Driven ROI',
   },
   {
     num: '03',
-    company: 'Kinetix Cloud',
-    industry: 'Application Engineering',
+    company: 'Creative Partner',
+    industry: 'Social & Brand',
     quote:
-      'Architecting our enterprise multi-tenant dashboard and native apps with ONYT was effortless. Their engineers achieved sub-second latency and an intuitive interface that enterprise clients genuinely praise.',
-    author: 'Devraj Kapoor',
-    role: 'VP of Product',
-    metricNum: '99.99%',
-    metricLabel: 'Platform Uptime',
+      'Krupa and her team are excellent at what they do. They provide great support in crafting effective digital marketing strategies and building strong brands. Highly recommend their services!',
+    author: 'Shriya Beats',
+    role: '5 ★ Google Review',
+    metricNum: '5.0 ★',
+    metricLabel: 'Verified Client',
   },
 ];
 
@@ -55,7 +55,7 @@ export default function Testimonials() {
         <div>
           <h2>What our partners say.</h2>
         </div>
-        <p>Direct perspectives from founders, CMOs, and product leaders who build and scale with ONYT.</p>
+        <p>Verified reviews from founders, brands, and partners who build and scale with us.</p>
       </div>
 
       <div className="ts-deck">
@@ -76,7 +76,7 @@ export default function Testimonials() {
             <div className="ts-item-foot">
               <div className="ts-author">
                 <h4>{t.author}</h4>
-                <p>{t.role} · <span>{t.company}</span></p>
+                <p>{t.role}</p>
               </div>
               <div className="ts-kpi">
                 <span className="ts-kpi-val">{t.metricNum}</span>
@@ -89,20 +89,20 @@ export default function Testimonials() {
 
       <div className="ts-bar rv">
         <div className="ts-bar-cell">
-          <b>4.9 / 5.0</b>
-          <span>Client Satisfaction</span>
+          <b>₹1,500 Cr+</b>
+          <span>Revenue Generated</span>
         </div>
         <div className="ts-bar-cell">
-          <b>98%</b>
-          <span>Annual Retention</span>
+          <b>4.5 / 5</b>
+          <span>Reviews on Internshala</span>
         </div>
         <div className="ts-bar-cell">
-          <b>₹35Cr+</b>
-          <span>Growth Ad Spend Managed</span>
+          <b>25+</b>
+          <span>Combined Team Members</span>
         </div>
         <div className="ts-bar-cell">
-          <b>120+</b>
-          <span>Brands &amp; Flagships Launched</span>
+          <b>300+</b>
+          <span>Brand Flagships Worked On</span>
         </div>
       </div>
     </section>

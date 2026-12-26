@@ -9,6 +9,7 @@ import { Sun, Moon } from 'lucide-react';
 const NAV_ITEMS = [
   { label: 'Services', href: '/services', match: (p: string) => p.startsWith('/services') },
   { label: 'Industries', href: '/industries', match: (p: string) => p.startsWith('/industries') },
+  { label: 'About', href: '/about', match: (p: string) => p.startsWith('/about') },
   { label: 'Blog', href: '/blogs', match: (p: string) => p.startsWith('/blog') || p.startsWith('/resources') },
   { label: 'Contact', href: '/contact', match: (p: string) => p.startsWith('/contact') },
 ];

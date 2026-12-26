@@ -73,7 +73,7 @@ export function initMotion(): () => void {
   var mq = document.getElementById('mq');
   if (mq && !mq.dataset.ready) {
     mq.dataset.ready = '1';
-    var it = ['Performance Marketing', 'Branding', 'Website Development', 'Application Development'], h = '';
+    var it = ['Digital Marketing', 'Branding', 'Web Development', 'Scaling & CRO', 'Cyber Security'], h = '';
     for (var i = 0; i < 4; i++) it.forEach(function(t) { h += '<span>' + t + '</span><b>✦</b>'; });
     mq.innerHTML = h;
   }
@@ -359,9 +359,10 @@ export function initMotion(): () => void {
   var rs2 = document.querySelectorAll('#rot span'), ix = document.querySelectorAll('#idx li'), cur = 0;
   function rot() {
     if (!rs2.length) return;
-    rs2.forEach(function(s, i) { s.className = i === cur ? 'on' : (i === (cur + 3) % 4 ? 'out' : ''); });
+    var total = rs2.length;
+    rs2.forEach(function(s, i) { s.className = i === cur ? 'on' : (i === (cur + total - 1) % total ? 'out' : ''); });
     ix.forEach(function(l, i) { l.className = i === cur ? 'on' : ''; });
-    cur = (cur + 1) % 4;
+    cur = (cur + 1) % total;
   }
   rot();
   var rotInterval = setInterval(rot, 2400);
