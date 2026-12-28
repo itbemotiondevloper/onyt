@@ -1,148 +1,77 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { ServiceDetailData } from './serviceDetailData';
 
-interface ServiceFinalCTAProps {
-  data: ServiceDetailData;
-}
-
-export default function ServiceFinalCTA({ data }: ServiceFinalCTAProps) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const headlineRef = useRef<HTMLHeadingElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    let ctx: any = null;
-    let isMounted = true;
-
-    const initAnimation = async () => {
-      if (typeof window === 'undefined') return;
-      if (window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) return;
-
-      const gsapModule = await import('gsap');
-      const stModule = await import('gsap/ScrollTrigger');
-      const gsap = gsapModule.gsap || gsapModule.default || gsapModule;
-      const ScrollTrigger = stModule.ScrollTrigger || stModule.default;
-
-      if (!gsap || !ScrollTrigger) return;
-      try {
-        gsap.registerPlugin(ScrollTrigger);
-      } catch {}
-
-      if (!isMounted || !sectionRef.current) return;
-
-      ctx = gsap.context(() => {
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top 75%',
-            toggleActions: 'play none none reverse',
-          },
-        });
-
-        if (headlineRef.current) {
-          tl.fromTo(
-            headlineRef.current.children,
-            { opacity: 0, y: 50 },
-            { opacity: 1, y: 0, duration: 0.9, stagger: 0.15, ease: 'power4.out' }
-          );
-        }
-
-        if (contentRef.current) {
-          tl.fromTo(
-            contentRef.current.children,
-            { opacity: 0, y: 25 },
-            { opacity: 1, y: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out' },
-            0.4
-          );
-        }
-      }, sectionRef);
-    };
-
-    initAnimation();
-
-    return () => {
-      isMounted = false;
-      if (ctx) ctx.revert();
-    };
-  }, []);
-
+export default function ServiceFinalCTA({ data }: { data: ServiceDetailData }) {
   return (
     <section
-      ref={sectionRef}
-      id="service-final-cta"
-      className="relative w-full h-[100svh] min-h-[640px] max-h-[1050px] flex flex-col justify-center items-center text-center px-6 sm:px-10 lg:px-16 border-b border-white/[0.08] overflow-hidden bg-[#070605]"
-      aria-label="Start a Project CTA"
+      id="next"
+      className="relative w-full py-20 sm:py-24 px-6 sm:px-10 lg:px-16 bg-[#070605]"
     >
-      {/* Radiant Ambient Core Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[550px] bg-[#FF4D00]/[0.05] blur-[180px] rounded-full pointer-events-none z-0" />
-
-      {/* SVG Subtle Horizon Curve Arc */}
-      <div className="absolute bottom-0 inset-x-0 w-full h-[140px] pointer-events-none z-0">
-        <svg
-          viewBox="0 0 1440 140"
-          className="w-full h-full object-cover"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="none"
-        >
-          <path
-            d="M 0 140 C 450 30 990 30 1440 140"
-            stroke="url(#finalCtaHorizon)"
-            strokeWidth="2"
-            fill="none"
-          />
-          <defs>
-            <linearGradient id="finalCtaHorizon" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#FF4D00" stopOpacity="0.05" />
-              <stop offset="50%" stopColor="#FF4D00" stopOpacity="0.65" />
-              <stop offset="100%" stopColor="#FF4D00" stopOpacity="0.05" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-
-      <div className="max-w-[1200px] w-full mx-auto relative z-10 flex flex-col items-center justify-center my-auto">
-        
-        {/* Tiny Metadata Kicker */}
-        <div className="font-mono text-xs uppercase tracking-widest text-[#FF4D00] font-semibold mb-6 flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D00] animate-ping" />
-          <span>INITIATE PARTNERSHIP</span>
-        </div>
-
-        {/* =========================================================================
-            MASSIVE DOMINANT FULL-SCREEN CLOSING HEADLINE
-            ========================================================================= */}
-        <h2
-          ref={headlineRef}
-          className="font-display text-[8.5vw] sm:text-[7.5vw] lg:text-[6vw] xl:text-[6.8rem] font-bold tracking-tight text-[#F2EDE6] uppercase leading-[0.88] select-none text-center mb-8"
-          style={{ fontFamily: 'var(--d)' }}
-        >
-          <span className="block">{data.ctaTitleWhite}</span>
-          <span className="block text-[#FF4D00]">{data.ctaTitleOrange}</span>
-        </h2>
-
-        {/* Supporting Narrative & Prominent Magnetic Action Button */}
-        <div ref={contentRef} className="flex flex-col items-center space-y-8 max-w-xl mx-auto">
-          <p
-            className="font-body text-base sm:text-lg lg:text-xl text-white/75 leading-relaxed font-light"
-            style={{ fontFamily: 'var(--b)' }}
+      <div className="max-w-[1440px] mx-auto space-y-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-6">
+          <h2
+            className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#F2EDE6] uppercase leading-none"
+            style={{ fontFamily: 'var(--d)' }}
           >
-            {data.ctaSubcopy}
-          </p>
-
+            Keep exploring.
+          </h2>
           <Link
             href="/contact"
-            className="group inline-flex items-center gap-3 px-8 sm:px-10 py-4 sm:py-5 rounded-full bg-[#FF4D00] hover:bg-[#FF6002] text-white font-mono text-xs sm:text-sm uppercase tracking-widest font-bold transition-all duration-300 shadow-[0_0_35px_rgba(255,77,0,0.4)] hover:shadow-[0_0_50px_rgba(255,77,0,0.65)] active:scale-[0.98]"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FF4D00] hover:bg-[#FF6002] text-white font-mono text-xs uppercase tracking-wider font-bold transition-all shadow-[0_0_24px_rgba(255,77,0,0.35)]"
           >
-            <span>{data.ctaButtonText || 'START A PROJECT'}</span>
-            <ArrowUpRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            <span>Discuss your project</span>
+            <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
 
+        {/* Full-Width Next Service Banner Card with Giant Watermark + Custom Funnel SVG */}
+        <Link
+          href={data.nextService.href}
+          className="group relative rounded-3xl border border-white/15 bg-[#0c0a08] hover:border-[#FF4D00]/60 transition-all duration-300 p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center overflow-hidden"
+        >
+          <span
+            aria-hidden="true"
+            className="hidden lg:block absolute left-8 top-1/2 -translate-y-1/2 font-display text-[11rem] font-extrabold leading-none select-none pointer-events-none"
+            style={{
+              fontFamily: 'var(--d)',
+              color: 'transparent',
+              WebkitTextStroke: '1px rgba(255,77,0,0.18)',
+            }}
+          >
+            →
+          </span>
+
+          <div className="lg:col-span-7 lg:pl-28 relative z-10 space-y-3">
+            <span className="font-mono text-xs uppercase tracking-widest text-[#FF4D00] font-semibold block">
+              NEXT SERVICE ~&gt;
+            </span>
+            <h3
+              className="font-display text-3xl sm:text-5xl font-bold text-[#F2EDE6] uppercase tracking-tight group-hover:text-white transition-colors"
+              style={{ fontFamily: 'var(--d)' }}
+            >
+              {data.nextService.title}
+            </h3>
+            <p className="font-body text-base text-white/65" style={{ fontFamily: 'var(--b)' }}>
+              {data.nextService.subtitle}
+            </p>
+          </div>
+
+          {/* Right Custom Conversion Funnel SVG Illustration */}
+          <div className="lg:col-span-5 relative z-10 flex items-center justify-end">
+            <svg viewBox="0 0 320 130" className="w-full max-w-[320px] h-auto" fill="none">
+              <rect x="10" y="14" width="300" height="102" rx="16" fill="#120e0c" stroke="rgba(255,255,255,0.1)" />
+              <path d="M 60 32 L 260 32 L 200 72 L 200 102 L 120 102 L 120 72 Z" fill="rgba(255,77,0,0.1)" stroke="#FF4D00" strokeWidth="1.8" />
+              <circle cx="110" cy="48" r="4" fill="#F2EDE6" />
+              <circle cx="160" cy="52" r="4" fill="#FF4D00" />
+              <circle cx="205" cy="46" r="4" fill="#F2EDE6" />
+              <circle cx="160" cy="86" r="6" fill="#FF4D00" />
+            </svg>
+          </div>
+        </Link>
       </div>
     </section>
   );

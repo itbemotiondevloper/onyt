@@ -23,7 +23,7 @@ export default function BlogListPage() {
       <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)] transition-colors duration-300 flex flex-col justify-between selection:bg-[var(--ac)] selection:text-white">
         <div>
           <Nav />
-          <main className="pt-24 sm:pt-28 md:pt-32">
+          <main className="pt-20 sm:pt-24">
             <BlogHero 
               selectedCategory={selectedCategory} 
               onSelectCategory={setSelectedCategory}

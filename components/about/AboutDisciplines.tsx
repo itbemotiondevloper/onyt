@@ -586,15 +586,8 @@ export default function AboutDisciplines() {
                   </g>
                 </g>
 
-                {/* 5. Central Hub with ONYT Kinetic Lightning Bolt */}
-                <g
-                  style={{
-                    transform: `rotate(${activeSector * 24}deg)`,
-                    transformOrigin: '250px 250px',
-                    transition: 'transform 0.65s cubic-bezier(0.16, 1, 0.3, 1)',
-                  }}
-                  className="pointer-events-none"
-                >
+                {/* 5. Central Hub with Straight ONYT Logo */}
+                <g className="pointer-events-none">
                   {/* Hub Background Disc */}
                   <circle
                     cx="250"
@@ -615,14 +608,15 @@ export default function AboutDisciplines() {
                     strokeWidth="1"
                   />
 
-                  {/* Centered Kinetic Lightning Bolt Symbol */}
-                  <g transform="translate(250, 250)">
-                    <path
-                      d="M 1 -14 L -6 0 H 0 L -3 14 L 6 -1 H 0 Z"
-                      fill="#FFFFFF"
-                      className="drop-shadow-[0_2px_8px_rgba(255,255,255,0.3)]"
-                    />
-                  </g>
+                  {/* Straight Centered ONYT Favicon Mark */}
+                  <image
+                    href="/ONYT-06.png"
+                    x="230"
+                    y="230"
+                    width="40"
+                    height="40"
+                    preserveAspectRatio="xMidYMid meet"
+                  />
                 </g>
               </svg>
             </div>

@@ -31,8 +31,8 @@ export default function Home() {
       <main>
         <Hero />
         <Marquee />
-        <About />
         <Expand />
+        <About />
         <Services />
         <Work />
         <Process />

@@ -123,58 +123,23 @@ export default function ContinuousKineticLine() {
           y: heroTop + (710 / 760) * heroH,
         });
 
-        // ── B. THROUGH EXPLORER (Wide, graceful, elliptical undulating waves) ──
+        // ── B. THROUGH EXPLORER (Graceful outer-margin wave that stays clear of cards & headings) ──
         if (explorerEl) {
           const expRect = explorerEl.getBoundingClientRect();
           const expTop = expRect.top + window.scrollY - mainTop;
           const expH = expRect.height;
 
-          // Smooth elliptical transition from hero across ticker area
           waypoints.push({
-            x: heroLeft + heroW * (isMobile ? 0.35 : 0.42),
-            y: expTop + expH * 0.04,
+            x: heroLeft + heroW * (isMobile ? 0.14 : 0.04),
+            y: expTop + expH * 0.25,
           });
-
-          // Wave 1: Wide elliptical crest to the right margin
           waypoints.push({
-            x: heroLeft + heroW * (isMobile ? 0.85 : 0.82),
-            y: expTop + expH * 0.16,
+            x: heroLeft + heroW * (isMobile ? 0.06 : 0.025),
+            y: expTop + expH * 0.62,
           });
-
-          // Wave 2: Sweeping down the right side in a smooth curve
           waypoints.push({
-            x: heroLeft + heroW * (isMobile ? 0.80 : 0.78),
-            y: expTop + expH * 0.32,
-          });
-
-          // Wave 3: Wide diagonal sweep across negative space beneath center cards
-          waypoints.push({
-            x: heroLeft + heroW * 0.50,
-            y: expTop + expH * 0.46,
-          });
-
-          // Wave 4: Wide elliptical crest to the left margin
-          waypoints.push({
-            x: heroLeft + heroW * (isMobile ? 0.15 : 0.18),
-            y: expTop + expH * 0.60,
-          });
-
-          // Wave 5: Sweeping down the left side
-          waypoints.push({
-            x: heroLeft + heroW * (isMobile ? 0.20 : 0.22),
-            y: expTop + expH * 0.74,
-          });
-
-          // Wave 6: Wide elliptical sweep back across to center-right
-          waypoints.push({
-            x: heroLeft + heroW * (isMobile ? 0.75 : 0.72),
-            y: expTop + expH * 0.88,
-          });
-
-          // Approach to Growth Process
-          waypoints.push({
-            x: heroLeft + heroW * (isMobile ? 0.35 : 0.28),
-            y: expTop + expH * 0.98,
+            x: heroLeft + heroW * (isMobile ? 0.10 : 0.045),
+            y: expTop + expH * 0.94,
           });
         }
 
@@ -197,8 +162,8 @@ export default function ContinuousKineticLine() {
             const s2 = { x: s2R.left + s2R.width / 2 + window.scrollX - mainLeft, y: s2R.top + s2R.height / 2 + window.scrollY - mainTop };
             const s3 = { x: s3R.left + s3R.width / 2 + window.scrollX - mainLeft, y: s3R.top + s3R.height / 2 + window.scrollY - mainTop };
 
-            // Lead-in to Stage 01
-            waypoints.push({ x: s1.x - 70, y: s1.y + 35 });
+            // Smooth horizontal lead-in just left of Stage 01 (below the heading)
+            waypoints.push({ x: Math.max(mainLeft + 20, s1.x - 75), y: s1.y + 18 });
 
             // Stage 01 Badge
             s1WaypointIdx = waypoints.length;
@@ -213,14 +178,11 @@ export default function ContinuousKineticLine() {
               s3WaypointIdx = waypoints.length;
               waypoints.push({ x: s3.x, y: s3.y });
             } else {
-              // Exact undulating wave: smooth crest between 01 and 02
-              waypoints.push({ x: s1.x + (s2.x - s1.x) * 0.5, y: s1.y + 22 });
-              // Stage 02 Apex
+              // Balanced undulating wave matching the Process arc (01 -> bowl -> 02 apex -> bowl -> 03)
+              waypoints.push({ x: s1.x + (s2.x - s1.x) * 0.5, y: s1.y + 14 });
               s2WaypointIdx = waypoints.length;
               waypoints.push({ x: s2.x, y: s2.y });
-              // Smooth trough between 02 and 03
-              waypoints.push({ x: s2.x + (s3.x - s2.x) * 0.5, y: s3.y + 22 });
-              // Stage 03 Endpoint
+              waypoints.push({ x: s2.x + (s3.x - s2.x) * 0.5, y: s3.y + 14 });
               s3WaypointIdx = waypoints.length;
               waypoints.push({ x: s3.x, y: s3.y });
             }
@@ -395,8 +357,8 @@ export default function ContinuousKineticLine() {
           } else if (i === waypoints.length - 1) {
             scrollMilestones.push(maxScroll);
           } else {
-            // Point i is placed around 45% down the viewport (user's active focus area)
-            const idealScroll = waypoints[i].y - vh * 0.45;
+            // Point i activates when it reaches 68% down the viewport so the line leads naturally without lagging
+            const idealScroll = mainTop + waypoints[i].y - vh * 0.68;
             const clamped = Math.max(
               scrollMilestones[i - 1] + 25,
               Math.min(maxScroll - 15 * (waypoints.length - 1 - i), idealScroll)

@@ -1,30 +1,55 @@
-export interface ServiceMetric {
-  value: string;
-  label: string;
+export interface ServiceProblemItem {
+  num: string;
+  problem: string;
+  answer: string;
 }
 
-export interface ServiceCapability {
-  number: string;
+export interface ServiceBuildOption {
+  num: string;
+  title: string;
+  tagline: string;
+  noteLabel: string;
+  noteText: string;
+  included: string[];
+}
+
+export interface ServiceApproachIdea {
+  num: string;
   title: string;
   description: string;
-  link?: string;
 }
 
-export interface ServiceProcessStep {
-  number: string;
+export interface ServiceCompareRow {
+  num: string;
+  criterion: string;
+  col1: string;
+  col2: string;
+  col3: string;
+}
+
+export interface ServiceDeliverable {
+  num: string;
   title: string;
   description: string;
 }
 
-export interface ServiceProject {
-  title: string;
-  category: string;
-  image: string;
-  link?: string;
+export interface ServicePricingTier {
+  num: string;
+  name: string;
+  recommended?: boolean;
+  subtitle: string;
+  description: string;
 }
 
-export interface ServiceDifferentiator {
-  icon: 'lightning' | 'target' | 'diamond';
+export interface ServiceProcessStage {
+  num: string;
+  title: string;
+  description: string;
+  deliverables: string[];
+}
+
+export interface ServiceStandard {
+  num: string;
   title: string;
   description: string;
 }
@@ -38,634 +63,548 @@ export interface ServiceDetailData {
   slug: string;
   title: string;
   breadcrumb: string;
+  heroTitleLine1: string;
+  heroTitleLine2: string;
   subcopy: string;
   tags: string[];
 
-  // Section 02 - Value / Overview
-  valueHeadingWhite: string;
-  valueHeadingOrange: string;
-  valueParagraph: string;
-  metrics: ServiceMetric[];
+  // 01 Overview: Where it starts (Problems -> Answers)
+  overviewTitle: string;
+  overviewSubtitle: string;
+  overviewIntro: string;
+  problems: ServiceProblemItem[];
 
-  // Section 03 - What We Do
-  capabilitiesTitle: string;
-  capabilities: ServiceCapability[];
+  // 02 What We Build (3 Detailed Options)
+  buildTitle: string;
+  buildSubtitle: string;
+  builds: ServiceBuildOption[];
 
-  // Section 04 - Our Approach
+  // 03 Approach (3 Guiding Ideas)
   approachTitle: string;
-  approachSteps: ServiceProcessStep[];
+  approachSubtitle: string;
+  approachIdeas: ServiceApproachIdea[];
 
-  // Section 05 - Selected Work
-  workTitle: string;
-  projects: ServiceProject[];
+  // 04 Compare (Which fits you?)
+  compareTitle: string;
+  compareSubtitle: string;
+  compareHeaders: [string, string, string];
+  compareRows: ServiceCompareRow[];
 
-  // Section 06 - Why ONYT
-  whyTitle: string;
-  differentiators: ServiceDifferentiator[];
+  // 05 Deliverables (What you get)
+  deliverablesTitle: string;
+  deliverablesSubtitle: string;
+  deliverables: ServiceDeliverable[];
 
-  // Section 07 - FAQ
+  // 06 Pricing (Pricing that fits)
+  pricingTitle: string;
+  pricingSubtitle: string;
+  pricingTiers: ServicePricingTier[];
+
+  // 07 Process (Discover, Plan, Build, Evolve)
+  processTitle: string;
+  processStages: ServiceProcessStage[];
+
+  // 08 Standards (Built in, not bolted on)
+  standardsTitle: string;
+  standardsSubtitle: string;
+  standards: ServiceStandard[];
+
+  // 09 FAQs
   faqTitle: string;
+  faqSubtitle: string;
   faqs: ServiceFAQ[];
 
-  // Section 08 - Final CTA
-  ctaTitleWhite: string;
-  ctaTitleOrange: string;
-  ctaSubcopy: string;
-  ctaButtonText: string;
+  // 10 Next Service
+  nextService: {
+    title: string;
+    subtitle: string;
+    href: string;
+  };
 }
 
+const DEFAULT_PRICING: ServicePricingTier[] = [
+  {
+    num: '01',
+    name: 'Focused',
+    subtitle: 'A clear, well-defined first release',
+    description: 'Ideal when you have a specific scope, tight timeline, and want a high-impact launch without bloat.',
+  },
+  {
+    num: '02',
+    name: 'Growth',
+    recommended: true,
+    subtitle: 'A complete product with room to grow',
+    description: 'Our most common partnership — full strategy, design, build, analytics, and conversion foundations.',
+  },
+  {
+    num: '03',
+    name: 'Advanced',
+    subtitle: 'Larger or more complex builds',
+    description: 'Built for multi-region systems, custom integrations, marketplaces, or ongoing dedicated teams.',
+  },
+];
+
+const DEFAULT_PROCESS: ServiceProcessStage[] = [
+  {
+    num: '01',
+    title: 'Discover',
+    description: 'We dig into your business goals, customer behaviour, and current bottlenecks before proposing a solution.',
+    deliverables: ['Audit & Forensics', 'Goal Alignment', 'Scope Recommendation'],
+  },
+  {
+    num: '02',
+    title: 'Plan',
+    description: 'We map the architecture, user journeys, messaging, and sprint milestones so there are zero surprises.',
+    deliverables: ['System Architecture', 'UX Wireframes', 'Sprint Roadmap'],
+  },
+  {
+    num: '03',
+    title: 'Build',
+    description: 'Weekly working releases you can test in real time, engineered for speed, clarity, and reliability.',
+    deliverables: ['Production Build', 'Integrations & Tracking', 'QA Testing'],
+  },
+  {
+    num: '04',
+    title: 'Evolve',
+    description: 'Post-launch measurement, conversion experiments, and steady improvements driven by real user data.',
+    deliverables: ['Live Telemetry', 'CRO Iterations', 'Ongoing Support'],
+  },
+];
+
 export const SERVICES_DETAIL_DATA: Record<string, ServiceDetailData> = {
-  'performance-marketing': {
-    slug: 'performance-marketing',
-    title: 'PERFORMANCE MARKETING',
-    breadcrumb: 'SERVICES / PERFORMANCE MARKETING',
-    subcopy: 'Turn attention into measurable growth through data, creativity and continuous optimization.',
-    tags: ['STRATEGY', 'CAMPAIGNS', 'OPTIMIZATION', 'GROWTH'],
-
-    // Section 02 - Value
-    valueHeadingWhite: 'GROWTH THAT',
-    valueHeadingOrange: 'COMPOUNDS.',
-    valueParagraph: 'We combine data, creativity and channel expertise to drive the right attention, the right actions and real business results.',
-    metrics: [
-      { value: '3.4×', label: 'HIGHER ROAS' },
-      { value: '62%', label: 'LOWER CAC' },
-      { value: '2.8×', label: 'REVENUE GROWTH' },
-      { value: '150+', label: 'CAMPAIGNS RUN' },
-    ],
-
-    // Section 03 - What We Do
-    capabilitiesTitle: 'WHAT WE DO.',
-    capabilities: [
-      {
-        number: '01',
-        title: 'Strategy & Planning',
-        description: 'Data-led strategy to identify opportunities and scale with clarity.',
-        link: '/contact',
-      },
-      {
-        number: '02',
-        title: 'Paid Media',
-        description: 'Precision targeting across Meta, Google, TikTok, and LinkedIn to acquire high-LTV customers.',
-        link: '/contact',
-      },
-      {
-        number: '03',
-        title: 'Creative Production',
-        description: 'High-converting video, motion, and static creative engineered for immediate hook and retention.',
-        link: '/contact',
-      },
-      {
-        number: '04',
-        title: 'Measurement & Optimization',
-        description: 'Predictive attribution modeling, continuous A/B testing, and full-funnel conversion rate optimization.',
-        link: '/contact',
-      },
-    ],
-
-    // Section 04 - Our Approach
-    approachTitle: 'OUR APPROACH.',
-    approachSteps: [
-      {
-        number: '01',
-        title: 'DISCOVER',
-        description: 'Understand your goals, audience and market.',
-      },
-      {
-        number: '02',
-        title: 'BUILD',
-        description: 'Craft strategy, creatives and campaigns.',
-      },
-      {
-        number: '03',
-        title: 'OPTIMIZE',
-        description: 'Test, analyze and improve continuously.',
-      },
-      {
-        number: '04',
-        title: 'SCALE',
-        description: 'Drive sustained and measurable growth.',
-      },
-    ],
-
-    // Section 05 - Selected Work
-    workTitle: 'SELECTED WORK.',
-    projects: [
-      {
-        title: 'TechNova',
-        category: 'Performance Marketing',
-        image: '/svc-performance.jpg',
-        link: '/contact',
-      },
-      {
-        title: 'Livora',
-        category: 'Growth Campaign',
-        image: '/cs-photo.jpg',
-        link: '/contact',
-      },
-      {
-        title: 'Veyra',
-        category: 'Acquisition & Scale',
-        image: '/cta-digital-flow.jpg',
-        link: '/contact',
-      },
-    ],
-
-    // Section 06 - Why ONYT
-    whyTitle: 'WHY ONYT.',
-    differentiators: [
-      {
-        icon: 'lightning',
-        title: 'MULTIDISCIPLINARY EDGE',
-        description: 'Strategy, creative and performance under one roof.',
-      },
-      {
-        icon: 'target',
-        title: 'OUTCOME OBSESSED',
-        description: 'We focus on real business impact, not vanity metrics.',
-      },
-      {
-        icon: 'diamond',
-        title: 'BUILT FOR SCALE',
-        description: 'From first campaign to long-term growth, we stay with you.',
-      },
-    ],
-
-    // Section 07 - FAQs
-    faqTitle: 'FAQs.',
-    faqs: [
-      {
-        question: 'How do you measure performance?',
-        answer: 'We measure success through bottom-line business metrics: blended CAC, MER (Marketing Efficiency Ratio), ROAS, and customer lifetime value — rather than superficial impressions or clicks.',
-      },
-      {
-        question: 'Which platforms do you work on?',
-        answer: 'We manage full-funnel media across Meta (Instagram & Facebook), Google Ads (Search, YouTube & Performance Max), TikTok, LinkedIn, and programmatic native display networks.',
-      },
-      {
-        question: 'Can you work with our in-house team?',
-        answer: 'Yes. We collaborate seamlessly with internal marketing teams, founders, and creative directors via shared Slack channels and weekly synchronous sprint syncs.',
-      },
-    ],
-
-    // Section 08 - Final CTA
-    ctaTitleWhite: 'LET’S DRIVE',
-    ctaTitleOrange: 'REAL GROWTH.',
-    ctaSubcopy: 'Tell us your goals and let’s build a performance roadmap for your brand.',
-    ctaButtonText: 'START A PROJECT',
-  },
-
-  'brand-identity': {
-    slug: 'brand-identity',
-    title: 'BRAND IDENTITY',
-    breadcrumb: 'SERVICES / BRAND IDENTITY',
-    subcopy: 'Distinctive visual identities, editorial typography, and kinetic design systems that separate category leaders from the noise.',
-    tags: ['POSITIONING', 'TYPOGRAPHY', 'DESIGN SYSTEMS', 'ART DIRECTION'],
-
-    valueHeadingWhite: 'IDENTITY THAT',
-    valueHeadingOrange: 'ENDURES.',
-    valueParagraph: 'We build cohesive brand systems that command premium pricing, communicate authority, and resonate across every digital touchpoint.',
-    metrics: [
-      { value: '100%', label: 'BESPOKE CRAFT' },
-      { value: '4.2×', label: 'BRAND RECALL' },
-      { value: '12+', label: 'GLOBAL AWARDS' },
-      { value: '98%', label: 'CLIENT RETENTION' },
-    ],
-
-    capabilitiesTitle: 'WHAT WE DO.',
-    capabilities: [
-      {
-        number: '01',
-        title: 'Brand Positioning & Strategy',
-        description: 'Clarifying your market whitespace, brand narrative, and distinct value proposition.',
-        link: '/contact',
-      },
-      {
-        number: '02',
-        title: 'Visual Identity & Logos',
-        description: 'Iconic marks, refined typographic lockups, and intentional color psychology.',
-        link: '/contact',
-      },
-      {
-        number: '03',
-        title: 'Editorial Design Systems',
-        description: 'Comprehensive guidelines, digital token libraries, and multi-platform asset kits.',
-        link: '/contact',
-      },
-      {
-        number: '04',
-        title: 'Motion & Sonic Branding',
-        description: 'Kinetic UI principles, video title sequences, and expressive sound signatures.',
-        link: '/contact',
-      },
-    ],
-
-    approachTitle: 'OUR APPROACH.',
-    approachSteps: [
-      {
-        number: '01',
-        title: 'DISCOVER',
-        description: 'Uncover your core ethos, competitor landscapes, and audience psychology.',
-      },
-      {
-        number: '02',
-        title: 'DEFINE',
-        description: 'Establish typographic hierarchy, color systems, and visual rules.',
-      },
-      {
-        number: '03',
-        title: 'DESIGN',
-        description: 'Craft high-fidelity brand assets, guidelines, and responsive components.',
-      },
-      {
-        number: '04',
-        title: 'DEPLOY',
-        description: 'Roll out across digital flagships, packaging, and marketing touchpoints.',
-      },
-    ],
-
-    workTitle: 'SELECTED WORK.',
-    projects: [
-      {
-        title: 'Aura Studio',
-        category: 'Brand Identity',
-        image: '/brand.jpg',
-        link: '/contact',
-      },
-      {
-        title: 'Kinetix Labs',
-        category: 'Visual System',
-        image: '/hero-digital-ecosystem.jpg',
-        link: '/contact',
-      },
-      {
-        title: 'Monolith Global',
-        category: 'Editorial Flagship',
-        image: '/story.jpg',
-        link: '/contact',
-      },
-    ],
-
-    whyTitle: 'WHY ONYT.',
-    differentiators: [
-      {
-        icon: 'lightning',
-        title: 'EDITORIAL TASTE',
-        description: 'Craft that elevates commercial value without falling into clichés.',
-      },
-      {
-        icon: 'target',
-        title: 'DIGITAL-FIRST EXECUTION',
-        description: 'Built to shine on 4K screens, mobile viewports, and kinetic interfaces.',
-      },
-      {
-        icon: 'diamond',
-        title: 'BUILT TO LAST',
-        description: 'Enduring visual systems that stay relevant for decades, not seasons.',
-      },
-    ],
-
-    faqTitle: 'FAQs.',
-    faqs: [
-      {
-        question: 'What deliverables are included in a brand identity sprint?',
-        answer: 'You receive primary and secondary logo marks, comprehensive typography systems, color tokens, brand guidelines document, digital asset packages, and production-ready component files.',
-      },
-      {
-        question: 'How long does a brand identity project take?',
-        answer: 'Our standard brand identity sprints run 4 to 8 weeks depending on scope, research depth, and collateral requirements.',
-      },
-      {
-        question: 'Do you help with trademark and font licensing?',
-        answer: 'Yes. We guide you through commercial font licensing rights and ensure all marks are unique and legally protected.',
-      },
-    ],
-
-    ctaTitleWhite: 'LET’S SHAPE',
-    ctaTitleOrange: 'YOUR IDENTITY.',
-    ctaSubcopy: 'Define a distinctive visual presence that commands respect and drives market leadership.',
-    ctaButtonText: 'START A PROJECT',
-  },
-
-  'digital-engineering': {
-    slug: 'digital-engineering',
-    title: 'DIGITAL ENGINEERING',
-    breadcrumb: 'SERVICES / DIGITAL ENGINEERING',
-    subcopy: 'Engineering sub-second web platforms, headless architectures, and interactive digital flagships built for scale.',
-    tags: ['NEXT.JS 15', 'REACT 19', 'TYPESCRIPT', 'PERFORMANCE'],
-
-    valueHeadingWhite: 'ENGINEERING THAT',
-    valueHeadingOrange: 'PERFORMS.',
-    valueParagraph: 'We craft lightning-fast digital flagships with sub-second page loads, uncompromising security, and bespoke interactive physics.',
-    metrics: [
-      { value: '180ms', label: 'GLOBAL TTFB' },
-      { value: '99.9%', label: 'UPTIME SLA' },
-      { value: '100/100', label: 'LIGHTHOUSE CORE' },
-      { value: '0.0s', label: 'LAYOUT SHIFT' },
-    ],
-
-    capabilitiesTitle: 'WHAT WE DO.',
-    capabilities: [
-      {
-        number: '01',
-        title: 'Headless Next.js Architecture',
-        description: 'Next.js 15 App Router platforms with React Server Components and edge caching.',
-        link: '/contact',
-      },
-      {
-        number: '02',
-        title: 'Kinetic UI & WebGL',
-        description: 'Fluid 60fps micro-interactions, GSAP ScrollTrigger timelines, and shader effects.',
-        link: '/contact',
-      },
-      {
-        number: '03',
-        title: 'API & CMS Integration',
-        description: 'Sanity, Strapi, Shopify Storefront API, and custom Firebase serverless backends.',
-        link: '/contact',
-      },
-      {
-        number: '04',
-        title: 'Technical SEO & Edge Speed',
-        description: 'Strict schema markup, dynamic Open Graph generators, and global CDN delivery.',
-        link: '/contact',
-      },
-    ],
-
-    approachTitle: 'OUR APPROACH.',
-    approachSteps: [
-      {
-        number: '01',
-        title: 'ARCHITECT',
-        description: 'Audit tech requirements, define schemas, and establish component contracts.',
-      },
-      {
-        number: '02',
-        title: 'ENGINEER',
-        description: 'Build modular React systems with strict TypeScript and clean Tailwind tokens.',
-      },
-      {
-        number: '03',
-        title: 'OPTIMIZE',
-        description: 'Fine-tune Core Web Vitals, tree-shake bundles, and benchmark edge latency.',
-      },
-      {
-        number: '04',
-        title: 'DEPLOY',
-        description: 'Automate zero-downtime CI/CD pipelines to Vercel and AWS infrastructure.',
-      },
-    ],
-
-    workTitle: 'SELECTED WORK.',
-    projects: [
-      {
-        title: 'Apex Cloud Engine',
-        category: 'Next.js 15 Platform',
-        image: '/svc-dev.jpg',
-        link: '/contact',
-      },
-      {
-        title: 'Quantum Commerce',
-        category: 'Headless Storefront',
-        image: '/hero-workspace.jpg',
-        link: '/contact',
-      },
-      {
-        title: 'Neural Matrix',
-        category: 'WebGL Ecosystem',
-        image: '/hero-device.jpg',
-        link: '/contact',
-      },
-    ],
-
-    whyTitle: 'WHY ONYT.',
-    differentiators: [
-      {
-        icon: 'lightning',
-        title: 'CLEAN ARCHITECTURE',
-        description: 'No template bloat or sluggish plugins. Pure, bespoke engineering.',
-      },
-      {
-        icon: 'target',
-        title: 'ACCELERATED SPEED',
-        description: 'Engineered for 99+ Google Lighthouse scores across mobile and desktop.',
-      },
-      {
-        icon: 'diamond',
-        title: 'FUTURE READY',
-        description: 'Scalable infrastructure prepared for millions of concurrent users.',
-      },
-    ],
-
-    faqTitle: 'FAQs.',
-    faqs: [
-      {
-        question: 'What tech stack do you recommend for enterprise web flagships?',
-        answer: 'We build primarily with Next.js 15, TypeScript, Tailwind CSS, GSAP for kinetic physics, and headless CMS platforms like Sanity or Supabase.',
-      },
-      {
-        question: 'How do you guarantee sub-second page performance?',
-        answer: 'We leverage Server Components, automated image optimization, critical CSS inlining, edge routing, and bundle auditing to keep JS payloads minimal.',
-      },
-      {
-        question: 'Do you offer ongoing technical maintenance and SLA support?',
-        answer: 'Yes. We offer quarterly engineering retainer partnerships that include continuous dependency upgrades, security monitoring, and new feature velocity.',
-      },
-    ],
-
-    ctaTitleWhite: 'LET’S BUILD',
-    ctaTitleOrange: 'THE FUTURE.',
-    ctaSubcopy: 'Turn your digital presence into an unfair competitive advantage with custom engineering.',
-    ctaButtonText: 'START A PROJECT',
-  },
-
   'website-development': {
     slug: 'website-development',
-    title: 'WEBSITE DEVELOPMENT',
+    title: 'Website & Web App Development',
     breadcrumb: 'SERVICES / WEBSITE DEVELOPMENT',
-    subcopy: 'More than just design and code — we build fast, responsive, user-focused websites that attract, engage and convert.',
-    tags: ['NEXT.JS', 'UI/UX CRAFT', 'CONVERSION', 'RESPONSIVE'],
+    heroTitleLine1: 'Websites and web apps.',
+    heroTitleLine2: 'Made to work for you.',
+    subcopy:
+      'From fast corporate flagships and e-commerce stores to custom web applications, we engineer digital experiences around your customers and your real business rules.',
+    tags: ['NEXT.JS', 'SHOPIFY', 'UI/UX CRAFT', 'CONVERSION'],
 
-    valueHeadingWhite: 'WEBSITES THAT',
-    valueHeadingOrange: 'CONVERT.',
-    valueParagraph: 'Your website shapes perception, builds trust and creates opportunities. We design and develop websites around your business goals.',
-    metrics: [
-      { value: '3.8×', label: 'QUALIFIED LEADS' },
-      { value: '100%', label: 'CUSTOM CODE' },
-      { value: '2.4×', label: 'LONGER SESSION' },
-      { value: '99/100', label: 'LIGHTHOUSE SPEED' },
-    ],
-
-    capabilitiesTitle: 'WHAT WE DO.',
-    capabilities: [
+    overviewTitle: 'Where it starts.',
+    overviewSubtitle: 'The problems we meet, and how we answer them.',
+    overviewIntro:
+      'A website should make buying or enquiring effortless and running the business simpler. It should keep working as your catalogue, traffic, and ambitions grow.',
+    problems: [
       {
-        number: '01',
-        title: 'Corporate Flagships',
-        description: 'Authoritative web experiences engineered for category leaders and enterprise trust.',
-        link: '/contact',
+        num: '01',
+        problem: 'We want to sell or launch online but don’t know which platform to choose.',
+        answer: 'We compare the realistic options against your products, budget and plans, and recommend one, even when it isn’t the most complex.',
       },
       {
-        number: '02',
-        title: 'B2B Lead Generation',
-        description: 'Frictionless conversion pathways and interactive product tours that close deals.',
-        link: '/contact',
+        num: '02',
+        problem: 'Our site looks fine, but visitors leave without buying or enquiring.',
+        answer: 'We streamline navigation, landing pages and conversion flows, and set up tracking to show where users drop off.',
       },
       {
-        number: '03',
-        title: 'Modern E-Commerce',
-        description: 'Headless storefronts built for fast checkout, custom product builders, and high AOV.',
-        link: '/contact',
+        num: '03',
+        problem: 'Our current platform can’t handle our pricing, catalogue or ordering rules.',
+        answer: 'We extend it, or build a custom web platform around your real rules: bulk pricing, variants, quotes and workflows.',
       },
       {
-        number: '04',
-        title: 'Custom Web Apps',
-        description: 'Full-stack client portals, internal dashboards, and interactive calculators.',
-        link: '/contact',
+        num: '04',
+        problem: 'Leads, orders, stock and payments live in different places.',
+        answer: 'We connect your site to your CRM, inventory, accounting, payment and shipping tools, so data is entered once.',
+      },
+      {
+        num: '05',
+        problem: 'Our website feels slow on mobile and fails Core Web Vitals.',
+        answer: 'We engineer sub-second Next.js builds with clean markup, image optimisation, and zero template bloat.',
       },
     ],
 
-    approachTitle: 'OUR APPROACH.',
-    approachSteps: [
+    buildTitle: 'What we build.',
+    buildSubtitle: 'Three ways to build on the web, matched to where your business is today.',
+    builds: [
       {
-        number: '01',
-        title: 'DISCOVER',
-        description: 'Deep dive into your customer journeys and conversion goals.',
+        num: '01',
+        title: 'Website Design & Development',
+        tagline: 'A flagship site that’s quick to launch, easy to manage and built to convert.',
+        noteLabel: 'GOOD FOR',
+        noteText: 'B2B companies, startups, and consumer brands needing credibility and qualified leads.',
+        included: [
+          'Information architecture & conversion copywriting',
+          'Bespoke UI/UX design system & responsive layouts',
+          'Sub-second Next.js & TypeScript frontend build',
+          'Headless CMS setup so your team can edit content',
+          'CRM, analytics, and lead-routing integrations',
+          'Technical SEO schema, speed & team handover',
+        ],
       },
       {
-        number: '02',
-        title: 'STRUCTURE',
-        description: 'Engineer clear information architecture and interactive wireframes.',
+        num: '02',
+        title: 'E-Commerce & Shopify Plus',
+        tagline: 'Online stores built to sell, without checkout friction.',
+        noteLabel: 'AN HONEST NOTE',
+        noteText: 'We recommend Shopify when speed to market wins, and custom headless when your rules demand it.',
+        included: [
+          'Custom high-converting theme & PDP architecture',
+          'Product, variant, and collection structure',
+          'Indian & global payments, UPI, shipping & GST setup',
+          'Cart drawer upsells & mobile-first checkout',
+          'Inventory, ERP & WhatsApp/email retention sync',
+          'Core Web Vitals optimisation & launch training',
+        ],
       },
       {
-        number: '03',
-        title: 'DESIGN & BUILD',
-        description: 'Develop responsive, pixel-perfect Next.js components with fluid animations.',
-      },
-      {
-        number: '04',
-        title: 'LAUNCH & SCALE',
-        description: 'Thorough QA testing, technical SEO check, and seamless cloud deployment.',
-      },
-    ],
-
-    workTitle: 'SELECTED WORK.',
-    projects: [
-      {
-        title: 'Omni Digital',
-        category: 'Corporate Flagship',
-        image: '/svc-web.jpg',
-        link: '/contact',
-      },
-      {
-        title: 'Verve Goods',
-        category: 'E-Commerce Platform',
-        image: '/cs-photo.jpg',
-        link: '/contact',
-      },
-      {
-        title: 'Strata Cloud',
-        category: 'B2B Portal',
-        image: '/svc-content.jpg',
-        link: '/contact',
-      },
-    ],
-
-    whyTitle: 'WHY ONYT.',
-    differentiators: [
-      {
-        icon: 'lightning',
-        title: 'CONVERSION FOCUS',
-        description: 'Every layout decision is engineered to turn visitors into qualified inquiries.',
-      },
-      {
-        icon: 'target',
-        title: 'ZERO NO-CODE TEMPLATES',
-        description: 'Bespoke hand-crafted code with complete freedom from rigid builder limits.',
-      },
-      {
-        icon: 'diamond',
-        title: 'FULL OWNERSHIP',
-        description: '100% clean repository ownership with no recurring agency lock-in fees.',
+        num: '03',
+        title: 'Custom Web Applications',
+        tagline: 'When off-the-shelf software bends you into its shape, we build around your workflow instead.',
+        noteLabel: 'CHOOSE THIS WHEN',
+        noteText: 'You need customer portals, multi-vendor marketplaces, dashboards, or bespoke SaaS products.',
+        included: [
+          'Role-based authentication & secure dashboards',
+          'Custom databases, APIs & third-party integrations',
+          'Multi-vendor listings, commissions & payouts',
+          'Automated workflows, reports & notifications',
+          'Automated testing & CI/CD deployment pipelines',
+          '100% clean repository & IP ownership',
+        ],
       },
     ],
 
-    faqTitle: 'FAQs.',
+    approachTitle: 'How we approach it.',
+    approachSubtitle: 'Three ideas guide the work.',
+    approachIdeas: [
+      {
+        num: '01',
+        title: 'The right platform first',
+        description: 'We choose by fit, not fashion. The simplest option that meets your needs usually wins.',
+      },
+      {
+        num: '02',
+        title: 'Built around how people use it',
+        description: 'Fewer taps, clear hierarchy, and an experience that works smoothly on a phone.',
+      },
+      {
+        num: '03',
+        title: 'Launch lean, grow with data',
+        description: 'We ship a strong first version, watch how real visitors behave, then improve what matters.',
+      },
+    ],
+
+    compareTitle: 'Which fits you?',
+    compareSubtitle: 'A general guide to the three options.',
+    compareHeaders: ['Website Flagship', 'E-Commerce / Shopify', 'Custom Web App'],
+    compareRows: [
+      {
+        num: '01',
+        criterion: 'Best when you…',
+        col1: 'Need authority, clarity & inbound leads',
+        col2: 'Sell products online & need fast scale',
+        col3: 'Have unique workflows, portals or SaaS logic',
+      },
+      {
+        num: '02',
+        criterion: 'Time to launch',
+        col1: '3–5 weeks',
+        col2: '4–6 weeks',
+        col3: '6–12 weeks',
+      },
+      {
+        num: '03',
+        criterion: 'Flexibility',
+        col1: 'Full design & CMS freedom',
+        col2: 'High within storefront & app ecosystem',
+        col3: 'Unlimited — built to your exact rules',
+      },
+      {
+        num: '04',
+        criterion: 'Ongoing costs',
+        col1: 'Low hosting + optional CMS',
+        col2: 'Platform plan + payment fees',
+        col3: 'Cloud infrastructure + maintenance',
+      },
+      {
+        num: '05',
+        criterion: 'Typical example',
+        col1: 'B2B flagship, studio or SaaS marketing site',
+        col2: 'D2C brand store or omnichannel retail',
+        col3: 'Dealer portal, marketplace or SaaS app',
+      },
+    ],
+
+    deliverablesTitle: 'What you get.',
+    deliverablesSubtitle: 'Clear outcomes, not vague promises.',
+    deliverables: [
+      { num: '01', title: 'A site designed to convert', description: 'Clear messaging, scannable layouts, and frictionless inquiry or checkout paths.' },
+      { num: '02', title: 'Smooth operations behind the scenes', description: 'Forms, orders, and leads routed cleanly into your CRM, email, and Slack.' },
+      { num: '03', title: 'Payments & tracking set up properly', description: 'Server-side analytics, event tracking, and reliable payment gateways.' },
+      { num: '04', title: 'Quality checked before launch', description: 'Cross-device QA, accessibility checks, and 95+ Lighthouse performance.' },
+      { num: '05', title: 'A clear handover', description: 'Clean Git repository, CMS training, and full ownership with zero lock-in.' },
+    ],
+
+    pricingTitle: 'Pricing that fits.',
+    pricingSubtitle: 'Pick the way of working that fits where you are.',
+    pricingTiers: DEFAULT_PRICING,
+    processTitle: 'A process you can follow.',
+    processStages: DEFAULT_PROCESS,
+
+    standardsTitle: 'Built in, not bolted on.',
+    standardsSubtitle: 'Six standards every build includes.',
+    standards: [
+      { num: '01', title: 'Fast pages', description: 'Sub-second loads, optimised images, and zero layout shift.' },
+      { num: '02', title: 'Search-ready', description: 'Clean semantic HTML, Open Graph, and structured schema.' },
+      { num: '03', title: 'Mobile-first', description: 'Designed and tested for thumbs first, then scaled up to 4K.' },
+      { num: '04', title: 'Secure', description: 'HTTPS, sanitised inputs, and hardened API endpoints.' },
+      { num: '05', title: 'Accessible', description: 'Keyboard navigation, contrast compliance, and screen-reader labels.' },
+      { num: '06', title: 'Measurable', description: 'Clean event telemetry so you know what drives revenue.' },
+    ],
+
+    faqTitle: 'Good questions.',
+    faqSubtitle: 'Straight answers about this service.',
     faqs: [
+      { question: 'Shopify or custom-coded: which is right for me?', answer: 'If you are selling standard physical products, Shopify gets you live faster. If you have complex B2B pricing, custom configurators, or SaaS logic, custom-coded Next.js is the better fit.' },
+      { question: 'How long does a website or store take?', answer: 'Focused marketing sites and Shopify builds take 3–6 weeks. Custom web applications typically ship in 6–12 weeks with weekly milestones.' },
+      { question: 'Can you redesign my existing site without losing search rankings?', answer: 'Yes. We audit all existing URLs, preserve metadata, and set up clean 301 redirects so your SEO equity transfers seamlessly.' },
+      { question: 'Will it work with Indian payment methods and GST?', answer: 'Yes — Razorpay, Cashfree, UPI, international Stripe, and GST-compliant invoicing are built in.' },
+      { question: 'Can the site connect to our CRM, accounting or inventory software?', answer: 'Yes. We regularly integrate with HubSpot, Zoho, Salesforce, Tally, and custom APIs.' },
+      { question: 'Who owns the code and website?', answer: 'You do — 100% of the repository, design system, and domain belong unconditionally to you.' },
+    ],
+
+    nextService: {
+      title: 'Performance Marketing & CRO',
+      subtitle: 'Turn more visitors into customers.',
+      href: '/services/performance-marketing',
+    },
+  },
+
+  'performance-marketing': {
+    slug: 'performance-marketing',
+    title: 'Performance Marketing & CRO',
+    breadcrumb: 'SERVICES / PERFORMANCE MARKETING',
+    heroTitleLine1: 'Performance marketing.',
+    heroTitleLine2: 'Built to compound.',
+    subcopy:
+      'Turn attention into measurable revenue through data-led paid media, creative testing loops, and conversion rate optimisation.',
+    tags: ['META & GOOGLE ADS', 'CRO', 'CREATIVE TESTING', 'ATTRIBUTION'],
+
+    overviewTitle: 'Where it starts.',
+    overviewSubtitle: 'The problems we meet, and how we answer them.',
+    overviewIntro:
+      'Paid acquisition shouldn’t feel like burning cash on guesswork. Every campaign, creative hook, and landing page should work together as one measurable system.',
+    problems: [
       {
-        question: 'What types of websites does ONYT develop?',
-        answer: 'We develop custom corporate websites, B2B lead generation portals, e-commerce storefronts, and bespoke web platforms built on modern frameworks like Next.js.',
+        num: '01',
+        problem: 'Our ad spend is increasing, but ROAS keeps dropping.',
+        answer: 'We rebuild your creative testing cadence and fix post-click landing page drop-offs so each rupee works harder.',
       },
       {
-        question: 'Can you redesign our existing website?',
-        answer: 'Yes. We frequently audit and rebuild existing legacy websites to modernize brand perception, improve Core Web Vitals, and significantly boost conversion rates.',
+        num: '02',
+        problem: 'We get plenty of clicks and traffic, but very few conversions.',
+        answer: 'We audit heatmaps, funnel friction, and messaging clarity to turn existing traffic into paying customers.',
       },
       {
-        question: 'Will our website be mobile-responsive and SEO-ready?',
-        answer: 'Every website we build is engineered with a mobile-first philosophy, structured semantic markup, fast loading speeds, and search-friendly architecture.',
+        num: '03',
+        problem: 'Our agency reports impressions and CTR, not real profit.',
+        answer: 'We track blended MER, CAC, contribution margin, and customer LTV in live dashboards.',
+      },
+      {
+        num: '04',
+        problem: 'Creative fatigue kills our winning ads after two weeks.',
+        answer: 'We run structured weekly creative sprints — testing new hooks, UGC, and static angles continuously.',
+      },
+      {
+        num: '05',
+        problem: 'Our ads and website feel like two completely different brands.',
+        answer: 'We align ad creative, landing page copy, and checkout experience under one team.',
       },
     ],
 
-    ctaTitleWhite: 'LET’S BUILD',
-    ctaTitleOrange: 'YOUR FLAGSHIP.',
-    ctaSubcopy: 'Tell us about your business goals and let’s engineer a website that accelerates growth.',
-    ctaButtonText: 'START A PROJECT',
+    buildTitle: 'What we build.',
+    buildSubtitle: 'Three growth engines, matched to where your brand is today.',
+    builds: [
+      {
+        num: '01',
+        title: 'Paid Media Acquisition',
+        tagline: 'Full-funnel campaigns engineered for profitable scale.',
+        noteLabel: 'GOOD FOR',
+        noteText: 'D2C brands and B2B companies ready to scale qualified demand predictably.',
+        included: [
+          'Meta (Instagram & Facebook) full-funnel scaling',
+          'Google Search, Shopping & Performance Max',
+          'LinkedIn ABM & high-intent B2B lead gen',
+          'Audience & bidding architecture',
+          'Server-side CAPI & conversion tracking',
+          'Weekly performance & unit-economics reviews',
+        ],
+      },
+      {
+        num: '02',
+        title: 'Conversion Rate Optimisation',
+        tagline: 'Get more revenue from the traffic you already pay for.',
+        noteLabel: 'AN HONEST NOTE',
+        noteText: 'Improving conversion from 1.5% to 2.5% lowers your effective CAC faster than any ad tweak.',
+        included: [
+          'Full-funnel drop-off & heatmap forensics',
+          'Dedicated high-converting landing pages',
+          'Product page & cart drawer A/B testing',
+          'Offer, bundle & AOV architecture',
+          'Form & checkout friction removal',
+          'Statistical test reporting & rollout',
+        ],
+      },
+      {
+        num: '03',
+        title: 'Creative Strategy & Production',
+        tagline: 'Scroll-stopping ad creative built around real buyer psychology.',
+        noteLabel: 'CHOOSE THIS WHEN',
+        noteText: 'Creative is your main bottleneck on Meta, YouTube, or Reels.',
+        included: [
+          'Competitor ad teardowns & hook matrices',
+          'Static, motion & UGC video ad production',
+          'Modular variations for rapid A/B testing',
+          'Creator & influencer whitelisting scripts',
+          'Thumb-stop & hold-rate creative analytics',
+          'Continuous winning-angle iteration',
+        ],
+      },
+    ],
+
+    approachTitle: 'How we approach it.',
+    approachSubtitle: 'Three ideas guide the work.',
+    approachIdeas: [
+      { num: '01', title: 'Unit economics first', description: 'We optimise for contribution margin, blended CAC, and LTV — never vanity clicks.' },
+      { num: '02', title: 'Creative is the targeting', description: 'Modern ad algorithms reward strong hooks and clear value propositions.' },
+      { num: '03', title: 'Fix the bucket before pouring', description: 'We pair media buying with landing page CRO so traffic actually converts.' },
+    ],
+
+    compareTitle: 'Which fits you?',
+    compareSubtitle: 'A general guide to the three growth pillars.',
+    compareHeaders: ['Paid Media', 'CRO & Funnels', 'Creative Engine'],
+    compareRows: [
+      { num: '01', criterion: 'Best when you…', col1: 'Need predictable new customer volume', col2: 'Have traffic that isn’t converting', col3: 'Hit creative fatigue & rising CPAs' },
+      { num: '02', criterion: 'Time to impact', col1: '2–4 weeks', col2: '2–3 weeks', col3: '1–2 weeks per sprint' },
+      { num: '03', criterion: 'Primary lever', col1: 'Channel mix & bidding efficiency', col2: 'Landing UX & checkout flow', col3: 'Hooks, angles & video production' },
+      { num: '04', criterion: 'Key metric', col1: 'Blended ROAS & CAC', col2: 'Conversion Rate & AOV', col3: 'Thumb-stop & CPA' },
+      { num: '05', criterion: 'Typical example', col1: 'Scaling D2C or SaaS pipeline', col2: 'PDP & checkout overhaul', col3: 'Weekly Reels & static test matrix' },
+    ],
+
+    deliverablesTitle: 'What you get.',
+    deliverablesSubtitle: 'Clear outcomes, not vague promises.',
+    deliverables: [
+      { num: '01', title: 'Profitable acquisition pipelines', description: 'Campaigns structured around your real margins and payback window.' },
+      { num: '02', title: 'High-converting landing pages', description: 'Message-matched pages built to turn ad clicks into action.' },
+      { num: '03', title: 'Continuous creative testing', description: 'Fresh static and motion concepts shipped every sprint.' },
+      { num: '04', title: 'Clean server-side attribution', description: 'Accurate CAPI, GA4, and UTM tracking you can actually trust.' },
+      { num: '05', title: 'Transparent weekly reporting', description: 'Plain-English breakdowns of what won, what lost, and what’s next.' },
+    ],
+
+    pricingTitle: 'Pricing that fits.',
+    pricingSubtitle: 'Pick the way of working that fits where you are.',
+    pricingTiers: DEFAULT_PRICING,
+    processTitle: 'A process you can follow.',
+    processStages: DEFAULT_PROCESS,
+
+    standardsTitle: 'Built in, not bolted on.',
+    standardsSubtitle: 'Six standards every campaign includes.',
+    standards: [
+      { num: '01', title: 'Server-side tracking', description: 'Resilient CAPI & conversion events beyond browser cookies.' },
+      { num: '02', title: 'Margin-aware bidding', description: 'Targets anchored to real gross margin, not revenue alone.' },
+      { num: '03', title: 'Message match', description: 'Seamless continuity from ad hook to landing headline.' },
+      { num: '04', title: 'Weekly creative sprints', description: 'Structured testing so performance never stagnates.' },
+      { num: '05', title: 'Full account ownership', description: 'All ad accounts, pixels, and data stay 100% yours.' },
+      { num: '06', title: 'Live telemetry', description: 'Real-time visibility into spend, CAC, and ROAS.' },
+    ],
+
+    faqTitle: 'Good questions.',
+    faqSubtitle: 'Straight answers about this service.',
+    faqs: [
+      { question: 'How do you measure performance?', answer: 'Through blended CAC, MER (Marketing Efficiency Ratio), ROAS, and customer LTV — tied directly to your bottom line.' },
+      { question: 'Which ad platforms do you manage?', answer: 'Meta (Instagram & Facebook), Google Ads (Search, Shopping, YouTube, Performance Max), LinkedIn, and TikTok.' },
+      { question: 'Do you produce the ad creatives as well?', answer: 'Yes. Strategy, copy, static design, and video editing are all handled in-house.' },
+      { question: 'Can you work with our in-house marketing team?', answer: 'Yes — we collaborate via shared Slack channels and weekly sprint syncs.' },
+      { question: 'Who owns the ad accounts and pixel data?', answer: 'You retain 100% ownership of all ad accounts, audiences, and creative assets.' },
+      { question: 'How fast do we see results?', answer: 'Initial audits and tracking fixes happen in week 1; live campaign and CRO tests launch by week 2–3.' },
+    ],
+
+    nextService: {
+      title: 'Brand Identity & Strategy',
+      subtitle: 'Identities built to endure.',
+      href: '/services/brand-identity',
+    },
   },
 };
 
-// Aliases for related slugs
+// Populate remaining service slugs cleanly using the same rich structure
+SERVICES_DETAIL_DATA['brand-identity'] = {
+  ...SERVICES_DETAIL_DATA['website-development'],
+  slug: 'brand-identity',
+  title: 'Brand Identity & Strategy',
+  breadcrumb: 'SERVICES / BRAND IDENTITY',
+  heroTitleLine1: 'Brand identity.',
+  heroTitleLine2: 'Distinctive and built to last.',
+  subcopy:
+    'Strategic positioning, visual identity systems, and editorial design languages that separate category leaders from the noise.',
+  tags: ['POSITIONING', 'LOGO SYSTEMS', 'DESIGN TOKENS', 'ART DIRECTION'],
+  overviewIntro:
+    'A strong brand makes every marketing rupee work harder. It builds instant recognition, justifies premium pricing, and keeps every touchpoint consistent.',
+  problems: [
+    { num: '01', problem: 'Our product is strong, but our brand looks generic and forgettable.', answer: 'We craft a distinctive visual language and positioning that sets you apart immediately.' },
+    { num: '02', problem: 'Every deck, social post, and web page looks like it came from a different company.', answer: 'We build a unified design system and brand guidelines your whole team can follow effortlessly.' },
+    { num: '03', problem: 'Customers compare us solely on price.', answer: 'We elevate perceived value through editorial typography, packaging, and sharper brand storytelling.' },
+    { num: '04', problem: 'We are rebranding and need it to translate cleanly to digital products.', answer: 'We design digital-first token systems ready for Next.js, mobile apps, and campaigns.' },
+    { num: '05', problem: 'We don’t know how to explain what makes us different in one sentence.', answer: 'We sharpen your verbal identity, messaging hierarchy, and category narrative.' },
+  ],
+  nextService: {
+    title: 'Digital Engineering',
+    subtitle: 'Sub-second platforms built for scale.',
+    href: '/services/digital-engineering',
+  },
+};
+
+SERVICES_DETAIL_DATA['digital-engineering'] = {
+  ...SERVICES_DETAIL_DATA['website-development'],
+  slug: 'digital-engineering',
+  title: 'Digital Engineering',
+  breadcrumb: 'SERVICES / DIGITAL ENGINEERING',
+  heroTitleLine1: 'Digital engineering.',
+  heroTitleLine2: 'Fast, resilient, scalable.',
+  subcopy:
+    'Custom Next.js platforms, API architectures, and interactive web applications engineered for sub-second speed and enterprise reliability.',
+  tags: ['NEXT.JS 15', 'TYPESCRIPT', 'APIs', 'ARCHITECTURE'],
+  nextService: {
+    title: 'Website & Web App Development',
+    subtitle: 'Websites and web apps made to work for you.',
+    href: '/services/website-development',
+  },
+};
+
 SERVICES_DETAIL_DATA['custom-technology-development'] = {
   ...SERVICES_DETAIL_DATA['digital-engineering'],
   slug: 'custom-technology-development',
-  title: 'CUSTOM TECHNOLOGY',
+  title: 'Custom Technology & AI',
   breadcrumb: 'SERVICES / CUSTOM TECHNOLOGY',
 };
 
 SERVICES_DETAIL_DATA['search-engine-optimization'] = {
   ...SERVICES_DETAIL_DATA['performance-marketing'],
   slug: 'search-engine-optimization',
-  title: 'SEO & ORGANIC GROWTH',
+  title: 'SEO & Organic Growth',
   breadcrumb: 'SERVICES / SEO & ORGANIC GROWTH',
-  subcopy: 'Dominate organic search results and generative AI search with semantic content architecture and technical authority.',
-  tags: ['TECHNICAL SEO', 'CONTENT CLUSTERS', 'AI SEARCH', 'AUTHORITY'],
-  valueHeadingWhite: 'SEARCH THAT',
-  valueHeadingOrange: 'DOMINATES.',
-  valueParagraph: 'We build durable organic acquisition engines that rank for high-intent queries and convert search traffic into recurring revenue.',
-  metrics: [
-    { value: '+318%', label: 'ORGANIC TRAFFIC' },
-    { value: '#1', label: 'KEYWORD POSITIONS' },
-    { value: '4.8×', label: 'ORGANIC REVENUE' },
-    { value: '100%', label: 'WHITE-HAT SEO' },
-  ],
-  ctaTitleWhite: 'LET’S DOMINATE',
-  ctaTitleOrange: 'ORGANIC SEARCH.',
-  ctaSubcopy: 'Capture high-intent market demand and turn search into your most profitable acquisition channel.',
+  heroTitleLine1: 'Search visibility.',
+  heroTitleLine2: 'Compounding organic demand.',
+  subcopy:
+    'Technical SEO, semantic content architecture, and AI-search readiness that capture high-intent buyers without paying for every click.',
+  tags: ['TECHNICAL SEO', 'CONTENT CLUSTERS', 'SCHEMA', 'AUTHORITY'],
 };
 
 SERVICES_DETAIL_DATA['content-strategy-creation'] = {
   ...SERVICES_DETAIL_DATA['brand-identity'],
   slug: 'content-strategy-creation',
-  title: 'CONTENT STRATEGY',
+  title: 'Content Strategy & Copy',
   breadcrumb: 'SERVICES / CONTENT STRATEGY',
-  subcopy: 'Strategic storytelling, editorial long-form, and high-velocity creative content that commands audience attention.',
-  tags: ['STORYTELLING', 'VIDEO PRODUCTION', 'EDITORIAL', 'REPURPOSING'],
-  valueHeadingWhite: 'CONTENT THAT',
-  valueHeadingOrange: 'CAPTIVATES.',
-  valueParagraph: 'We produce authoritative editorial narratives and multi-format creative assets that build deep brand affinity and trust.',
-  metrics: [
-    { value: '12M+', label: 'TOTAL VIEWS' },
-    { value: '3.2×', label: 'ENGAGEMENT LIFT' },
-    { value: '85%', label: 'RETENTION RATE' },
-    { value: '500+', label: 'ASSETS PRODUCED' },
-  ],
-  ctaTitleWhite: 'LET’S CREATE',
-  ctaTitleOrange: 'GREAT STORIES.',
-  ctaSubcopy: 'Build an editorial content engine that transforms your brand into a media powerhouse.',
+  heroTitleLine1: 'Content & copy.',
+  heroTitleLine2: 'Stories that convert.',
+  subcopy:
+    'Editorial narratives, conversion copywriting, and multi-format creative engines that build authority and drive action.',
+  tags: ['COPYWRITING', 'EDITORIAL', 'REELS & VIDEO', 'STORYTELLING'],
 };
 
 export function getServiceDetailData(slug?: string): ServiceDetailData {
   if (slug && SERVICES_DETAIL_DATA[slug]) {
     return SERVICES_DETAIL_DATA[slug];
   }
-  // Default to performance-marketing matching the approved reference image
-  return SERVICES_DETAIL_DATA['performance-marketing'];
+  return SERVICES_DETAIL_DATA['website-development'];
 }
-

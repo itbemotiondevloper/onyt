@@ -2,320 +2,181 @@
 
 import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { ArrowRight, ArrowDown } from 'lucide-react';
 import { ServiceDetailData } from './serviceDetailData';
 
-interface ServiceHeroProps {
-  data: ServiceDetailData;
-}
-
-export default function ServiceHero({ data }: ServiceHeroProps) {
+export default function ServiceHero({ data }: { data: ServiceDetailData }) {
   const sectionRef = useRef<HTMLElement>(null);
-  const titleLine1Ref = useRef<HTMLSpanElement>(null);
-  const titleLine2Ref = useRef<HTMLSpanElement>(null);
-  const subcopyRef = useRef<HTMLDivElement>(null);
-  const tagsRef = useRef<HTMLDivElement>(null);
-  const scrollIndicatorRef = useRef<HTMLDivElement>(null);
-  const arcGlowRef = useRef<SVGGElement>(null);
 
   useEffect(() => {
-    let ctx: any = null;
-    let isMounted = true;
-
-    const initHeroAnimation = async () => {
+    let ctx: any;
+    const run = async () => {
       if (typeof window === 'undefined') return;
       if (window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) return;
-
       const gsapModule = await import('gsap');
-      const stModule = await import('gsap/ScrollTrigger');
       const gsap = gsapModule.gsap || gsapModule.default || gsapModule;
-      const ScrollTrigger = stModule.ScrollTrigger || stModule.default;
-
-      if (!gsap || !ScrollTrigger) return;
-      try {
-        gsap.registerPlugin(ScrollTrigger);
-      } catch {}
-
-      if (!isMounted || !sectionRef.current) return;
+      if (!gsap || !sectionRef.current) return;
 
       ctx = gsap.context(() => {
-        // Entrance Master Timeline
-        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-
-        // 1. Reveal breadcrumb & meta
-        tl.fromTo(
-          '.hero-breadcrumb',
-          { opacity: 0, y: -15 },
-          { opacity: 1, y: 0, duration: 0.6 },
-          0.1
+        gsap.fromTo(
+          '.svc-hero-stagger',
+          { opacity: 0, y: 24 },
+          { opacity: 1, y: 0, duration: 0.75, stagger: 0.1, ease: 'power3.out' }
         );
-
-        // 2. Vertical clip-path title reveal
-        if (titleLine1Ref.current && titleLine2Ref.current) {
-          tl.fromTo(
-            [titleLine1Ref.current, titleLine2Ref.current],
-            { y: '115%', opacity: 0 },
-            { y: '0%', opacity: 1, duration: 1.0, stagger: 0.12, ease: 'power4.out' },
-            0.2
-          );
-        }
-
-        // 3. Supporting subcopy & tags fade-up
-        if (subcopyRef.current) {
-          tl.fromTo(
-            subcopyRef.current,
-            { opacity: 0, y: 25 },
-            { opacity: 1, y: 0, duration: 0.8 },
-            0.45
-          );
-        }
-
-        if (tagsRef.current) {
-          tl.fromTo(
-            tagsRef.current.children,
-            { opacity: 0, x: 20 },
-            { opacity: 1, x: 0, duration: 0.6, stagger: 0.08 },
-            0.6
-          );
-        }
-
-        // 4. Glowing Arc & Kinetic Node
-        if (arcGlowRef.current) {
-          tl.fromTo(
-            arcGlowRef.current,
-            { opacity: 0, scale: 0.95 },
-            { opacity: 1, scale: 1, duration: 1.4, ease: 'power2.out' },
-            0.3
-          );
-        }
-
-        // 5. Scroll Indicator
-        if (scrollIndicatorRef.current) {
-          tl.fromTo(
-            scrollIndicatorRef.current,
-            { opacity: 0, y: 15 },
-            { opacity: 1, y: 0, duration: 0.6 },
-            0.8
-          );
-        }
-
-        // Scroll Parallax Timeline
-        gsap.to('.hero-parallax-bg', {
-          y: -100,
-          opacity: 0.4,
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        });
-
-        gsap.to('.hero-title-cluster', {
-          y: -60,
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: true,
-          },
-        });
       }, sectionRef);
     };
-
-    initHeroAnimation();
-
-    return () => {
-      isMounted = false;
-      if (ctx) ctx.revert();
-    };
-  }, []);
-
-  // Split title into two lines for dynamic words
-  const titleParts = data.title.split(' ');
-  const line1 = titleParts[0] || data.title;
-  const line2 = titleParts.slice(1).join(' ');
+    run();
+    return () => { if (ctx) ctx.revert(); };
+  }, [data.slug]);
 
   return (
     <section
       ref={sectionRef}
-      className="relative w-full h-[100svh] min-h-[640px] max-h-[1050px] flex flex-col justify-between px-6 sm:px-10 lg:px-16 pt-24 sm:pt-28 pb-8 sm:pb-12 border-b border-white/[0.08] overflow-hidden bg-[#070605] select-none"
-      aria-label={`${data.title} Service Hero`}
+      className="relative w-full min-h-[92vh] lg:h-[100svh] lg:min-h-[650px] lg:max-h-[980px] flex flex-col justify-between px-6 sm:px-10 lg:px-16 pt-28 sm:pt-32 pb-8 border-b border-white/[0.08] overflow-hidden bg-[#070605]"
     >
-      {/* Dynamic Background Ambient Glow */}
-      <div className="absolute top-1/4 right-[5%] -translate-y-1/2 w-[650px] h-[550px] bg-[#FF4D00]/[0.08] blur-[160px] rounded-full pointer-events-none z-0" />
-      <div className="absolute bottom-10 left-[15%] w-[450px] h-[350px] bg-[#FF6002]/[0.04] blur-[140px] rounded-full pointer-events-none z-0" />
+      <div className="absolute top-1/3 right-[8%] w-[560px] h-[420px] bg-[#FF4D00]/[0.06] blur-[160px] rounded-full pointer-events-none" />
 
-      {/* SVG Kinetic 3D Curved Wave & Golden Arc with Radiant Node */}
-      <div className="absolute inset-0 w-full h-full pointer-events-none z-0 hero-parallax-bg">
-        <svg
-          viewBox="0 0 1440 900"
-          className="w-full h-full object-cover"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="xMidYMid slice"
-        >
-          <defs>
-            <linearGradient id="heroArcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#FF4D00" stopOpacity="0.05" />
-              <stop offset="45%" stopColor="#FF4D00" stopOpacity="0.8" />
-              <stop offset="70%" stopColor="#FF6002" stopOpacity="0.95" />
-              <stop offset="100%" stopColor="#ffffff" stopOpacity="0.8" />
-            </linearGradient>
-
-            <linearGradient id="heroRibbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#FF4D00" stopOpacity="0.35" />
-              <stop offset="50%" stopColor="#510F01" stopOpacity="0.15" />
-              <stop offset="100%" stopColor="#070605" stopOpacity="0" />
-            </linearGradient>
-
-            <radialGradient id="nodeGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
-              <stop offset="35%" stopColor="#FF6002" stopOpacity="0.9" />
-              <stop offset="70%" stopColor="#FF4D00" stopOpacity="0.4" />
-              <stop offset="100%" stopColor="#FF4D00" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-
-          <g ref={arcGlowRef}>
-            {/* Architectural Dimensional Mesh Wave Curves (Reference Inspiration) */}
-            <path
-              d="M 280 820 C 450 780 620 620 850 560 C 1050 510 1280 540 1440 600"
-              stroke="rgba(255, 77, 0, 0.2)"
-              strokeWidth="1.2"
-              fill="none"
-            />
-            <path
-              d="M 320 830 C 490 770 660 610 890 550 C 1090 500 1310 530 1440 580"
-              stroke="rgba(255, 77, 0, 0.15)"
-              strokeWidth="0.8"
-              strokeDasharray="4 4"
-              fill="none"
-            />
-            <path
-              d="M 360 840 C 530 760 700 600 930 540 C 1130 490 1340 520 1440 560"
-              stroke="rgba(255, 77, 0, 0.25)"
-              strokeWidth="1.5"
-              fill="none"
-            />
-            <path
-              d="M 400 850 C 570 750 740 590 970 530 C 1170 480 1370 510 1440 540"
-              stroke="url(#heroRibbonGrad)"
-              strokeWidth="24"
-              fill="none"
-              opacity="0.4"
-            />
-
-            {/* Signature Dominant Glowing Sweeping Arc */}
-            <path
-              d="M 420 860 C 650 650 880 260 960 50"
-              stroke="url(#heroArcGrad)"
-              strokeWidth="2.5"
-              fill="none"
-              className="drop-shadow-[0_0_15px_rgba(255,77,0,0.8)]"
-            />
-
-            {/* Glowing Radiant Focal Node */}
-            <circle cx="960" cy="50" r="16" fill="url(#nodeGlow)" className="animate-pulse" />
-            <circle cx="960" cy="50" r="4.5" fill="#ffffff" />
-            <circle cx="960" cy="50" r="7" stroke="#FF4D00" strokeWidth="1.5" fill="none" />
-          </g>
-        </svg>
-      </div>
-
-      {/* Hero Content Stage */}
-      <div className="max-w-[1440px] w-full mx-auto relative z-10 flex-1 flex flex-col justify-between">
-        
-        {/* Top Row: Breadcrumb & Right Subcopy Cluster */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-2">
-          
-          {/* Breadcrumb Left */}
-          <div className="lg:col-span-6 hero-breadcrumb">
-            <div className="flex items-center gap-2 font-mono text-[11px] sm:text-xs tracking-widest uppercase text-white/50">
-              <Link href="/services" className="hover:text-white transition-colors">
-                SERVICES
-              </Link>
-              <span className="text-[#FF4D00]">/</span>
-              <span className="text-white/80 font-semibold">{data.title}</span>
-            </div>
+      <div className="max-w-[1440px] w-full mx-auto relative z-10 flex-1 flex flex-col justify-between gap-6">
+        {/* Top Row: Breadcrumb + Tags */}
+        <div className="svc-hero-stagger flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-white/50">
+            <Link href="/" className="hover:text-white transition-colors">HOME</Link>
+            <span className="text-[#FF4D00]">/</span>
+            <Link href="/services" className="hover:text-white transition-colors">SERVICES</Link>
+            <span className="text-[#FF4D00]">/</span>
+            <span className="text-white/85 font-semibold">{data.title}</span>
           </div>
 
-          {/* Subcopy & Bracketed Tags Right */}
-          <div className="lg:col-span-6 flex flex-col items-start lg:items-end space-y-5">
-            <div
-              ref={subcopyRef}
-              className="flex items-start gap-3 max-w-md text-left lg:text-left"
-            >
-              <span className="text-[#FF4D00] text-sm font-mono mt-0.5 select-none">—</span>
-              <p
-                className="font-body text-sm sm:text-base text-white/75 leading-relaxed"
-                style={{ fontFamily: 'var(--b)' }}
-              >
-                {data.subcopy}
-              </p>
-            </div>
-
-            {/* Supporting Bracketed Tags */}
-            <div
-              ref={tagsRef}
-              className="flex flex-wrap gap-2 sm:gap-3 font-mono text-[11px] tracking-wider text-white/45"
-            >
-              {data.tags.map((tag, idx) => (
-                <span
-                  key={idx}
-                  className="hover:text-white/80 transition-colors"
-                >
-                  [ {tag} ]
-                </span>
-              ))}
-            </div>
+          <div className="flex flex-wrap gap-2 font-mono text-[11px] text-white/45">
+            {data.tags.map((tag) => (
+              <span key={tag} className="px-2.5 py-1 rounded-md border border-white/10 bg-white/[0.02]">
+                {tag}
+              </span>
+            ))}
           </div>
-
         </div>
 
-        {/* Center / Bottom: Oversized Display Title */}
-        <div className="my-auto py-6 sm:py-8 hero-title-cluster">
-          <h1
-            className="font-display text-[12vw] sm:text-[10vw] lg:text-[7.2vw] xl:text-[7.6rem] font-bold tracking-tight text-[#F2EDE6] uppercase leading-[0.88] select-none"
-            style={{ fontFamily: 'var(--d)' }}
-          >
-            <div className="overflow-hidden">
-              <span ref={titleLine1Ref} className="block will-change-transform">
-                {line1}
+        {/* 12-Col Split: Left Headline + Right FIG. 02 Wireframe Browser Diagram */}
+        <div className="my-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-6 space-y-6">
+            <h1
+              className="svc-hero-stagger font-display text-4xl sm:text-5xl lg:text-[4.4vw] xl:text-[4.8rem] font-bold tracking-tight text-[#F2EDE6] uppercase leading-[0.92]"
+              style={{ fontFamily: 'var(--d)' }}
+            >
+              <span className="block">{data.heroTitleLine1}</span>
+              <span className="relative inline-block text-[#FF4D00] pb-2">
+                {data.heroTitleLine2}
+                <svg viewBox="0 0 320 14" fill="none" className="absolute left-0 bottom-0 w-full h-3" preserveAspectRatio="none">
+                  <path d="M 2 9 Q 80 2, 160 8 T 318 6" stroke="#FF4D00" strokeWidth="3" strokeLinecap="round" />
+                </svg>
               </span>
+            </h1>
+
+            <p className="svc-hero-stagger font-body text-sm sm:text-base text-white/75 leading-relaxed max-w-lg" style={{ fontFamily: 'var(--b)' }}>
+              {data.subcopy}
+            </p>
+
+            <div className="svc-hero-stagger flex flex-wrap gap-3 pt-1">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#FF4D00] hover:bg-[#FF6002] text-white font-mono text-xs uppercase tracking-wider font-semibold transition-all shadow-[0_0_24px_rgba(255,77,0,0.35)]"
+              >
+                <span>Discuss your project</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <a
+                href="#build"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-white/20 hover:border-white/50 text-white/85 font-mono text-xs uppercase tracking-wider transition-all"
+              >
+                <span>See what we build</span>
+                <ArrowDown className="w-3.5 h-3.5" />
+              </a>
             </div>
-            {line2 && (
-              <div className="overflow-hidden">
-                <span ref={titleLine2Ref} className="block text-[#F2EDE6] will-change-transform">
-                  {line2}
-                  <span className="text-[#FF4D00] inline-block ml-1">.</span>
+          </div>
+
+          {/* Right FIG. 02 Wireframe Browser + Conversion Cart Diagram */}
+          <div className="lg:col-span-6 svc-hero-stagger">
+            <div
+              className="relative rounded-3xl border border-white/15 bg-[#0c0a08] p-5 sm:p-7 shadow-[0_25px_70px_rgba(0,0,0,0.85)] overflow-hidden"
+              style={{
+                backgroundImage:
+                  'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
+                backgroundSize: '28px 28px',
+              }}
+            >
+              <div className="flex items-center justify-between mb-3">
+                <span className="font-mono text-[10.5px] uppercase tracking-widest text-white/50 px-3 py-1 rounded-full border border-white/10 bg-black/60">
+                  FIG. 02 · SERVICE
+                </span>
+                <span className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-widest text-[#FF4D00] px-3 py-1 rounded-full border border-[#FF4D00]/30 bg-[#FF4D00]/10">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D00] animate-ping" />
+                  LIVE SYSTEM
                 </span>
               </div>
-            )}
-          </h1>
-        </div>
 
-        {/* Bottom Bar: Scroll Indicator */}
-        <div
-          ref={scrollIndicatorRef}
-          className="flex items-center justify-between pt-4 border-t border-white/[0.08]"
-        >
-          <div className="flex items-center gap-3">
-            {/* Custom Mouse Pill Scroll Indicator */}
-            <div className="w-5 h-8 rounded-full border border-white/20 flex items-start justify-center p-1.5 bg-black/40">
-              <div className="w-1 h-2 rounded-full bg-[#FF4D00] animate-bounce" />
+              <svg viewBox="0 0 460 265" className="w-full h-auto select-none" fill="none">
+                {/* Browser Window */}
+                <rect x="14" y="18" width="275" height="205" rx="14" fill="#120f0d" stroke="rgba(255,255,255,0.16)" strokeWidth="1.5" />
+                <line x1="14" y1="44" x2="289" y2="44" stroke="rgba(255,255,255,0.1)" />
+                <circle cx="32" cy="31" r="3.5" fill="#FF4D00" />
+                <circle cx="44" cy="31" r="3.5" fill="rgba(255,255,255,0.2)" />
+                <circle cx="56" cy="31" r="3.5" fill="rgba(255,255,255,0.2)" />
+
+                {/* 3 Product / Feature Cards inside Browser */}
+                {[0, 1, 2].map((c) => (
+                  <g key={c}>
+                    <rect
+                      x={28 + c * 84}
+                      y="60"
+                      width="74"
+                      height="82"
+                      rx="8"
+                      fill={c === 1 ? 'rgba(255,77,0,0.14)' : 'rgba(255,255,255,0.03)'}
+                      stroke={c === 1 ? '#FF4D00' : 'rgba(255,255,255,0.12)'}
+                    />
+                    <rect x={36 + c * 84} y="70" width="58" height="36" rx="5" fill={c === 1 ? 'rgba(255,77,0,0.22)' : 'rgba(255,255,255,0.06)'} />
+                    <rect x={36 + c * 84} y="114" width="44" height="5" rx="2.5" fill="rgba(255,255,255,0.35)" />
+                    <rect x={36 + c * 84} y="125" width="32" height="4" rx="2" fill="rgba(255,255,255,0.15)" />
+                  </g>
+                ))}
+
+                {/* Wavy Growth Curve across bottom of browser */}
+                <path d="M 28 198 Q 95 190, 145 170 T 272 152" stroke="#FF4D00" strokeWidth="2.5" strokeLinecap="round" />
+
+                {/* Trajectory Arcs Flying into Conversion Target / Cart */}
+                <path d="M 289 96 C 325 76, 345 76, 368 96" stroke="#FF4D00" strokeWidth="1.8" strokeDasharray="4 4" />
+                <path d="M 289 136 C 325 148, 345 148, 368 128" stroke="rgba(255,255,255,0.3)" strokeWidth="1.5" strokeDasharray="4 4" />
+
+                {/* Right Wireframe Cart / Conversion Box */}
+                <rect x="358" y="64" width="88" height="92" rx="16" fill="#140e0b" stroke="#FF4D00" strokeWidth="1.8" />
+                <rect x="374" y="84" width="24" height="24" rx="5" fill="rgba(255,77,0,0.25)" stroke="#FF4D00" />
+                <rect x="404" y="84" width="24" height="24" rx="5" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)" />
+                <rect x="374" y="116" width="54" height="22" rx="6" fill="rgba(255,77,0,0.15)" />
+
+                {/* Green/Orange Checkmark Badge */}
+                <circle cx="436" cy="68" r="13" fill="#FF4D00" />
+                <path d="M 430 68 L 434 72 L 442 64" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+
+                {/* Checkout Confirmation Pill below */}
+                <rect x="336" y="176" width="110" height="38" rx="19" fill="#120f0d" stroke="rgba(255,255,255,0.16)" />
+                <rect x="350" y="191" width="50" height="7" rx="3.5" fill="rgba(255,255,255,0.28)" />
+                <circle cx="424" cy="195" r="9" fill="#FF4D00" />
+                <path d="M 420 195 L 423 198 L 428 192" stroke="#ffffff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+
+              <div className="flex items-center justify-between pt-2 border-t border-white/10 font-mono text-[10px] text-white/50">
+                <span>• {data.title.toUpperCase()}</span>
+                <span className="text-[#FF4D00]">CONVERSION READY ✓</span>
+              </div>
             </div>
-            <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-white/40">
-              SCROLL TO EXPLORE
-            </span>
-          </div>
-
-          <div className="font-mono text-[10px] uppercase tracking-wider text-white/30 hidden sm:block">
-            ONYT STUDIO // CAPABILITY SPRINT
           </div>
         </div>
 
+        <div className="svc-hero-stagger flex items-center justify-between pt-4 border-t border-white/[0.08] font-mono text-[11px] uppercase tracking-widest text-white/40">
+          <span>SCROLL</span>
+          <span>SCROLL TO EXPLORE ~&gt;</span>
+        </div>
       </div>
     </section>
   );
 }
-

@@ -100,20 +100,12 @@ export default function AboutHero() {
           </div>
         </div>
 
-        {/* 3. Lower-Left Indicator: SCROLL / TO EXPLORE ↓ */}
-        <div className="absolute left-[5.2%] bottom-[6.5%] z-30 flex flex-col items-start font-mono text-[10px] uppercase tracking-widest text-white/40">
-          <span>SCROLL</span>
-          <span>TO EXPLORE</span>
-          <span className="text-xs mt-1 animate-bounce">↓</span>
-        </div>
+        
 
         {/* 4. Upper-Right Narrative: Paragraph + Signature Orange Bar */}
-        <div className="absolute right-[8.5%] top-[21.5%] z-30 max-w-[320px] text-left">
-          <p className="font-body text-[14px] text-white/80 leading-relaxed">
-            A creative growth studio where performance, brand and technology come together to turn ideas into measurable impact.
-          </p>
-          <div className="w-8 h-[2px] bg-[#FF4D00] mt-3.5" aria-hidden="true" />
-        </div>
+
+        
+        
 
         {/* 5. Lower-Right Category Labels: Divider + Stacked Labels */}
         <div className="absolute right-[8.5%] bottom-[12.5%] z-30 flex flex-col items-start text-left">
@@ -278,9 +270,7 @@ export default function AboutHero() {
 
         {/* Supporting Copy */}
         <div className="mt-6 pt-4 border-t border-white/10">
-          <p className="font-body text-sm text-white/80 leading-relaxed mb-3">
-            A creative growth studio where performance, brand and technology come together to turn ideas into measurable impact.
-          </p>
+
           <div className="w-8 h-[2px] bg-[#FF4D00]" />
         </div>
       </div>

@@ -1,108 +1,100 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
+import Link from 'next/link';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import { leadsService } from '@/services/leads.service';
+import { ArrowRight, ArrowLeft, Check, Phone, Mail, MessageCircle } from 'lucide-react';
 
-const AVAILABLE_SERVICES = [
-  'Website Development',
-  'Content Creation / Marketing',
-  'SEO / GEO',
+const INTEREST_OPTIONS = [
   'Performance Marketing',
-  'Web / App Development',
-  'Brand & Creative Direction',
-  'Other',
+  'Branding & Identity',
+  'Website Development',
+  'Scaling & CRO',
+  'Cyber Security',
+  'Something else',
 ];
 
 export default function ContactPage() {
-  const [desktopVideo, setDesktopVideo] = useState('/Digitory.mp4');
-  const [mobileVideo, setMobileVideo] = useState('/mobile.mp4');
-
-  useEffect(() => {
-    const fetchSettings = async () => {
-      try {
-        const { settingsService } = await import('@/services/settings.service');
-        const s = await settingsService.getSettings();
-        if (s.contactDesktopVideoUrl || s.desktopVideoUrl) setDesktopVideo(s.contactDesktopVideoUrl || s.desktopVideoUrl!);
-        if (s.contactMobileVideoUrl || s.mobileVideoUrl) setMobileVideo(s.contactMobileVideoUrl || s.mobileVideoUrl!);
-      } catch (err) {
-        console.error('Failed to load dynamic videos:', err);
-      }
-    };
-    fetchSettings();
-  }, []);
-
+  const [step, setStep] = useState(0); // 0..5 (6 steps)
   const [formState, setFormState] = useState({
     name: '',
-    phone: '',
     email: '',
     selectedServices: [] as string[],
-    otherServiceText: '',
     message: '',
+    phone: '',
+    consent: false,
   });
 
-  const [serviceError, setServiceError] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [errorMsg, setErrorMsg] = useState('');
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setFormState(prev => ({
-      ...prev,
-      [e.target.name]: e.target.value,
-    }));
-  };
+  // Calculate gamified charge percentage (6 fields)
+  const completedCount = [
+    formState.name.trim().length > 0,
+    formState.email.trim().includes('@'),
+    formState.selectedServices.length > 0,
+    formState.message.trim().length > 0,
+    formState.phone.trim().length > 0,
+    formState.consent,
+  ].filter(Boolean).length;
+
+  const chargePct = Math.round((completedCount / 6) * 100);
 
   const toggleService = (service: string) => {
-    setServiceError(false);
-    setFormState(prev => {
+    setErrorMsg('');
+    setFormState((prev) => {
       const exists = prev.selectedServices.includes(service);
-      const updated = exists
-        ? prev.selectedServices.filter(s => s !== service)
-        : [...prev.selectedServices, service];
-      return { ...prev, selectedServices: updated };
+      return {
+        ...prev,
+        selectedServices: exists
+          ? prev.selectedServices.filter((s) => s !== service)
+          : [...prev.selectedServices, service],
+      };
     });
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const canAdvance = () => {
+    if (step === 0) return formState.name.trim().length > 0;
+    if (step === 1) return /\S+@\S+\.\S+/.test(formState.email.trim());
+    if (step === 2) return formState.selectedServices.length > 0;
+    if (step === 3) return formState.message.trim().length > 0;
+    if (step === 4) return true; // phone optional
+    if (step === 5) return formState.consent;
+    return true;
+  };
 
-    if (formState.selectedServices.length === 0) {
-      setServiceError(true);
+  const handleNext = async () => {
+    setErrorMsg('');
+    if (!canAdvance()) {
+      if (step === 0) setErrorMsg('Please enter your name to continue.');
+      if (step === 1) setErrorMsg('Please enter a valid email address.');
+      if (step === 2) setErrorMsg('Please select at least one area of interest.');
+      if (step === 3) setErrorMsg('Please tell us briefly what you want to build or fix.');
+      if (step === 5) setErrorMsg('Please agree to be contacted about this enquiry.');
       return;
     }
 
+    if (step < 5) {
+      setStep((s) => s + 1);
+      return;
+    }
+
+    // Submit on final step
     setIsSubmitting(true);
     setSubmitStatus('idle');
-
-    const finalServices = formState.selectedServices.map(s => {
-      if (s === 'Other' && formState.otherServiceText.trim()) {
-        return `Other: ${formState.otherServiceText.trim()}`;
-      }
-      return s;
-    });
-
     try {
       await leadsService.submitContactMessage({
-        name: formState.name,
-        phone: formState.phone,
-        email: formState.email,
-        services: finalServices,
-        message: formState.message,
+        name: formState.name.trim(),
+        phone: formState.phone.trim() || 'Not provided',
+        email: formState.email.trim(),
+        services: formState.selectedServices,
+        message: formState.message.trim(),
       });
       setIsSubmitting(false);
       setSubmitStatus('success');
-      setFormState({
-        name: '',
-        phone: '',
-        email: '',
-        selectedServices: [],
-        otherServiceText: '',
-        message: '',
-      });
-      setServiceError(false);
     } catch (error) {
       console.error('Failed to submit contact message:', error);
       setIsSubmitting(false);
@@ -110,340 +102,410 @@ export default function ContactPage() {
     }
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && step !== 3) {
+      e.preventDefault();
+      handleNext();
+    }
+  };
+
+  const stepLabels = [
+    'What should we call you?',
+    'Where can we reach you?',
+    'What are you looking to build?',
+    'What are you trying to build or fix?',
+    'A number, if you would like a call · optional',
+    'Confirm & send your enquiry',
+  ];
+
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)] transition-colors duration-300 flex flex-col font-sans relative selection:bg-[var(--ac)] selection:text-white">
-      {/* Navigation */}
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--fg)] flex flex-col selection:bg-[var(--ac)] selection:text-white">
       <Nav />
 
-      <main className="flex-1 w-full bg-[var(--bg)] text-[var(--fg)] transition-colors duration-300">
+      <main className="flex-1 w-full bg-[var(--bg)] text-[var(--fg)]">
+        {/* ══ 01. CONVERSATIONAL HERO ══ */}
+        <section className="relative w-full min-h-[78vh] lg:min-h-[86vh] flex flex-col justify-between px-6 sm:px-10 lg:px-16 pt-28 sm:pt-36 pb-10 border-b border-[var(--ln)] overflow-hidden">
+          <div className="absolute top-1/3 right-[8%] w-[520px] h-[380px] bg-[#FF4D00]/[0.07] blur-[160px] rounded-full pointer-events-none" />
 
-        {/* Cinematic Hero Section */}
-        <section className="relative w-full h-[45vh] md:h-[65vh] md:min-h-[440px] flex items-center justify-center overflow-hidden bg-black">
-          {/* Background Video */}
-          <div className="absolute inset-0 w-full h-full z-0 select-none pointer-events-none opacity-70">
-            {/* Desktop Version */}
-            {desktopVideo && (
-              <video
-                key={desktopVideo}
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="auto"
-                className="hidden md:block w-full h-full object-cover scale-[1.01]"
-              >
-                <source src={desktopVideo} type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-            )}
-            {/* Mobile Version */}
-            {mobileVideo && (
-              <video
-                key={mobileVideo}
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="auto"
-                className="block md:hidden w-full h-full object-cover scale-[1.01]"
-              >
-                <source src={mobileVideo} type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
-            )}
-          </div>
-          <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg)] via-transparent to-black/60 z-10 pointer-events-none" />
-          <div className="relative z-20 text-center px-4 max-w-2xl">
-            <span className="inline-block px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[var(--ac)]/20 backdrop-blur-md text-[var(--ac)] border border-[var(--ac)]/30 mb-3">
-              Get in Touch
-            </span>
-            <h1 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight drop-shadow-sm font-display">
-              Let&apos;s Build Something Extraordinary
-            </h1>
+          <div className="max-w-[1440px] w-full mx-auto relative z-10 flex-1 flex flex-col justify-between gap-8">
+            {/* Breadcrumb */}
+            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--mut)]">
+              <Link href="/" className="hover:text-[var(--fg)] transition-colors">HOME</Link>
+              <span className="text-[var(--ac)]">~&gt;</span>
+              <span className="text-[var(--fg)] font-semibold">CONTACT</span>
+            </div>
+
+            {/* 12-Col Split: Headline Left + Conversational Chat Bubbles Right */}
+            <div className="my-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              <div className="lg:col-span-6 space-y-6">
+                <h1
+                  className="text-4xl sm:text-6xl lg:text-[4.4vw] xl:text-[4.8rem] font-extrabold tracking-tight text-[var(--fg)] uppercase leading-[0.92]"
+                  style={{ fontFamily: 'var(--d)' }}
+                >
+                  <span>Let&apos;s talk about what you want </span>
+                  <span className="relative inline-block text-[var(--ac)] pb-2">
+                    to build.
+                    <svg viewBox="0 0 220 14" fill="none" className="absolute left-0 bottom-0 w-full h-3" preserveAspectRatio="none">
+                      <path d="M 2 9 Q 55 2, 110 8 T 218 6" stroke="var(--ac)" strokeWidth="3" strokeLinecap="round" />
+                    </svg>
+                  </span>
+                </h1>
+
+                <p className="text-base sm:text-lg text-[var(--mut)] leading-relaxed max-w-lg" style={{ fontFamily: 'var(--b)' }}>
+                  Tell us where you are and where you want to get to. We will reply with honest next steps.
+                </p>
+              </div>
+
+              {/* Right: Conversational Trajectory Visual */}
+              <div className="lg:col-span-6 relative">
+                <div className="relative rounded-3xl border border-[var(--ln)] bg-[var(--cd)] p-6 sm:p-8 space-y-4 overflow-hidden shadow-2xl">
+                  <svg
+                    viewBox="0 0 420 190"
+                    className="absolute inset-0 w-full h-full pointer-events-none opacity-25"
+                    fill="none"
+                  >
+                    <path d="M 24 176 C 140 165, 250 130, 396 22" stroke="var(--ac)" strokeWidth="2" strokeDasharray="5 5" />
+                    <circle cx="396" cy="22" r="5" fill="var(--ac)" />
+                  </svg>
+
+                  <div className="relative z-10 flex justify-start">
+                    <div className="max-w-[82%] px-4 py-3 rounded-2xl rounded-bl-sm border border-[var(--ln)] bg-[#0d0b09] text-sm text-[var(--fg)] shadow-md">
+                      <p>“Hi ONYT, we&apos;d like to scale our brand and digital product.”</p>
+                      <span className="inline-flex gap-1 mt-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--ac)] animate-bounce" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--ac)] animate-bounce" style={{ animationDelay: '0.15s' }} />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--ac)] animate-bounce" style={{ animationDelay: '0.3s' }} />
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="relative z-10 flex justify-end">
+                    <div className="max-w-[82%] px-4 py-3 rounded-2xl rounded-br-sm border border-[var(--ac)]/45 bg-[#150d09] text-sm text-[var(--fg)] flex items-center gap-2.5 shadow-md">
+                      <span className="w-5 h-5 rounded-full bg-[var(--ac)] text-white flex items-center justify-center text-[10px] shrink-0">✓</span>
+                      <p>We will reply with honest next steps.</p>
+                    </div>
+                  </div>
+
+                  <div className="relative z-10 flex justify-start">
+                    <div className="max-w-[82%] px-4 py-3 rounded-2xl rounded-bl-sm border border-[var(--ln)] bg-[#0d0b09] text-sm font-semibold text-[var(--fg)] shadow-md">
+                      Now we&apos;re talking. Let&apos;s build it together!
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between pt-4 border-t border-[var(--ln)] font-mono text-[11px] uppercase tracking-widest text-[var(--mut)]">
+              <span>SCROLL |</span>
+              <a href="#conversation" className="text-[var(--ac)] hover:underline">
+                OR WRITE TO US BELOW ~&gt;
+              </a>
+            </div>
           </div>
         </section>
 
-        {/* Form and Info Section */}
-        <section id="contact-content" className="pt-6 pb-20 md:pt-10 md:pb-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-20 -mt-12 md:-mt-16">
-          {/* Grid Layout */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-
-            {/* Left Column (Cards and Map) */}
-            <div className="lg:col-span-5 flex flex-col gap-6">
-
-              {/* Phone and Email row */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-
-                {/* Phone Card */}
-                <a 
-                  href="tel:+917022511122" 
-                  className="flex flex-col items-center justify-center p-7 rounded-2xl bg-[var(--cd)] border border-[var(--ln)] shadow-sm hover:border-[var(--ac)]/60 hover:shadow-[0_8px_30px_rgba(255,77,0,0.15)] transition-all duration-300 transform hover:-translate-y-1 group"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-[var(--ac)]/15 flex items-center justify-center text-[var(--ac)] mb-3 group-hover:scale-110 transition-transform duration-300">
-                    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                    </svg>
-                  </div>
-                  <span className="text-[13px] font-bold text-[var(--ac)] uppercase tracking-wider mb-1">Phone</span>
-                  <span className="text-[var(--fg)] font-semibold text-center text-sm break-all">+91 70225 11122</span>
-                </a>
-
-                {/* Email Card */}
-                <a 
-                  href="mailto:hello@onyt.com" 
-                  className="flex flex-col items-center justify-center p-7 rounded-2xl bg-[var(--cd)] border border-[var(--ln)] shadow-sm hover:border-[var(--ac)]/60 hover:shadow-[0_8px_30px_rgba(255,77,0,0.15)] transition-all duration-300 transform hover:-translate-y-1 group"
-                >
-                  <div className="w-12 h-12 rounded-xl bg-[var(--ac)]/15 flex items-center justify-center text-[var(--ac)] mb-3 group-hover:scale-110 transition-transform duration-300">
-                    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                  </div>
-                  <span className="text-[13px] font-bold text-[var(--ac)] uppercase tracking-wider mb-1">Email</span>
-                  <span className="text-[var(--fg)] font-semibold text-center text-sm break-all">hello@onyt.com</span>
-                </a>
-
-              </div>
-
-              {/* Address Card */}
-              <div className="flex flex-col items-center justify-center p-7 rounded-2xl bg-[var(--cd)] border border-[var(--ln)] shadow-sm hover:border-[var(--ac)]/60 hover:shadow-[0_8px_30px_rgba(255,77,0,0.15)] transition-all duration-300 transform hover:-translate-y-1 group text-center">
-                <div className="w-12 h-12 rounded-xl bg-[var(--ac)]/15 flex items-center justify-center text-[var(--ac)] mb-3 group-hover:scale-110 transition-transform duration-300">
-                  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                </div>
-                <span className="text-[13px] font-bold text-[var(--ac)] uppercase tracking-wider mb-1">Studio</span>
-                <span className="text-[var(--fg)] font-semibold text-center text-sm leading-relaxed max-w-sm">
-                  ONYT DIGITAL STUDIO
-                  <br />
-                  #85, Vaibhav Bldg, Gandhi Bazaar, Basavangudi, Bangalore — 560004
+        {/* ══ 02. INTERACTIVE STEPPER FORM + WHAT HAPPENS NEXT ══ */}
+        <section id="conversation" className="w-full py-20 sm:py-24 px-6 sm:px-10 lg:px-16">
+          <div className="max-w-[1440px] mx-auto space-y-12">
+            {/* Section Header */}
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[var(--ln)] pb-8">
+              <div>
+                <span className="font-mono text-xs uppercase tracking-widest text-[var(--ac)] font-semibold block mb-2">
+                  START A CONVERSATION
                 </span>
-              </div>
-
-              {/* Map Card */}
-              <div className="relative rounded-2xl overflow-hidden border border-[var(--ln)] shadow-sm min-h-[280px] flex-1 w-full group">
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=Vaibhav+Bldg+Gandhi+Bazaar+Main+Road+Basavangudi+Bangalore"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="absolute top-4 left-4 z-10 bg-[var(--cd)] text-[var(--fg)] px-3.5 py-2 rounded-lg shadow-md border border-[var(--ln)] text-xs font-bold flex items-center gap-1.5 hover:border-[var(--ac)] transition-all active:scale-[0.97]"
+                <h2
+                  className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[var(--fg)] uppercase leading-[0.95]"
+                  style={{ fontFamily: 'var(--d)' }}
                 >
-                  Open in Maps
-                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                  </svg>
-                </a>
-                <iframe
-                  src="https://maps.google.com/maps?q=Vaibhav%20Bldg%20Gandhi%20Bazaar%20Main%20Road,%20Basavangudi,%20Bangalore&t=&z=15&ie=UTF8&iwloc=&output=embed"
-                  className="w-full h-full border-0 min-h-[280px]"
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
+                  Tell us about your project.
+                </h2>
               </div>
-
+              <p className="text-sm sm:text-base text-[var(--mut)] max-w-md" style={{ fontFamily: 'var(--b)' }}>
+                ~&gt; A few lines is enough. We will ask if we need more.
+              </p>
             </div>
 
-            {/* Right Column (Form) */}
-            <div className="lg:col-span-7 rounded-3xl bg-[var(--cd)] border border-[var(--ln)] p-8 sm:p-10 shadow-lg flex flex-col justify-between">
-              <div>
-                <div className="mb-6">
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--fg)] font-display">
-                    Send Us a Message
-                  </h2>
-                  <p className="text-sm opacity-70 mt-1">
-                    Fill in the details below and our team will get back to you promptly.
+            {/* Interactive Typeform-Style Card */}
+            <div className="rounded-3xl border border-[var(--ln)] bg-[var(--cd)] p-6 sm:p-10 lg:p-12 shadow-2xl space-y-12">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+                {/* Left Column: Gamified Charge Meter */}
+                <div className="lg:col-span-4 p-6 rounded-2xl border border-[var(--ln)] bg-[var(--bg)] flex flex-col items-center text-center space-y-5">
+                  <div className="relative w-28 h-28 flex items-center justify-center">
+                    <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
+                      <circle cx="50" cy="50" r="42" stroke="rgba(255,255,255,0.1)" strokeWidth="6" fill="none" />
+                      <circle
+                        cx="50"
+                        cy="50"
+                        r="42"
+                        stroke="var(--ac)"
+                        strokeWidth="6"
+                        fill="none"
+                        strokeDasharray="264"
+                        strokeDashoffset={264 - (264 * chargePct) / 100}
+                        strokeLinecap="round"
+                        className="transition-all duration-500"
+                      />
+                    </svg>
+                    <span className="absolute font-display text-2xl font-extrabold text-[var(--fg)]" style={{ fontFamily: 'var(--d)' }}>
+                      {chargePct}%
+                    </span>
+                  </div>
+
+                  {/* 6 Progress Dots */}
+                  <div className="flex items-center gap-2">
+                    {[0, 1, 2, 3, 4, 5].map((dotIdx) => (
+                      <button
+                        key={dotIdx}
+                        type="button"
+                        onClick={() => setStep(dotIdx)}
+                        aria-label={`Jump to step ${dotIdx + 1}`}
+                        className={`w-3 h-3 rounded-full transition-all cursor-pointer ${
+                          dotIdx === step
+                            ? 'bg-[var(--ac)] scale-125 shadow-[0_0_10px_var(--ac)]'
+                            : dotIdx < step
+                            ? 'bg-[var(--ac)]/60'
+                            : 'border border-[var(--ln)] bg-transparent'
+                        }`}
+                      />
+                    ))}
+                  </div>
+
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--mut)]">
+                    {chargePct}% CHARGED — {6 - completedCount} {6 - completedCount === 1 ? 'field' : 'fields'} remaining
                   </p>
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  {/* Name* */}
-                  <div className="space-y-1.5">
-                    <label htmlFor="name" className="text-sm font-semibold text-[var(--fg)] flex items-center gap-1">
-                      Name <span className="text-[var(--ac)] font-bold">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      name="name"
-                      required
-                      value={formState.name}
-                      onChange={handleChange}
-                      placeholder="Your full name"
-                      className="w-full rounded-xl border border-[var(--ln)] bg-[var(--bg)] px-4 py-3.5 text-sm text-[var(--fg)] placeholder:opacity-40 focus:border-[var(--ac)] focus:ring-2 focus:ring-[var(--ac)]/20 outline-none transition-all duration-200"
-                    />
-                  </div>
-
-                  {/* Phone* */}
-                  <div className="space-y-1.5">
-                    <label htmlFor="phone" className="text-sm font-semibold text-[var(--fg)] flex items-center gap-1">
-                      Phone <span className="text-[var(--ac)] font-bold">*</span>
-                    </label>
-                    <input
-                      type="tel"
-                      id="phone"
-                      name="phone"
-                      required
-                      value={formState.phone}
-                      onChange={handleChange}
-                      placeholder="+91 00000 00000"
-                      className="w-full rounded-xl border border-[var(--ln)] bg-[var(--bg)] px-4 py-3.5 text-sm text-[var(--fg)] placeholder:opacity-40 focus:border-[var(--ac)] focus:ring-2 focus:ring-[var(--ac)]/20 outline-none transition-all duration-200"
-                    />
-                  </div>
-
-                  {/* Email* */}
-                  <div className="space-y-1.5">
-                    <label htmlFor="email" className="text-sm font-semibold text-[var(--fg)] flex items-center gap-1">
-                      Email <span className="text-[var(--ac)] font-bold">*</span>
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      name="email"
-                      required
-                      value={formState.email}
-                      onChange={handleChange}
-                      placeholder="you@company.com"
-                      className="w-full rounded-xl border border-[var(--ln)] bg-[var(--bg)] px-4 py-3.5 text-sm text-[var(--fg)] placeholder:opacity-40 focus:border-[var(--ac)] focus:ring-2 focus:ring-[var(--ac)]/20 outline-none transition-all duration-200"
-                    />
-                  </div>
-
-                  {/* Services that you are looking for:* */}
-                  <div className="space-y-2.5 pt-1">
-                    <div className="flex items-center justify-between">
-                      <label className="text-sm font-semibold text-[var(--fg)] flex items-center gap-1">
-                        Services that you are looking for <span className="text-[var(--ac)] font-bold">*</span>
-                      </label>
-                      <span className="text-xs opacity-60 font-medium">Select all that apply</span>
+                {/* Right Column: Single-Question Stepper */}
+                <div className="lg:col-span-8" onKeyDown={handleKeyDown}>
+                  {submitStatus === 'success' ? (
+                    <div className="p-8 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 space-y-4">
+                      <div className="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center">
+                        <Check className="w-6 h-6" />
+                      </div>
+                      <h3 className="text-2xl sm:text-3xl font-bold text-[var(--fg)]" style={{ fontFamily: 'var(--d)' }}>
+                        Message received!
+                      </h3>
+                      <p className="text-sm sm:text-base text-[var(--mut)] leading-relaxed">
+                        Thank you, {formState.name}. A senior lead on our team will review your project details and reply to {formState.email} within one working day.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSubmitStatus('idle');
+                          setStep(0);
+                          setFormState({ name: '', email: '', selectedServices: [], message: '', phone: '', consent: false });
+                        }}
+                        className="px-6 py-2.5 rounded-full border border-[var(--ln)] text-xs font-mono uppercase tracking-wider hover:border-[var(--ac)] cursor-pointer"
+                      >
+                        Send another enquiry
+                      </button>
                     </div>
-
-                    <div className="flex flex-wrap gap-2.5">
-                      {AVAILABLE_SERVICES.map((service) => {
-                        const isSelected = formState.selectedServices.includes(service);
-                        return (
+                  ) : (
+                    <div className="space-y-6">
+                      <div className="flex items-center justify-between font-mono text-xs uppercase tracking-widest text-[var(--ac)] font-semibold">
+                        <span>ONYT ASKS —— 0{step + 1} / 06</span>
+                        {step > 0 && (
                           <button
                             type="button"
-                            key={service}
-                            onClick={() => toggleService(service)}
-                            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 flex items-center gap-2 cursor-pointer select-none border ${
-                              isSelected
-                                ? 'bg-[var(--ac)] text-white border-[var(--ac)] shadow-sm scale-[1.02]'
-                                : 'bg-[var(--bg)] text-[var(--fg)] border-[var(--ln)] hover:border-[var(--ac)]/40 hover:bg-[var(--cd)]'
-                            }`}
+                            onClick={() => setStep((s) => Math.max(0, s - 1))}
+                            className="inline-flex items-center gap-1 text-[var(--mut)] hover:text-[var(--fg)] cursor-pointer"
                           >
-                            <span
-                              className={`w-4 h-4 rounded-md flex items-center justify-center text-[10px] transition-colors ${
-                                isSelected
-                                  ? 'bg-white text-[var(--ac)]'
-                                  : 'border border-[var(--ln)] bg-[var(--cd)]'
-                              }`}
-                            >
-                              {isSelected && (
-                                <svg className="w-2.5 h-2.5 stroke-[3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                                </svg>
-                              )}
-                            </span>
-                            {service}
+                            <ArrowLeft className="w-3.5 h-3.5" />
+                            <span>Back</span>
                           </button>
-                        );
-                      })}
-                    </div>
+                        )}
+                      </div>
 
-                    {/* If "Other" is selected, give a text input for extra clarity */}
-                    {formState.selectedServices.includes('Other') && (
-                      <div className="pt-2 animate-fadeIn">
+                      <h3
+                        className="text-2xl sm:text-4xl font-bold text-[var(--fg)] tracking-tight"
+                        style={{ fontFamily: 'var(--d)' }}
+                      >
+                        {stepLabels[step]}
+                      </h3>
+
+                      {/* Step 0: Name */}
+                      {step === 0 && (
                         <input
                           type="text"
-                          name="otherServiceText"
-                          value={formState.otherServiceText}
-                          onChange={handleChange}
-                          placeholder="Please specify other service..."
-                          className="w-full rounded-xl border border-[var(--ln)] bg-[var(--bg)] px-4 py-3 text-sm text-[var(--fg)] placeholder:opacity-40 focus:border-[var(--ac)] focus:ring-2 focus:ring-[var(--ac)]/20 outline-none transition-all duration-200"
+                          autoFocus
+                          value={formState.name}
+                          onChange={(e) => { setErrorMsg(''); setFormState((p) => ({ ...p, name: e.target.value })); }}
+                          placeholder="Your full name"
+                          className="w-full rounded-xl border border-[var(--ln)] bg-[var(--bg)] px-5 py-4 text-base text-[var(--fg)] placeholder:opacity-40 focus:border-[var(--ac)] outline-none transition-all"
                         />
-                      </div>
-                    )}
-
-                    {/* Validation error if no service is selected */}
-                    {serviceError && (
-                      <p className="text-xs text-[var(--ac)] font-semibold flex items-center gap-1.5 pt-1">
-                        <svg className="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                        </svg>
-                        Please select at least one service.
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Message* */}
-                  <div className="space-y-1.5 pt-1">
-                    <label htmlFor="message" className="text-sm font-semibold text-[var(--fg)] flex items-center gap-1">
-                      Message <span className="text-[var(--ac)] font-bold">*</span>
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      required
-                      rows={4}
-                      value={formState.message}
-                      onChange={handleChange}
-                      placeholder="Tell us about your project, timeline, and goals..."
-                      className="w-full rounded-xl border border-[var(--ln)] bg-[var(--bg)] px-4 py-3.5 text-sm text-[var(--fg)] placeholder:opacity-40 focus:border-[var(--ac)] focus:ring-2 focus:ring-[var(--ac)]/20 outline-none transition-all duration-200 resize-none"
-                    />
-                  </div>
-
-                  <div className="mt-8 space-y-4">
-                    {/* Status Indicator */}
-                    {submitStatus === 'success' && (
-                      <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4 flex gap-3 text-emerald-400 text-sm">
-                        <svg className="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        <div>
-                          <span className="font-bold">Message sent successfully!</span> Thank you for reaching out. We will get back to you shortly.
-                        </div>
-                      </div>
-                    )}
-
-                    {submitStatus === 'error' && (
-                      <div className="bg-rose-500/10 border border-rose-500/30 rounded-xl p-4 flex gap-3 text-rose-400 text-sm">
-                        <svg className="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        <div>
-                          <span className="font-bold">Submission failed.</span> Please check your connection or try again.
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Submit Button */}
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full inline-flex justify-center items-center text-center rounded-xl bg-[var(--ac)] hover:bg-[var(--a2)] text-white px-6 py-4 text-[15px] font-bold transition-all duration-200 shadow-[0_4px_20px_rgba(255,77,0,0.25)] hover:shadow-[0_6px_25px_rgba(255,77,0,0.4)] active:scale-[0.99] cursor-pointer"
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <svg className="animate-spin h-5 w-5 mr-2 text-current" fill="none" viewBox="0 0 24 24">
-                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                          </svg>
-                          <span>Sending Message...</span>
-                        </>
-                      ) : (
-                        <span>Send Message ↗</span>
                       )}
-                    </button>
-                  </div>
-                </form>
+
+                      {/* Step 1: Email */}
+                      {step === 1 && (
+                        <input
+                          type="email"
+                          autoFocus
+                          value={formState.email}
+                          onChange={(e) => { setErrorMsg(''); setFormState((p) => ({ ...p, email: e.target.value })); }}
+                          placeholder="you@company.com"
+                          className="w-full rounded-xl border border-[var(--ln)] bg-[var(--bg)] px-5 py-4 text-base text-[var(--fg)] placeholder:opacity-40 focus:border-[var(--ac)] outline-none transition-all"
+                        />
+                      )}
+
+                      {/* Step 2: Services / Interest */}
+                      {step === 2 && (
+                        <div className="flex flex-wrap gap-3">
+                          {INTEREST_OPTIONS.map((service) => {
+                            const isSelected = formState.selectedServices.includes(service);
+                            return (
+                              <button
+                                type="button"
+                                key={service}
+                                onClick={() => toggleService(service)}
+                                className={`px-5 py-3 rounded-xl text-sm font-medium transition-all flex items-center gap-2.5 cursor-pointer border ${
+                                  isSelected
+                                    ? 'bg-[var(--ac)] text-white border-[var(--ac)] shadow-md'
+                                    : 'bg-[var(--bg)] text-[var(--fg)] border-[var(--ln)] hover:border-[var(--ac)]/50'
+                                }`}
+                              >
+                                <span className={`w-4 h-4 rounded flex items-center justify-center text-[10px] ${isSelected ? 'bg-white text-[var(--ac)]' : 'border border-[var(--ln)]'}`}>
+                                  {isSelected && '✓'}
+                                </span>
+                                <span>{service}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      {/* Step 3: Message */}
+                      {step === 3 && (
+                        <textarea
+                          autoFocus
+                          rows={4}
+                          value={formState.message}
+                          onChange={(e) => { setErrorMsg(''); setFormState((p) => ({ ...p, message: e.target.value })); }}
+                          placeholder="Who is it for, and what should change once it exists?"
+                          className="w-full rounded-xl border border-[var(--ln)] bg-[var(--bg)] px-5 py-4 text-base text-[var(--fg)] placeholder:opacity-40 focus:border-[var(--ac)] outline-none transition-all resize-none"
+                        />
+                      )}
+
+                      {/* Step 4: Phone (Optional) */}
+                      {step === 4 && (
+                        <input
+                          type="tel"
+                          autoFocus
+                          value={formState.phone}
+                          onChange={(e) => { setErrorMsg(''); setFormState((p) => ({ ...p, phone: e.target.value })); }}
+                          placeholder="+91 70225 11122"
+                          className="w-full rounded-xl border border-[var(--ln)] bg-[var(--bg)] px-5 py-4 text-base text-[var(--fg)] placeholder:opacity-40 focus:border-[var(--ac)] outline-none transition-all"
+                        />
+                      )}
+
+                      {/* Step 5: Consent */}
+                      {step === 5 && (
+                        <label className="flex items-start gap-3.5 p-5 rounded-xl border border-[var(--ln)] bg-[var(--bg)] cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={formState.consent}
+                            onChange={(e) => { setErrorMsg(''); setFormState((p) => ({ ...p, consent: e.target.checked })); }}
+                            className="mt-1 w-4 h-4 accent-[var(--ac)]"
+                          />
+                          <span className="text-sm text-[var(--fg)]/85 leading-relaxed">
+                            I agree to be contacted about this enquiry.
+                          </span>
+                        </label>
+                      )}
+
+                      {errorMsg && (
+                        <p className="text-xs font-mono text-[var(--ac)]">{errorMsg}</p>
+                      )}
+                      {submitStatus === 'error' && (
+                        <p className="text-xs font-mono text-rose-400">Submission failed. Please check your connection or email us directly.</p>
+                      )}
+
+                      <div className="flex items-center gap-4 pt-2">
+                        <button
+                          type="button"
+                          onClick={handleNext}
+                          disabled={isSubmitting}
+                          className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[var(--ac)] hover:bg-[var(--a2)] text-white font-mono text-xs uppercase tracking-wider font-bold transition-all shadow-[0_0_24px_rgba(255,77,0,0.35)] cursor-pointer"
+                        >
+                          <span>{isSubmitting ? 'Sending...' : step === 5 ? 'Send enquiry' : 'Continue'}</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </button>
+                        {step !== 3 && (
+                          <span className="hidden sm:inline font-mono text-[10.5px] uppercase tracking-widest text-[var(--mut)]">
+                            PRESS ENTER ↵
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* ~> WHAT HAPPENS NEXT Strip */}
+              <div className="pt-10 border-t border-[var(--ln)] space-y-6">
+                <span className="font-mono text-xs uppercase tracking-widest text-[var(--ac)] font-semibold block">
+                  ~&gt; WHAT HAPPENS NEXT
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                  {[
+                    { num: '01', title: 'We read it', desc: 'A person on the team reads your message, not a bot.' },
+                    { num: '02', title: 'We reply', desc: 'You get a considered answer by email, with questions where we need them.' },
+                    { num: '03', title: 'We talk it through', desc: 'If it is a fit, we set up a call to shape the work together.' },
+                  ].map((item) => (
+                    <div key={item.num} className="space-y-1.5 border-l-2 border-[var(--ac)]/40 pl-4">
+                      <span className="font-mono text-xs text-[var(--ac)] font-bold">{item.num}</span>
+                      <h4 className="font-display text-lg font-bold text-[var(--fg)]" style={{ fontFamily: 'var(--d)' }}>
+                        {item.title}
+                      </h4>
+                      <p className="text-sm text-[var(--mut)] leading-relaxed" style={{ fontFamily: 'var(--b)' }}>
+                        {item.desc}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
 
+            {/* Direct Contact Bar */}
+            <div className="rounded-3xl border border-[var(--ln)] bg-[var(--cd)] p-8 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+              <div className="space-y-1.5">
+                <h3 className="text-2xl font-bold text-[var(--fg)]" style={{ fontFamily: 'var(--d)' }}>
+                  Prefer to talk now?
+                </h3>
+                <p className="text-sm text-[var(--mut)]">
+                  Reach us directly. +91 70225 11122 · hello@onyt.com · #85, Vaibhav Bldg, Gandhi Bazaar, Basavangudi, Bangalore — 560004
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href="https://wa.me/917022511122"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[var(--ac)] hover:bg-[var(--a2)] text-white font-mono text-xs uppercase tracking-wider font-semibold transition-all"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  <span>WhatsApp us</span>
+                </a>
+                <a
+                  href="tel:+917022511122"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[var(--ln)] hover:border-[var(--ac)] text-[var(--fg)] font-mono text-xs uppercase tracking-wider transition-all"
+                >
+                  <Phone className="w-4 h-4 text-[var(--ac)]" />
+                  <span>Call us</span>
+                </a>
+                <a
+                  href="mailto:hello@onyt.com"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-[var(--ln)] hover:border-[var(--ac)] text-[var(--fg)] font-mono text-xs uppercase tracking-wider transition-all"
+                >
+                  <Mail className="w-4 h-4 text-[var(--ac)]" />
+                  <span>Email us</span>
+                </a>
+              </div>
+            </div>
           </div>
         </section>
       </main>
 
-      {/* Footer */}
       <Footer />
     </div>
   );

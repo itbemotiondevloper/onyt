@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 import { postsService } from '@/services/posts.service';
 import { ARTICLES_DATA } from '@/data/blogData';
 
@@ -10,19 +11,19 @@ export interface Article {
   id: string;
   slug: string;
   title: string;
+  excerpt?: string;
   date: string;
   image: string;
   category: string;
 }
 
-// Formatting helper
 const formatDate = (dateString: any) => {
   if (!dateString) return '';
   const dateObj = typeof dateString.toDate === 'function' ? dateString.toDate() : new Date(dateString);
   return dateObj.toLocaleDateString('en-US', {
     year: 'numeric',
-    month: 'long',
-    day: 'numeric'
+    month: 'short',
+    day: 'numeric',
   });
 };
 
@@ -30,6 +31,7 @@ const INITIAL_STORIES: Article[] = Object.values(ARTICLES_DATA).map((article: an
   id: article.slug,
   slug: article.slug,
   title: (article.title || '').replace(/Digitory/gi, 'ONYT'),
+  excerpt: (article.excerpt || '').replace(/Digitory/gi, 'ONYT'),
   date: article.date || 'July 2026',
   image: article.image || '/blogpage.jpg',
   category: article.category || 'Strategy',
@@ -44,11 +46,10 @@ export default function LatestStories({
   selectedCategory = 'All Blogs',
   searchQuery = '',
 }: LatestStoriesProps) {
-  const [visibleCount, setVisibleCount] = React.useState(12);
-  const [allStories, setAllStories] = React.useState<Article[]>(INITIAL_STORIES);
-  const [isLoading, setIsLoading] = React.useState(false);
+  const [visibleCount, setVisibleCount] = useState(12);
+  const [allStories, setAllStories] = useState<Article[]>(INITIAL_STORIES);
 
-  React.useEffect(() => {
+  useEffect(() => {
     let isMounted = true;
     async function loadPosts() {
       try {
@@ -58,23 +59,20 @@ export default function LatestStories({
             id: p._id || p.id || p.slug,
             slug: p.slug,
             title: (p.title || '').replace(/Digitory/gi, 'ONYT'),
+            excerpt: p.excerpt || '',
             date: formatDate(p.createdAt || p.publishedAt),
             image: p.featuredImage || '/hero-workspace.jpg',
             category: p.category?.name || p.categoryName || 'Strategy',
           }));
           setAllStories(mapped);
         }
-      } catch (err) {
-        console.warn('Backend posts fetch note:', err);
-      } finally {
-        if (isMounted) setIsLoading(false);
-      }
+      } catch {}
     }
     loadPosts();
     return () => { isMounted = false; };
   }, []);
 
-  const matchesFilter = (article: Article) => {
+  const filteredStories = allStories.filter((article) => {
     const matchesCategory =
       selectedCategory === 'All Blogs' ||
       article.category.toLowerCase() === selectedCategory.toLowerCase();
@@ -82,123 +80,139 @@ export default function LatestStories({
       searchQuery.trim() === '' ||
       article.title.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
-  };
+  });
 
-  const isFiltering = searchQuery.trim() !== '' || selectedCategory !== 'All Blogs';
-  const filteredStories = allStories.filter(matchesFilter);
+  const featured = filteredStories[0];
+  const gridStories = filteredStories.slice(1, visibleCount + 1);
 
   return (
-    <section className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-8 md:py-14">
-      {/* Section Header: Title */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 md:mb-12">
-        <div>
-          <div className="ey">Blog & Insights</div>
+    <section className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-12 md:py-16 space-y-16">
+      {/* Featured Article Split */}
+      {featured && (
+        <Link
+          href={`/blogs/${featured.slug}`}
+          className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-6 sm:p-10 rounded-3xl border border-[var(--ln)] bg-[var(--cd)] hover:border-[var(--ac)]/60 transition-all"
+        >
+          <div className="lg:col-span-6 space-y-5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="px-3 py-1 rounded-full bg-[var(--ac)] text-white font-mono text-[10.5px] uppercase tracking-widest font-bold">
+                FEATURED ARTICLE
+              </span>
+              <span className="px-3 py-1 rounded-full border border-[var(--ln)] text-[var(--mut)] font-mono text-[10.5px] uppercase tracking-widest">
+                {featured.category}
+              </span>
+            </div>
+
+            <h2
+              className="text-2xl sm:text-4xl font-bold tracking-tight text-[var(--fg)] leading-tight group-hover:text-[var(--ac)] transition-colors"
+              style={{ fontFamily: 'var(--d)' }}
+            >
+              {featured.title}
+            </h2>
+
+            {featured.excerpt && (
+              <p className="text-sm sm:text-base text-[var(--mut)] leading-relaxed line-clamp-3" style={{ fontFamily: 'var(--b)' }}>
+                {featured.excerpt}
+              </p>
+            )}
+
+            <div className="flex items-center justify-between pt-3 border-t border-[var(--ln)]">
+              <span className="font-mono text-xs text-[var(--mut)] uppercase tracking-wider">
+                {featured.date}
+              </span>
+              <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[var(--ac)] font-semibold">
+                <span>Read article</span>
+                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              </span>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6 relative aspect-[16/10] rounded-2xl overflow-hidden border border-[var(--ln)] bg-[#120f0d]">
+            <Image
+              src={featured.image}
+              alt={featured.title}
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-contain p-2 group-hover:scale-[1.03] transition-transform duration-700"
+            />
+          </div>
+        </Link>
+      )}
+
+      {/* Latest Stories Grid */}
+      <div className="space-y-8">
+        <div className="flex items-end justify-between border-b border-[var(--ln)] pb-5">
           <h2
-            className="text-3xl sm:text-4xl md:text-[46px] font-bold tracking-tight text-[var(--fg)] leading-[1.08]"
+            className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--fg)] uppercase"
             style={{ fontFamily: 'var(--d)' }}
           >
-            Latest <span style={{ color: 'var(--ac)' }}>Stories</span>
+            Latest <span className="text-[var(--ac)]">stories</span>
           </h2>
+          <span className="font-mono text-xs text-[var(--mut)] uppercase tracking-widest">
+            {filteredStories.length} ARTICLES
+          </span>
         </div>
-      </div>
 
-      {/* Article Grid */}
-      {isLoading ? (
-        <div className="text-center py-20 text-[var(--mut)] font-semibold animate-pulse" style={{ fontFamily: 'var(--b)' }}>
-          Loading stories...
-        </div>
-      ) : (() => {
-        const storiesToRender = isFiltering ? filteredStories : allStories;
-        if (storiesToRender.length === 0) {
-          return (
-            <div className="text-center py-16 text-[var(--mut)] font-semibold rounded-2xl border border-[var(--ln)] bg-[var(--cd)]" style={{ fontFamily: 'var(--b)' }}>
-              No stories found matching your criteria.
-            </div>
-          );
-        }
-        return (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            {storiesToRender.slice(0, visibleCount).map((article) => (
+        {filteredStories.length === 0 ? (
+          <div className="py-16 text-center text-[var(--mut)] font-mono text-sm">
+            No articles match your current filter.
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            {gridStories.map((story) => (
               <Link
-                key={article.id}
-                href={`/blogs/${article.slug}`}
-                className="group flex flex-col justify-between h-full bg-[var(--cd)] border border-[var(--ln)] hover:border-[var(--ac)]/60 rounded-[24px] p-5 sm:p-6 transition-all duration-300 hover:shadow-[0_12px_36px_rgba(0,0,0,0.35)] hover:-translate-y-1 cursor-pointer"
+                key={story.id}
+                href={`/blogs/${story.slug}`}
+                className="group rounded-2xl border border-[var(--ln)] bg-[var(--cd)] hover:border-[var(--ac)]/60 overflow-hidden flex flex-col justify-between transition-all duration-300"
               >
-                <div>
-                  {/* Image Card Container */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[16px] bg-[var(--bg)] border border-[var(--ln)]/60 mb-5">
-                    <Image
-                      src={encodeURI(article.image)}
-                      alt={article.title}
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-
-                  {/* Category Pill Tag */}
-                  <div className="mb-2.5">
-                    <span 
-                      className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ac)] font-mono"
-                      style={{ fontFamily: 'var(--b)' }}
-                    >
-                      {article.category}
-                    </span>
-                  </div>
-
-                  {/* Story Title */}
-                  <h3
-                    className="text-[18px] sm:text-[20px] font-bold leading-[1.28] tracking-[-0.02em] text-[var(--fg)] group-hover:text-[var(--ac)] transition-colors mb-2 line-clamp-2"
-                    style={{ fontFamily: 'var(--d)' }}
-                  >
-                    {article.title}
-                  </h3>
+                <div className="relative aspect-[16/10] bg-[#120f0d] overflow-hidden border-b border-[var(--ln)]">
+                  <Image
+                    src={story.image}
+                    alt={story.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                    className="object-contain p-2 group-hover:scale-[1.03] transition-transform duration-500"
+                  />
                 </div>
 
-                {/* Story Date / Footer */}
-                <div className="mt-5 pt-4 border-t border-[var(--ln)]/50 flex items-center justify-between text-xs text-[var(--mut)]">
-                  <span className="font-mono" style={{ fontFamily: 'var(--b)' }}>
-                    {article.date}
-                  </span>
-                  <span className="text-[var(--ac)] font-bold group-hover:translate-x-1 transition-transform inline-flex items-center text-sm">
-                    &rarr;
-                  </span>
+                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+                  <div>
+                    <div className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-widest text-[var(--ac)] mb-2">
+                      <span>{story.category}</span>
+                      <span className="text-[var(--mut)]">·</span>
+                      <span className="text-[var(--mut)]">{story.date}</span>
+                    </div>
+
+                    <h3
+                      className="text-lg sm:text-xl font-bold text-[var(--fg)] leading-snug group-hover:text-[var(--ac)] transition-colors line-clamp-2"
+                      style={{ fontFamily: 'var(--d)' }}
+                    >
+                      {story.title}
+                    </h3>
+                  </div>
+
+                  <div className="pt-3 border-t border-[var(--ln)] flex items-center justify-between font-mono text-xs uppercase tracking-wider text-[var(--mut)] group-hover:text-[var(--ac)]">
+                    <span>Read article</span>
+                    <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </div>
                 </div>
               </Link>
             ))}
           </div>
-        );
-      })()}
+        )}
 
-      {/* Load More Button */}
-      {!isLoading && (() => {
-        const storiesToRender = isFiltering ? filteredStories : allStories;
-        return visibleCount < storiesToRender.length && (
-          <div className="pt-12 md:pt-16 flex justify-center">
+        {filteredStories.length > visibleCount + 1 && (
+          <div className="pt-6 text-center">
             <button
               type="button"
-              onClick={() => setVisibleCount((prev) => prev + 6)}
-              className="btn px-8 py-3.5 text-sm cursor-pointer"
-              style={{ fontFamily: 'var(--b)' }}
+              onClick={() => setVisibleCount((v) => v + 9)}
+              className="px-7 py-3 rounded-full border border-[var(--ln)] hover:border-[var(--ac)] text-xs font-mono uppercase tracking-wider text-[var(--fg)] hover:text-[var(--ac)] transition-colors cursor-pointer"
             >
-              <span>Load More Stories</span>
-              <svg
-                className="w-4 h-4 ml-1"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M19 9l-7 7-7-7"
-                />
-              </svg>
+              Load more articles
             </button>
           </div>
-        );
-      })()}
+        )}
+      </div>
     </section>
   );
 }

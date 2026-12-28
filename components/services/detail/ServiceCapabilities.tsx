@@ -1,255 +1,138 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
-import Link from 'next/link';
+import React from 'react';
+import { Check } from 'lucide-react';
 import { ServiceDetailData } from './serviceDetailData';
 
-interface ServiceCapabilitiesProps {
-  data: ServiceDetailData;
-}
-
-export default function ServiceCapabilities({ data }: ServiceCapabilitiesProps) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const pinStageRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const activeIndexRef = useRef(0);
-  const activeItem = data.capabilities[activeIndex] || data.capabilities[0];
-
-  // Keep ref in sync for scroll callbacks
-  useEffect(() => {
-    activeIndexRef.current = activeIndex;
-  }, [activeIndex]);
-
-  useEffect(() => {
-    let ctx: any = null;
-    let isMounted = true;
-
-    const initAnimation = async () => {
-      if (typeof window === 'undefined') return;
-      if (window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) return;
-
-      const gsapModule = await import('gsap');
-      const stModule = await import('gsap/ScrollTrigger');
-      const gsap = gsapModule.gsap || gsapModule.default || gsapModule;
-      const ScrollTrigger = stModule.ScrollTrigger || stModule.default;
-
-      if (!gsap || !ScrollTrigger) return;
-      try {
-        gsap.registerPlugin(ScrollTrigger);
-      } catch {}
-
-      if (!isMounted || !sectionRef.current || !pinStageRef.current) return;
-
-      ctx = gsap.context(() => {
-        const isDesktop = window.innerWidth >= 1024;
-        const totalItems = data.capabilities.length;
-
-        if (isDesktop && totalItems > 1) {
-          // Pinned Scroll-Driven Capability Progression
-          ScrollTrigger.create({
-            trigger: sectionRef.current,
-            start: 'top top',
-            end: `+=${totalItems * 80}%`,
-            pin: pinStageRef.current,
-            scrub: 0.6,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              const p = self.progress;
-              const idx = Math.min(totalItems - 1, Math.floor(p * totalItems));
-              if (idx !== activeIndexRef.current) {
-                setActiveIndex(idx);
-                
-                // Animate dominant text transition
-                gsap.fromTo(
-                  '.capability-dominant-content',
-                  { opacity: 0.3, y: 18 },
-                  { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }
-                );
-              }
-            },
-          });
-        }
-      }, sectionRef);
-    };
-
-    initAnimation();
-
-    return () => {
-      isMounted = false;
-      if (ctx) ctx.revert();
-    };
-  }, [data.capabilities.length]);
-
+export default function ServiceCapabilities({ data }: { data: ServiceDetailData }) {
   return (
     <section
-      ref={sectionRef}
-      id="service-capabilities"
-      className="relative w-full bg-[#070605] border-b border-white/[0.08]"
-      aria-label="Capabilities Architecture"
+      id="build"
+      className="relative w-full py-24 sm:py-28 lg:py-32 px-6 sm:px-10 lg:px-16 border-b border-white/[0.08] bg-[#070605]"
     >
-      {/* Pinned Stage Container */}
-      <div
-        ref={pinStageRef}
-        className="w-full h-auto min-h-screen lg:h-[100svh] lg:min-h-[640px] lg:max-h-[1050px] flex flex-col justify-between px-6 sm:px-10 lg:px-16 py-12 lg:py-14 relative overflow-hidden"
-      >
-        {/* Ambient Warm Atmosphere */}
-        <div className="absolute top-1/3 left-[20%] w-[600px] h-[450px] bg-[#FF4D00]/[0.025] blur-[170px] rounded-full pointer-events-none z-0" />
+      <div className="max-w-[1440px] mx-auto space-y-14">
+        {/* Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-8">
+          <h2
+            className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F2EDE6] uppercase leading-[0.94]"
+            style={{ fontFamily: 'var(--d)' }}
+          >
+            {data.buildTitle.split(' ').slice(0, -1).join(' ')}{' '}
+            <span className="relative inline-block text-[#FF4D00] pb-2">
+              {data.buildTitle.split(' ').slice(-1)[0]}
+              <svg viewBox="0 0 180 12" fill="none" className="absolute left-0 bottom-0 w-full h-2.5" preserveAspectRatio="none">
+                <path d="M 2 8 Q 45 2, 90 7 T 178 5" stroke="#FF4D00" strokeWidth="2.5" strokeLinecap="round" />
+              </svg>
+            </span>
+          </h2>
+          <p className="font-body text-sm sm:text-base text-white/65 max-w-md" style={{ fontFamily: 'var(--b)' }}>
+            ~&gt; {data.buildSubtitle}
+          </p>
+        </div>
 
-        <div className="max-w-[1440px] w-full mx-auto relative z-10 flex flex-col justify-between h-full my-auto">
-          
-          {/* =========================================================================
-              TOP ARCHITECTURAL STRIP: Section Title & Navigation Index
-              ========================================================================= */}
-          <div className="w-full flex items-center justify-between pb-6 border-b border-white/10">
-            <div className="flex items-center gap-3">
-              <span className="w-2 h-2 rounded-full bg-[#FF4D00] animate-pulse" />
-              <h2
-                className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#F2EDE6] uppercase"
-                style={{ fontFamily: 'var(--d)' }}
-              >
-                WHAT WE DO.
-              </h2>
-            </div>
-
-            {/* Capability Direct Clickable Pills */}
-            <div className="flex items-center gap-2 sm:gap-3">
-              {data.capabilities.map((item, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setActiveIndex(idx)}
-                  className={`px-3 py-1.5 rounded-lg font-mono text-xs transition-all duration-300 cursor-pointer ${
-                    activeIndex === idx
-                      ? 'bg-[#FF4D00] text-black font-bold shadow-[0_0_15px_rgba(255,77,0,0.5)]'
-                      : 'bg-white/[0.03] text-white/50 border border-white/10 hover:border-white/30 hover:text-white'
-                  }`}
-                  aria-label={`Jump to capability ${item.title}`}
-                >
-                  {item.number}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* =========================================================================
-              MAIN INTERACTIVE CAPABILITY THEATER (Occupies dominant viewport)
-              ========================================================================= */}
-          <div className="w-full my-auto py-8 sm:py-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            
-            {/* LEFT: Dominant Active Capability Presentation */}
-            <div className="lg:col-span-7 flex flex-col justify-center capability-dominant-content">
-              <div className="flex items-center gap-2 mb-4">
+        {/* Stacked Sticky Cards (Each subsequent card stacks smoothly over the previous one) */}
+        <div className="space-y-8 lg:space-y-12">
+          {data.builds.map((b, idx) => (
+            <div
+              key={b.num}
+              className="lg:sticky rounded-3xl border border-[#FF4D00]/35 bg-[#0c0a08] shadow-[0_-18px_50px_rgba(0,0,0,0.85)] p-7 sm:p-10 lg:p-12 space-y-8"
+              style={{
+                top: `${96 + idx * 24}px`,
+                zIndex: 10 + idx,
+              }}
+            >
+              {/* Top Bar with Wavy SVG Progress Line */}
+              <div className="flex items-center justify-between gap-4 pb-5 border-b border-white/10">
                 <span className="font-mono text-xs uppercase tracking-widest text-[#FF4D00] font-semibold">
-                  CAPABILITY // {activeItem.number}
+                  BUILD {b.num}
                 </span>
-                <span className="text-white/20">|</span>
-                <span className="font-mono text-xs text-white/40 uppercase tracking-wider">
-                  CORE DELIVERABLE
+
+                <svg viewBox="0 0 260 14" className="hidden sm:block flex-1 max-w-[260px] h-3.5" fill="none">
+                  <path
+                    d="M 2 7 Q 34 2, 66 7 T 130 7 T 194 7 T 258 7"
+                    stroke="rgba(255,255,255,0.15)"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                  />
+                  <path
+                    d="M 2 7 Q 34 2, 66 7 T 130 7 T 194 7 T 258 7"
+                    stroke="#FF4D00"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeDasharray="260"
+                    strokeDashoffset={260 - ((idx + 1) / data.builds.length) * 260}
+                  />
+                </svg>
+
+                <span className="font-mono text-xs text-white/50">
+                  {b.num} / 0{data.builds.length}
                 </span>
               </div>
 
-              {/* Dominant Headline */}
-              <h3
-                className="font-display text-4xl sm:text-6xl lg:text-[4.2vw] xl:text-[4.8rem] font-bold text-[#F2EDE6] uppercase tracking-tight leading-[0.92] mb-6"
-                style={{ fontFamily: 'var(--d)' }}
-              >
-                {activeItem.title}
-              </h3>
-
-              {/* Expansive Editorial Copy */}
-              <p
-                className="font-body text-base sm:text-lg lg:text-xl text-white/75 leading-relaxed max-w-xl mb-8 font-light"
-                style={{ fontFamily: 'var(--b)' }}
-              >
-                {activeItem.description}
-              </p>
-
-              {/* Primary Action Button */}
-              <div>
-                <Link
-                  href={activeItem.link || '/contact'}
-                  className="inline-flex items-center gap-3 px-6 py-3.5 rounded-xl border border-white/20 bg-white/[0.02] text-white hover:border-[#FF4D00] hover:bg-[#FF4D00] hover:text-black font-mono text-xs uppercase tracking-widest font-semibold transition-all duration-300 shadow-[0_4px_20px_rgba(255,77,0,0.15)] group"
-                >
-                  <span>DISCUSS {activeItem.title}</span>
-                  <span className="text-base group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform">
-                    ↗
-                  </span>
-                </Link>
-              </div>
-            </div>
-
-            {/* RIGHT: Interactive Architecture Selector & Deliverables List */}
-            <div className="lg:col-span-5 flex flex-col space-y-3.5">
-              <span className="font-mono text-[11px] uppercase tracking-widest text-white/40 block pb-2 border-b border-white/10">
-                CAPABILITY MATRIX // SELECT OR SCROLL
-              </span>
-
-              {data.capabilities.map((item, idx) => {
-                const isActive = activeIndex === idx;
-
-                return (
-                  <div
-                    key={idx}
-                    onClick={() => setActiveIndex(idx)}
-                    className={`group p-4 sm:p-5 rounded-2xl cursor-pointer transition-all duration-400 border flex items-center justify-between ${
-                      isActive
-                        ? 'bg-[#120F0C] border-[#FF4D00] shadow-[0_10px_30px_rgba(255,77,0,0.15)] -translate-x-1'
-                        : 'bg-white/[0.015] border-white/10 hover:border-white/25 hover:bg-white/[0.03]'
-                    }`}
+              {/* 2-Column Split: Left Watermark + Summary | Right Grid-Backed Checklist */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+                <div className="lg:col-span-6 relative flex flex-col justify-between space-y-6">
+                  {/* Giant Outlined Watermark Numeral */}
+                  <span
+                    aria-hidden="true"
+                    className="font-display text-7xl sm:text-8xl font-extrabold leading-none select-none pointer-events-none"
+                    style={{
+                      fontFamily: 'var(--d)',
+                      color: 'transparent',
+                      WebkitTextStroke: '1px rgba(255,77,0,0.28)',
+                    }}
                   >
-                    <div className="flex items-center gap-4">
-                      <span
-                        className={`font-mono text-xs font-semibold ${
-                          isActive ? 'text-[#FF4D00]' : 'text-white/40 group-hover:text-white/70'
-                        }`}
-                      >
-                        {item.number}
-                      </span>
-                      <div>
-                        <h4
-                          className={`font-display text-base sm:text-lg font-bold uppercase tracking-tight transition-colors ${
-                            isActive ? 'text-[#F2EDE6]' : 'text-white/60 group-hover:text-white'
-                          }`}
-                          style={{ fontFamily: 'var(--d)' }}
-                        >
-                          {item.title}
-                        </h4>
-                      </div>
-                    </div>
+                    {b.num}
+                  </span>
 
-                    <div className="flex items-center gap-2">
-                      {isActive && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D00] animate-ping" />
-                      )}
-                      <span
-                        className={`text-sm transition-transform duration-300 ${
-                          isActive
-                            ? 'text-[#FF4D00] translate-x-1'
-                            : 'text-white/30 group-hover:text-white'
-                        }`}
-                      >
-                        ↗
-                      </span>
-                    </div>
+                  <div>
+                    <h3
+                      className="font-display text-2xl sm:text-4xl font-bold text-[#F2EDE6] uppercase tracking-tight mb-3"
+                      style={{ fontFamily: 'var(--d)' }}
+                    >
+                      {b.title}
+                    </h3>
+                    <p className="font-body text-base text-white/75 leading-relaxed" style={{ fontFamily: 'var(--b)' }}>
+                      {b.tagline}
+                    </p>
                   </div>
-                );
-              })}
+
+                  <div className="p-4 rounded-xl bg-black/50 border border-white/[0.08]">
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-[#FF4D00] block mb-1">
+                      {b.noteLabel}
+                    </span>
+                    <p className="font-body text-sm text-white/70" style={{ fontFamily: 'var(--b)' }}>
+                      {b.noteText}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Right: Square Grid-Backed Inset Box */}
+                <div
+                  className="lg:col-span-6 rounded-2xl border border-white/10 bg-[#080706] p-6 sm:p-8 flex flex-col justify-between"
+                  style={{
+                    backgroundImage:
+                      'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
+                    backgroundSize: '24px 24px',
+                  }}
+                >
+                  <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/10 font-mono text-[11px] uppercase tracking-widest text-white/50">
+                    <span>WHAT&apos;S INCLUDED</span>
+                    <span className="text-[#FF4D00]">0{b.included.length}</span>
+                  </div>
+
+                  <div className="space-y-3 my-auto">
+                    {b.included.map((inc, i) => (
+                      <div key={i} className="flex items-start gap-3 font-body text-sm sm:text-[15px] text-white/80" style={{ fontFamily: 'var(--b)' }}>
+                        <Check className="w-4 h-4 text-[#FF4D00] mt-0.5 flex-shrink-0" />
+                        <span>{inc}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
-
-          </div>
-
-          {/* =========================================================================
-              BOTTOM PROGRESS RAIL (Synchronized with Active State)
-              ========================================================================= */}
-          <div className="w-full pt-4 border-t border-white/10 flex items-center justify-between text-white/40 font-mono text-[11px]">
-            <span>SCROLL OR CLICK TO CYCLE CAPABILITIES</span>
-            <div className="flex items-center gap-1.5">
-              <span>{String(activeIndex + 1).padStart(2, '0')}</span>
-              <span>/</span>
-              <span>{String(data.capabilities.length).padStart(2, '0')}</span>
-            </div>
-          </div>
-
+          ))}
         </div>
       </div>
     </section>

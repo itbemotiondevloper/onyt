@@ -99,20 +99,20 @@ export default function AboutPrinciples() {
         const headingTl = gsap.timeline({
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 80%',
+            start: 'top 86%',
             toggleActions: 'play none none reverse',
           },
         });
 
         headingTl.to(
           headingTextRef.current,
-          { yPercent: 0, duration: 0.8, ease: 'power3.out' },
+          { yPercent: 0, duration: 0.4, ease: 'power3.out' },
           0.0
         );
         headingTl.to(
           introTextRef.current,
-          { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' },
-          0.2
+          { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' },
+          0.08
         );
 
         // -----------------------------------------------------------------
@@ -136,8 +136,7 @@ export default function AboutPrinciples() {
         }
 
         // -----------------------------------------------------------------
-        // 4. Right Side Rows: Slowly Reveal "One Scroll One Reveal"
-        // As user scrolls down naturally, each row reveals individually
+        // 4. Right Side Rows: Snappy Scroll Reveal
         // -----------------------------------------------------------------
         PRINCIPLES.forEach((_, idx) => {
           const rowEl = rowRefs.current[idx];
@@ -151,7 +150,7 @@ export default function AboutPrinciples() {
           const rowTl = gsap.timeline({
             scrollTrigger: {
               trigger: rowEl,
-              start: 'top 76%',
+              start: 'top 86%',
               toggleActions: 'play none none reverse',
             },
           });
@@ -160,7 +159,7 @@ export default function AboutPrinciples() {
           if (div) {
             rowTl.to(
               div,
-              { scaleX: 1, duration: 0.7, ease: 'power2.out' },
+              { scaleX: 1, duration: 0.35, ease: 'power2.out' },
               0.0
             );
           }
@@ -169,8 +168,8 @@ export default function AboutPrinciples() {
           if (num) {
             rowTl.to(
               num,
-              { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' },
-              0.08
+              { opacity: 1, y: 0, duration: 0.25, ease: 'power2.out' },
+              0.04
             );
           }
 
@@ -178,8 +177,8 @@ export default function AboutPrinciples() {
           if (title) {
             rowTl.to(
               title,
-              { yPercent: 0, duration: 0.75, ease: 'power3.out' },
-              0.1
+              { yPercent: 0, duration: 0.38, ease: 'power3.out' },
+              0.05
             );
           }
 
@@ -187,8 +186,8 @@ export default function AboutPrinciples() {
           if (desc) {
             rowTl.to(
               desc,
-              { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' },
-              0.18
+              { opacity: 1, y: 0, duration: 0.32, ease: 'power2.out' },
+              0.08
             );
           }
         });
@@ -202,12 +201,12 @@ export default function AboutPrinciples() {
           gsap.timeline({
             scrollTrigger: {
               trigger: lastRow,
-              start: 'bottom 82%',
+              start: 'bottom 88%',
               toggleActions: 'play none none reverse',
             },
           }).to(
             bottomDivider,
-            { scaleX: 1, duration: 0.7, ease: 'power2.out' },
+            { scaleX: 1, duration: 0.35, ease: 'power2.out' },
             0.0
           );
         }

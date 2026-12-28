@@ -1,194 +1,110 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ServiceDetailData } from './serviceDetailData';
 
-interface ServiceValueProps {
-  data: ServiceDetailData;
-}
-
-export default function ServiceValue({ data }: ServiceValueProps) {
+export default function ServiceValue({ data }: { data: ServiceDetailData }) {
   const sectionRef = useRef<HTMLElement>(null);
-  const pinContainerRef = useRef<HTMLDivElement>(null);
-  const headlineRef = useRef<HTMLHeadingElement>(null);
-  const narrativeRef = useRef<HTMLDivElement>(null);
-  const metricsGridRef = useRef<HTMLDivElement>(null);
+  const introRef = useRef<HTMLParagraphElement>(null);
+  const [revealProgress, setRevealProgress] = useState(0);
+
+  const words = data.overviewIntro.split(' ');
 
   useEffect(() => {
-    let ctx: any = null;
-    let isMounted = true;
-
-    const initAnimation = async () => {
-      if (typeof window === 'undefined') return;
-      if (window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) return;
-
-      const gsapModule = await import('gsap');
-      const stModule = await import('gsap/ScrollTrigger');
-      const gsap = gsapModule.gsap || gsapModule.default || gsapModule;
-      const ScrollTrigger = stModule.ScrollTrigger || stModule.default;
-
-      if (!gsap || !ScrollTrigger) return;
-      try {
-        gsap.registerPlugin(ScrollTrigger);
-      } catch {}
-
-      if (!isMounted || !sectionRef.current || !pinContainerRef.current) return;
-
-      ctx = gsap.context(() => {
-        const isDesktop = window.innerWidth >= 1024;
-
-        if (isDesktop) {
-          // -------------------------------------------------------------
-          // SIGNATURE 4-STAGE PINNED SCROLL SEQUENCE
-          // Stage 1: Headline centered, huge.
-          // Stage 2: Headline scales down & repositions upward; narrative enters.
-          // Stage 3: 4 proof metrics enter around the typography in an editorial grid.
-          // Stage 4: Resolved full-screen composition settles before release.
-          // -------------------------------------------------------------
-          const masterTl = gsap.timeline({
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top top',
-              end: '+=200%',
-              pin: pinContainerRef.current,
-              scrub: 0.8,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-            },
-          });
-
-          // STAGE 1 -> STAGE 2: Statement transformation & Narrative reveal
-          masterTl
-            .fromTo(
-              headlineRef.current,
-              { scale: 1.15, y: 40, opacity: 0.95 },
-              { scale: 0.88, y: -45, opacity: 1, duration: 1, ease: 'power2.inOut' },
-              0
-            )
-            .fromTo(
-              narrativeRef.current,
-              { opacity: 0, y: 50 },
-              { opacity: 1, y: -15, duration: 0.9, ease: 'power2.out' },
-              0.4
-            );
-
-          // STAGE 2 -> STAGE 3 & 4: Metrics Progressive Entry into Resolved Composition
-          masterTl.fromTo(
-            metricsGridRef.current,
-            { opacity: 0, y: 60 },
-            { opacity: 1, y: 0, duration: 1, ease: 'power3.out' },
-            0.9
-          );
-
-          if (metricsGridRef.current) {
-            const metricItems = metricsGridRef.current.querySelectorAll('.metric-cell');
-            masterTl.fromTo(
-              metricItems,
-              { opacity: 0, y: 35, scale: 0.92 },
-              { opacity: 1, y: 0, scale: 1, duration: 0.8, stagger: 0.1, ease: 'power2.out' },
-              1.1
-            );
-          }
-        } else {
-          // Mobile: Clean viewport fade-in without locking
-          gsap.fromTo(
-            [headlineRef.current, narrativeRef.current, metricsGridRef.current],
-            { opacity: 0, y: 30 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.8,
-              stagger: 0.15,
-              ease: 'power3.out',
-              scrollTrigger: {
-                trigger: sectionRef.current,
-                start: 'top 80%',
-              },
-            }
-          );
-        }
-      }, sectionRef);
+    const handleScroll = () => {
+      if (!sectionRef.current) return;
+      const rect = sectionRef.current.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const progress = Math.min(1, Math.max(0, (vh * 0.75 - rect.top) / (rect.height * 0.65)));
+      setRevealProgress(progress);
     };
-
-    initAnimation();
-
-    return () => {
-      isMounted = false;
-      if (ctx) ctx.revert();
-    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
     <section
       ref={sectionRef}
-      id="service-value"
-      className="relative w-full bg-[#070605] border-b border-white/[0.08]"
-      aria-label="The Impact Statement"
+      id="overview"
+      className="relative w-full py-24 sm:py-28 lg:py-32 px-6 sm:px-10 lg:px-16 border-b border-white/[0.08] bg-[#070605]"
     >
-      {/* Pinned Stage Container (Desktop occupies exactly 1 screen) */}
-      <div
-        ref={pinContainerRef}
-        className="w-full h-auto min-h-screen lg:h-[100svh] lg:min-h-[640px] lg:max-h-[1050px] flex flex-col justify-center items-center px-6 sm:px-10 lg:px-16 py-16 lg:py-0 relative overflow-hidden"
-      >
-        {/* Ambient Subtle Radial Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-[#FF4D00]/[0.035] blur-[170px] rounded-full pointer-events-none z-0" />
+      <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        {/* Sticky Left Column with Scroll-Linked Word-by-Word Reveal */}
+        <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+          <h2
+            className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F2EDE6] uppercase leading-[0.94]"
+            style={{ fontFamily: 'var(--d)' }}
+          >
+            {data.overviewTitle.split(' ').slice(0, -1).join(' ')}{' '}
+            <span className="relative inline-block text-[#FF4D00] pb-2">
+              {data.overviewTitle.split(' ').slice(-1)[0]}
+              <svg viewBox="0 0 180 12" fill="none" className="absolute left-0 bottom-0 w-full h-2.5" preserveAspectRatio="none">
+                <path d="M 2 8 Q 45 2, 90 7 T 178 5" stroke="#FF4D00" strokeWidth="2.5" strokeLinecap="round" />
+              </svg>
+            </span>
+          </h2>
 
-        <div className="max-w-[1440px] w-full mx-auto relative z-10 flex flex-col items-center justify-center text-center">
-          
-          {/* =========================================================================
-              STAGE 1 & 2: THE DOMINANT IMPACT STATEMENT (Centered Full-Width Typography)
-              ========================================================================= */}
-          <div className="w-full flex flex-col items-center justify-center will-change-transform">
-            <h2
-              ref={headlineRef}
-              className="font-display text-[9vw] sm:text-[7.5vw] lg:text-[5.4vw] xl:text-[6.2rem] font-bold tracking-tight text-[#F2EDE6] uppercase leading-[0.90] select-none text-center"
-              style={{ fontFamily: 'var(--d)' }}
-            >
-              <span>{data.valueHeadingWhite}</span>{' '}
-              <span className="text-[#FF4D00] inline-block">{data.valueHeadingOrange}</span>
-            </h2>
+          <p className="font-body text-sm sm:text-base text-white/60" style={{ fontFamily: 'var(--b)' }}>
+            ~&gt; {data.overviewSubtitle}
+          </p>
 
-            {/* Supporting Editorial Statement */}
+          {/* Word-by-word scroll reveal statement */}
+          <p
+            ref={introRef}
+            className="font-display text-xl sm:text-2xl font-medium leading-snug tracking-tight pt-2"
+            style={{ fontFamily: 'var(--d)' }}
+          >
+            {words.map((word, idx) => {
+              const threshold = idx / Math.max(1, words.length - 1);
+              const isLit = revealProgress >= threshold * 0.85;
+              return (
+                <span
+                  key={idx}
+                  className="inline-block mr-1.5 transition-opacity duration-300"
+                  style={{
+                    color: '#F2EDE6',
+                    opacity: isLit ? 1 : 0.25,
+                  }}
+                >
+                  {word}
+                </span>
+              );
+            })}
+          </p>
+        </div>
+
+        {/* Scrolling Right Column: 5 Problem -> Answer Cards with Gradient Hairline Divider */}
+        <div className="lg:col-span-7 space-y-5">
+          <div className="flex items-center justify-between pb-3 border-b border-white/10 font-mono text-xs uppercase tracking-widest text-white/45">
+            <span>PROBLEMS WE HELP SOLVE</span>
+            <span className="text-[#FF4D00]">0{data.problems.length}</span>
+          </div>
+
+          {data.problems.map((item) => (
             <div
-              ref={narrativeRef}
-              className="mt-6 sm:mt-8 max-w-2xl mx-auto will-change-transform"
+              key={item.num}
+              className="p-6 sm:p-8 rounded-2xl border border-white/10 bg-[#0c0a08] hover:border-[#FF4D00]/45 transition-colors space-y-4"
             >
-              <p
-                className="font-body text-base sm:text-lg lg:text-[1.2rem] text-white/75 leading-relaxed font-light"
-                style={{ fontFamily: 'var(--b)' }}
-              >
-                {data.valueParagraph}
+              <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-white/40">
+                <span>{item.num} · THE PROBLEM</span>
+                <span className="text-[#FF4D00]">OUR ANSWER</span>
+              </div>
+
+              <p className="font-display text-lg sm:text-xl font-bold text-[#F2EDE6] leading-snug" style={{ fontFamily: 'var(--d)' }}>
+                “{item.problem}”
+              </p>
+
+              {/* Hairline with ONYT orange-to-transparent gradient segment */}
+              <div className="h-[1px] w-full bg-white/10 relative overflow-hidden">
+                <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-[#FF4D00] to-[#FF8540]" />
+              </div>
+
+              <p className="font-body text-sm sm:text-base text-white/75 leading-relaxed" style={{ fontFamily: 'var(--b)' }}>
+                {item.answer}
               </p>
             </div>
-          </div>
-
-          {/* =========================================================================
-              STAGE 3 & 4: BALANCED EDITORIAL PROOF GRID (4 Distributed Pillars)
-              ========================================================================= */}
-          <div
-            ref={metricsGridRef}
-            className="w-full mt-10 sm:mt-14 lg:mt-16 pt-8 sm:pt-10 border-t border-white/10 will-change-transform"
-          >
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-10 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
-              {data.metrics.map((metric, idx) => (
-                <div
-                  key={idx}
-                  className="metric-cell flex flex-col items-center justify-center px-4 py-3 sm:py-0 text-center space-y-2 group"
-                >
-                  <span
-                    className="font-display text-4xl sm:text-5xl lg:text-[3.2vw] xl:text-[3.8rem] font-bold text-[#F2EDE6] tracking-tight leading-none group-hover:text-[#FF4D00] transition-colors duration-300"
-                    style={{ fontFamily: 'var(--d)' }}
-                  >
-                    {metric.value}
-                  </span>
-                  <span className="font-mono text-[10px] sm:text-xs uppercase tracking-widest text-white/50">
-                    {metric.label}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
+          ))}
         </div>
       </div>
     </section>

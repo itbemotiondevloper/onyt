@@ -1,109 +1,204 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { Play } from 'lucide-react';
-import { IndustryDetailContent } from './industryDetailData';
+import { ArrowRight } from 'lucide-react';
+import { IndustryDetailData } from './industryDetailData';
 
-export default function IndDetailHero({ data }: { data: IndustryDetailContent }) {
+export default function IndDetailHero({ data }: { data: IndustryDetailData }) {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    let ctx: any;
+    const run = async () => {
+      if (typeof window === 'undefined') return;
+      if (window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) return;
+      const gsapModule = await import('gsap');
+      const gsap = gsapModule.gsap || gsapModule.default || gsapModule;
+      if (!gsap || !sectionRef.current) return;
+
+      ctx = gsap.context(() => {
+        gsap.fromTo(
+          '.ind-hero-stagger',
+          { opacity: 0, y: 24 },
+          { opacity: 1, y: 0, duration: 0.75, stagger: 0.1, ease: 'power3.out' }
+        );
+        gsap.fromTo(
+          '.ind-chart-node',
+          { opacity: 0, scale: 0.4 },
+          { opacity: 1, scale: 1, duration: 0.55, stagger: 0.09, delay: 0.3, ease: 'back.out(1.7)' }
+        );
+      }, sectionRef);
+    };
+    run();
+    return () => { if (ctx) ctx.revert(); };
+  }, [data.slug]);
+
+  const nodes = [
+    { x: 64, y: 230 },
+    { x: 148, y: 185 },
+    { x: 232, y: 145 },
+    { x: 316, y: 102 },
+    { x: 400, y: 58 },
+  ];
+
   return (
-    <section className="relative pt-28 sm:pt-32 md:pt-36 pb-16 md:pb-24 bg-[var(--bg)] text-[var(--fg)] overflow-hidden border-b border-[var(--ln)]">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          
-          {/* LEFT COLUMN */}
-          <div className="lg:col-span-5 xl:col-span-5 space-y-7 z-10">
-            {/* Eyebrow */}
-            <div className="flex items-center gap-3">
-              <span className="w-2 h-2 rounded-full bg-[var(--ac)] animate-pulse" />
-              <span className="text-xs font-mono tracking-[0.25em] uppercase text-[var(--mut)] font-semibold">
-                {data.eyebrow}
-              </span>
-            </div>
+    <section
+      ref={sectionRef}
+      className="relative w-full min-h-[92vh] lg:h-[100svh] lg:min-h-[650px] lg:max-h-[980px] flex flex-col justify-between px-6 sm:px-10 lg:px-16 pt-28 sm:pt-32 pb-8 border-b border-white/[0.08] bg-[#070605] overflow-hidden"
+    >
+      <div className="absolute top-1/3 right-[8%] w-[560px] h-[420px] bg-[#FF4D00]/[0.06] blur-[160px] rounded-full pointer-events-none" />
 
-            {/* Headline */}
+      <div className="max-w-[1440px] w-full mx-auto relative z-10 flex-1 flex flex-col justify-between gap-6">
+        {/* Breadcrumb */}
+        <div className="ind-hero-stagger flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-white/45">
+          <Link href="/" className="hover:text-white transition-colors">HOME</Link>
+          <span className="text-[#FF4D00]">/</span>
+          <Link href="/industries" className="hover:text-white transition-colors">INDUSTRIES</Link>
+          <span className="text-[#FF4D00]">/</span>
+          <span className="text-white/85 font-semibold">{data.name}</span>
+        </div>
+
+        {/* 12-Col Split: Left Copy + Right FIG. 01 Stepped Growth Chart */}
+        <div className="my-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-6 space-y-6">
             <h1
-              className="text-[32px] sm:text-[40px] md:text-[48px] lg:text-[54px] font-bold leading-[1.05] tracking-[-0.03em] text-[var(--fg)]"
+              className="ind-hero-stagger font-display text-4xl sm:text-5xl lg:text-[4.4vw] xl:text-[4.8rem] font-bold tracking-tight text-[#F2EDE6] uppercase leading-[0.92]"
               style={{ fontFamily: 'var(--d)' }}
             >
-              {data.heroHeadlineLines.map((line, idx) => (
-                <span key={idx} className={`block whitespace-normal sm:whitespace-nowrap ${idx === data.heroHeadlineLines.length - 1 ? 'text-[var(--ac)]' : ''}`}>
-                  {line}
-                </span>
-              ))}
+              <span className="block">{data.heroTitleLine1}</span>
+              <span className="relative inline-block text-[#FF4D00] pb-2">
+                {data.heroTitleLine2}
+                <svg
+                  viewBox="0 0 320 14"
+                  fill="none"
+                  className="absolute left-0 bottom-0 w-full h-3 pointer-events-none"
+                  preserveAspectRatio="none"
+                >
+                  <path
+                    d="M 2 9 Q 80 2, 160 8 T 318 6"
+                    stroke="url(#indHeroUnderline)"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                  />
+                  <defs>
+                    <linearGradient id="indHeroUnderline" x1="0" y1="0" x2="100%" y2="0">
+                      <stop offset="0%" stopColor="#FF4D00" />
+                      <stop offset="100%" stopColor="#FF944D" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </span>
             </h1>
 
-            {/* Body */}
-            <p
-              className="text-base sm:text-lg text-[var(--mut)] leading-relaxed max-w-[500px] font-normal"
-              style={{ fontFamily: 'var(--b)' }}
-            >
-              {data.heroBody}
+            <p className="ind-hero-stagger font-body text-sm sm:text-base text-white/75 leading-relaxed max-w-lg" style={{ fontFamily: 'var(--b)' }}>
+              {data.heroSubcopy}
             </p>
 
-            {/* CTA Group */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
+            <div className="ind-hero-stagger flex flex-wrap gap-3 pt-1">
               <Link
-                href={data.primaryCtaHref}
-                className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[var(--ac)] hover:bg-[var(--a2)] text-white text-xs sm:text-sm font-bold tracking-wide transition-all duration-300 shadow-md shadow-[var(--ac)]/25 group"
-                style={{ fontFamily: 'var(--b)' }}
+                href="/contact"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#FF4D00] hover:bg-[#FF6002] text-white font-mono text-xs uppercase tracking-wider font-semibold transition-all shadow-[0_0_24px_rgba(255,77,0,0.35)]"
               >
-                <span>{data.primaryCtaText}</span>
-                <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                <span>Discuss your project</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
-
-              {data.secondaryCtaText && (
-                <button
-                  type="button"
-                  className="inline-flex items-center gap-2.5 px-6 py-4 rounded-full border border-[var(--ln)] bg-[var(--cd)] hover:border-[var(--ac)] text-[var(--fg)] text-xs sm:text-sm font-semibold tracking-wide transition-all duration-300 cursor-pointer shadow-xs"
-                  style={{ fontFamily: 'var(--b)' }}
-                >
-                  <div className="w-6 h-6 rounded-full bg-[var(--ac)]/15 flex items-center justify-center text-[var(--ac)]">
-                    <Play size={10} className="fill-[var(--ac)] translate-x-0.5" />
-                  </div>
-                  <span>{data.secondaryCtaText}</span>
-                </button>
-              )}
+              <a
+                href="#map"
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-white/20 hover:border-white/50 text-white/85 font-mono text-xs uppercase tracking-wider transition-all"
+              >
+                <span>See how it connects</span>
+              </a>
             </div>
-
-            {/* Trust Line */}
-            {data.trustText && (
-              <p className="text-xs font-mono uppercase tracking-wider text-[var(--mut)] pt-2">
-                {data.trustText}
-              </p>
-            )}
           </div>
 
-          {/* RIGHT COLUMN */}
-          <div className="lg:col-span-7 xl:col-span-7 relative mt-4 lg:mt-0">
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-[var(--cd)] border border-[var(--ln)] group">
-              <div className="aspect-[16/10] sm:aspect-[16/9] lg:aspect-[16/10] w-full relative">
-                <img
-                  src={data.heroImage}
-                  alt={data.industryName}
-                  className="w-full h-full object-cover object-center transition-transform duration-1000 group-hover:scale-[1.02]"
-                />
-                
-                {/* Soft daylight gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-black/40 via-transparent to-transparent pointer-events-none" />
+          {/* Right FIG. 01 Stepped Growth Chart SVG Card */}
+          <div className="lg:col-span-6 ind-hero-stagger">
+            <div
+              className="relative rounded-3xl border border-white/15 bg-[#0c0a08] p-5 sm:p-7 shadow-[0_25px_70px_rgba(0,0,0,0.85)] overflow-hidden"
+              style={{
+                backgroundImage:
+                  'linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
+                backgroundSize: '28px 28px',
+              }}
+            >
+              {/* Top Floating Badges */}
+              <div className="flex items-center justify-between mb-3">
+                <span className="font-mono text-[10.5px] uppercase tracking-widest text-white/50 px-3 py-1 rounded-full border border-white/10 bg-black/60">
+                  FIG. 01 · {data.name.toUpperCase()}
+                </span>
+                <span className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-widest text-[#FF4D00] px-3 py-1 rounded-full border border-[#FF4D00]/30 bg-[#FF4D00]/10">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D00] animate-ping" />
+                  {data.pipelineLabel}
+                </span>
+              </div>
 
-                {/* Top Right Cursive Editorial Annotation */}
-                {data.heroAnnotationLines && (
-                  <div className="absolute top-6 right-6 sm:top-8 sm:right-8 text-right pointer-events-none">
-                    <p className="font-serif italic text-white/95 text-xl sm:text-2xl lg:text-3xl leading-snug drop-shadow-md">
-                      {data.heroAnnotationLines.map((line, idx) => (
-                        <React.Fragment key={idx}>
-                          {line}
-                          {idx < data.heroAnnotationLines.length - 1 && <br />}
-                        </React.Fragment>
-                      ))}
-                    </p>
+              {/* Stepped Growth Chart SVG */}
+              <svg viewBox="0 0 464 275" className="w-full h-auto select-none" fill="none">
+                <defs>
+                  <linearGradient id="steppedLineGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stopColor="#FF4D00" stopOpacity="0.4" />
+                    <stop offset="100%" stopColor="#FF8540" stopOpacity="1" />
+                  </linearGradient>
+                  <linearGradient id="barColGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#FF4D00" stopOpacity="0.22" />
+                    <stop offset="100%" stopColor="#FF4D00" stopOpacity="0.02" />
+                  </linearGradient>
+                </defs>
+
+                {/* Subtle Vertical Bar Columns behind each node */}
+                {nodes.map((n, i) => (
+                  <rect
+                    key={i}
+                    x={n.x - 18}
+                    y={n.y}
+                    width="36"
+                    height={265 - n.y}
+                    rx="6"
+                    fill="url(#barColGrad)"
+                    stroke="rgba(255,77,0,0.16)"
+                    strokeWidth="1"
+                  />
+                ))}
+
+                {/* Connecting Trajectory Curve */}
+                <path
+                  d={`M ${nodes.map((n) => `${n.x} ${n.y}`).join(' L ')}`}
+                  stroke="url(#steppedLineGrad)"
+                  strokeWidth="2.5"
+                  strokeDasharray="5 4"
+                />
+
+                {/* 5 Glowing Concentric Target Nodes */}
+                {nodes.map((n, i) => (
+                  <g key={i} className="ind-chart-node" style={{ transformOrigin: `${n.x}px ${n.y}px` }}>
+                    <circle cx={n.x} cy={n.y} r="16" fill="rgba(255,77,0,0.14)" />
+                    <circle cx={n.x} cy={n.y} r="9" fill="#0c0a08" stroke="#FF4D00" strokeWidth="2" />
+                    <circle cx={n.x} cy={n.y} r="3.5" fill="#F2EDE6" />
+                  </g>
+                ))}
+              </svg>
+
+              {/* 5 Pill Labels along bottom */}
+              <div className="grid grid-cols-5 gap-1.5 pt-3 border-t border-white/10">
+                {data.pipelineNodes.map((node) => (
+                  <div
+                    key={node}
+                    className="flex items-center justify-center gap-1.5 py-1.5 px-1 rounded-full bg-white/[0.03] border border-white/10 font-mono text-[9.5px] sm:text-[10px] text-white/80 truncate"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D00] flex-shrink-0" />
+                    <span className="truncate">{node}</span>
                   </div>
-                )}
+                ))}
               </div>
             </div>
           </div>
+        </div>
 
+        {/* Bottom Scroll Cue */}
+        <div className="ind-hero-stagger flex items-center justify-between pt-4 border-t border-white/[0.08] font-mono text-[11px] uppercase tracking-widest text-white/40">
+          <span>SCROLL</span>
+          <span>SCROLL TO EXPLORE ~&gt;</span>
         </div>
       </div>
     </section>

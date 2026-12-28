@@ -223,7 +223,7 @@ export function initMotion(): () => void {
           var y = H * (0.50 + 0.22 * Math.cos(t * 0.33 + i * 2.1)) + (my - 0.5) * H * 0.15;
           var rad = Math.max(W, H) * (0.38 + 0.12 * Math.sin(t * 0.5 + i));
           var g = cx.createRadialGradient(x, y, 0, x, y, rad);
-          g.addColorStop(0, 'rgba(' + cColor + ',.75)');
+          g.addColorStop(0, 'rgba(' + cColor + ',.28)');
           g.addColorStop(1, 'rgba(' + cColor + ',0)');
           cx.fillStyle = g;
           cx.fillRect(0, 0, W, H);

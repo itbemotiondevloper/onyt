@@ -52,9 +52,20 @@ export default function SmoothScrollProvider({ children }: { children: React.Rea
     // Attach to window for any component that needs direct access
     (window as any).__lenis = lenis;
 
-    // Safe ScrollTrigger integration without recursive synthetic event dispatch
+    // Sync GSAP ScrollTrigger with Lenis smooth scroll
+    let stInstance: any = null;
+    import('gsap/ScrollTrigger').then((mod) => {
+      stInstance = mod.ScrollTrigger || mod.default;
+      if (stInstance) {
+        (window as any).ScrollTrigger = stInstance;
+        stInstance.refresh();
+      }
+    }).catch(() => {});
+
     lenis.on('scroll', () => {
-      if (typeof window !== 'undefined' && (window as any).ScrollTrigger) {
+      if (stInstance) {
+        stInstance.update();
+      } else if (typeof window !== 'undefined' && (window as any).ScrollTrigger) {
         (window as any).ScrollTrigger.update();
       }
     });

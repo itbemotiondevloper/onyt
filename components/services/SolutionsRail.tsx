@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
+import { useScroll } from 'motion/react';
 
 interface Offering {
   id: string;
@@ -99,14 +100,18 @@ const OFFERINGS: Offering[] = [
 
 export default function SolutionsRail() {
   const sectionRef = useRef<HTMLElement>(null);
-  const triggerRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<(HTMLAnchorElement | null)[]>([]);
 
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end end'],
+  });
+
   // 3D Cylinder geometry calculations
   const renderWheel = useCallback((currentPos: number, isMobile = false) => {
-    const R = isMobile ? 260 : 360; // Cylinder radius in pixels
-    const stepDeg = isMobile ? 28 : 25; // Degrees per item
+    const R = isMobile ? 210 : 270;
+    const stepDeg = isMobile ? 28 : 26;
 
     for (let i = 0; i < OFFERINGS.length; i++) {
       const el = itemRefs.current[i];
@@ -115,7 +120,6 @@ export default function SolutionsRail() {
       const d = i - currentPos;
       const theta = d * stepDeg;
 
-      // If item is on the back hemisphere of the cylinder, hide it
       if (Math.abs(theta) > 85) {
         el.style.visibility = 'hidden';
         el.style.opacity = '0';
@@ -148,66 +152,40 @@ export default function SolutionsRail() {
   }, []);
 
   useEffect(() => {
-    let ctx: any;
+    if (typeof window === 'undefined') return;
 
-    const setup = async () => {
-      if (typeof window === 'undefined') return;
-
+    const updateFromScroll = (progress: number) => {
       const isMobile = window.innerWidth < 768;
-      renderWheel(0, isMobile);
-
-      // Reduced motion fallback: don't pin, simply render
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        return;
-      }
-
-      const { gsap } = await import('gsap');
-      const { ScrollTrigger } = await import('gsap/ScrollTrigger');
-      gsap.registerPlugin(ScrollTrigger);
-
-      if (!triggerRef.current) return;
-
-      ctx = gsap.context(() => {
-        ScrollTrigger.create({
-          trigger: triggerRef.current,
-          start: 'top top',
-          end: isMobile ? '+=220%' : '+=300%',
-          pin: true,
-          scrub: 0.7,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const pos = self.progress * (OFFERINGS.length - 1);
-            const mobileNow = window.innerWidth < 768;
-            renderWheel(pos, mobileNow);
-          },
-        });
-      }, triggerRef);
+      const pos = progress * (OFFERINGS.length - 1);
+      renderWheel(pos, isMobile);
     };
 
-    setup();
+    updateFromScroll(scrollYProgress.get());
+    const unsubscribe = scrollYProgress.on('change', updateFromScroll);
+
+    const handleResize = () => updateFromScroll(scrollYProgress.get());
+    window.addEventListener('resize', handleResize);
 
     return () => {
-      if (ctx) ctx.revert();
+      unsubscribe();
+      window.removeEventListener('resize', handleResize);
     };
-  }, [renderWheel]);
+  }, [scrollYProgress, renderWheel]);
 
   return (
     <section
       ref={sectionRef}
       id="solutions"
-      className="w-full bg-[var(--bg)] text-[var(--fg)] relative border-t border-b border-[var(--ln)] overflow-hidden"
+      className="w-full h-[280vh] bg-[var(--bg)] text-[var(--fg)] relative border-t border-b border-[var(--ln)]"
       aria-label="Our Offerings"
     >
-      {/* ── PINNED SECTION CONTAINER ── */}
-      <div
-        ref={triggerRef}
-        className="w-full min-h-screen flex flex-col justify-between relative overflow-hidden py-10 sm:py-14 box-border select-none"
-      >
+      {/* ── STICKY VIEWPORT CONTAINER (Zero GSAP pin-spacer conflicts) ── */}
+      <div className="sticky top-0 w-full h-screen flex flex-col justify-between overflow-hidden pt-24 sm:pt-28 pb-6 box-border select-none">
         {/* Top Header */}
         <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 flex flex-col items-center text-center shrink-0 z-20">
           <div className="ey mb-2">OUR OFFERINGS</div>
           <h2
-            className="text-[28px] sm:text-[40px] lg:text-[48px] font-extrabold text-[var(--fg)] tracking-[-0.03em] leading-[1.08] max-w-2xl"
+            className="text-[26px] sm:text-[36px] lg:text-[42px] font-extrabold text-[var(--fg)] tracking-[-0.03em] leading-[1.08] max-w-2xl"
             style={{ fontFamily: 'var(--d)' }}
           >
             Everything You Need <span className="text-[var(--ac)]">to Grow Digitally.</span>
@@ -217,7 +195,7 @@ export default function SolutionsRail() {
         {/* ── 3D CYLINDRICAL DRUM STAGE ── */}
         <div
           ref={stageRef}
-          className="w-full flex-1 h-[480px] sm:h-[580px] lg:h-[660px] relative flex items-center justify-center overflow-hidden my-auto"
+          className="w-full flex-1 min-h-0 relative flex items-center justify-center overflow-hidden"
           style={{
             perspective: '1200px',
             perspectiveOrigin: '50% 50%',
@@ -225,8 +203,8 @@ export default function SolutionsRail() {
           }}
         >
           {/* Top & bottom gradient vignettes for deep cylindrical fade */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-32 sm:h-44 bg-gradient-to-b from-[var(--bg)] via-[var(--bg)]/80 to-transparent z-20" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 sm:h-44 bg-gradient-to-t from-[var(--bg)] via-[var(--bg)]/80 to-transparent z-20" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-28 sm:h-36 bg-gradient-to-b from-[var(--bg)] via-[var(--bg)]/80 to-transparent z-20" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 sm:h-36 bg-gradient-to-t from-[var(--bg)] via-[var(--bg)]/80 to-transparent z-20" />
 
           {/* Central subtle horizon glow line */}
           <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px] bg-gradient-to-r from-transparent via-[var(--ac)]/25 to-transparent z-10" />
@@ -241,7 +219,7 @@ export default function SolutionsRail() {
                   ref={(el) => { itemRefs.current[i] = el; }}
                   data-cursor
                   data-cursor-label="EXPLORE"
-                  className="absolute left-1/2 top-1/2 will-change-transform text-center whitespace-nowrap cursor-pointer transition-all duration-300 group block focus:outline-none"
+                  className="absolute left-1/2 top-1/2 will-change-transform text-center whitespace-nowrap cursor-pointer transition-colors duration-200 group block focus:outline-none"
                   style={{
                     transformOrigin: '50% 50%',
                     backfaceVisibility: 'hidden',
@@ -249,11 +227,11 @@ export default function SolutionsRail() {
                   }}
                 >
                   <span
-                    className="inline-flex items-center justify-center gap-2 sm:gap-3 font-extrabold tracking-[-0.03em] uppercase transition-all duration-300 text-[var(--fg)] group-hover:text-[var(--ac)] text-[32px] sm:text-[50px] md:text-[64px] lg:text-[80px] leading-none"
+                    className="inline-flex items-center justify-center gap-2 sm:gap-3 font-extrabold tracking-[-0.03em] uppercase transition-colors duration-200 text-[var(--fg)] group-hover:text-[var(--ac)] text-[26px] sm:text-[42px] md:text-[54px] lg:text-[64px] xl:text-[72px] leading-none"
                     style={{ fontFamily: 'var(--d)' }}
                   >
                     <span>{svc.title}</span>
-                    <span className="text-[0.45em] opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 text-[var(--ac)] inline-block">
+                    <span className="text-[0.45em] opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 text-[var(--ac)] inline-block">
                       ↗
                     </span>
                   </span>

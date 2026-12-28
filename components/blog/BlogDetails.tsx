@@ -470,64 +470,88 @@ function BlogDetails({ blog }: { blog: any }) {
         </Link>
       </div>
 
-      {/* Two-column layout: Left TOC + Right content */}
+      {/* Breadcrumb */}
+      <div className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--mut)] mb-8">
+        <Link href="/" className="hover:text-[var(--fg)] transition-colors">HOME</Link>
+        <span className="text-[var(--ac)]">~&gt;</span>
+        <Link href="/blogs" className="hover:text-[var(--fg)] transition-colors">BLOGS</Link>
+        <span className="text-[var(--ac)]">~&gt;</span>
+        <span className="text-[var(--fg)] font-semibold truncate max-w-md">{blog.title}</span>
+      </div>
+
+      {/* Two-column layout: Left Sticky Sidebar (Share + TOC + Mini CTA) + Right content */}
       <div className="flex flex-col lg:flex-row gap-10 xl:gap-16 items-start">
 
-        {/* ─── LEFT: Sticky TOC (Cofounder Editorial Style) ─── */}
-        <aside className="hidden lg:block w-[280px] shrink-0 sticky top-28 max-h-[calc(100vh-140px)] overflow-y-auto scrollbar-none space-y-6 pr-2">
-          {/* Subtitle & CTA Button */}
-          <div className="space-y-3 pb-5 border-b border-[var(--ln)] bg-[var(--cd)] p-5 rounded-[20px] border border-[var(--ln)]">
-            <p className="text-xs font-medium text-[var(--mut)] leading-snug" style={{ fontFamily: 'var(--b)' }}>
-              Partner with ONYT to scale your brand & digital systems
+        {/* ─── LEFT: Sticky Sidebar ─── */}
+        <aside className="hidden lg:flex lg:flex-col w-[290px] shrink-0 sticky top-28 max-h-[calc(100vh-130px)] overflow-y-auto scrollbar-none space-y-4 pr-1">
+          {/* 1. Share Card */}
+          <div className="bg-[var(--cd)] p-5 rounded-2xl border border-[var(--ln)] space-y-3">
+            <span className="font-mono text-[10.5px] uppercase tracking-widest text-[var(--mut)] font-semibold block">
+              SHARE
+            </span>
+            <div className="flex items-center gap-2">
+              <button onClick={() => shareTwitter(blog.title, currentUrl)} title="Share on X" className="w-9 h-9 rounded-full border border-[var(--ln)] bg-[var(--bg)] flex items-center justify-center text-[var(--mut)] hover:text-[var(--ac)] hover:border-[var(--ac)] transition-all font-bold text-[10px] cursor-pointer">X</button>
+              <button onClick={() => shareLinkedIn(currentUrl)} title="Share on LinkedIn" className="w-9 h-9 rounded-full border border-[var(--ln)] bg-[var(--bg)] flex items-center justify-center text-[var(--mut)] hover:text-[var(--ac)] hover:border-[var(--ac)] transition-all font-bold text-[10px] cursor-pointer">IN</button>
+              <button onClick={() => shareWhatsApp(blog.title, currentUrl)} title="Share on WhatsApp" className="w-9 h-9 rounded-full border border-[var(--ln)] bg-[var(--bg)] flex items-center justify-center text-[var(--mut)] hover:text-[var(--ac)] hover:border-[var(--ac)] transition-all font-bold text-[10px] cursor-pointer">WA</button>
+              <button onClick={handleCopyLink} title="Copy link" className="w-9 h-9 rounded-full border border-[var(--ln)] bg-[var(--bg)] flex items-center justify-center text-[var(--mut)] hover:text-[var(--ac)] hover:border-[var(--ac)] transition-all cursor-pointer">
+                {copied ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
+              </button>
+            </div>
+          </div>
+
+          {/* 2. Table of Contents Card */}
+          <nav className="bg-[var(--cd)] p-5 rounded-2xl border border-[var(--ln)] space-y-3">
+            <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--fg)] flex items-center gap-2" style={{ fontFamily: 'var(--b)' }}>
+              <span className="text-[var(--ac)] font-bold text-[11px] font-mono">(I)</span>
+              <span>On this page</span>
+            </div>
+
+            <div className="space-y-1 pt-1">
+              {headingListWithRoman.map(h => {
+                const active = activeHeadingId === h.id;
+                return (
+                  <div key={h.id} className={h.level === 3 ? "pl-4" : ""}>
+                    <a
+                      href={`#${h.id}`}
+                      onClick={e => handleHeadingClick(e, h.id)}
+                      className={`group flex items-center gap-2.5 text-xs py-1.5 px-3 rounded-xl transition-all ${
+                        active
+                          ? "border border-[var(--ac)] bg-[var(--ac)]/10 text-[var(--fg)] font-bold shadow-xs"
+                          : "text-[var(--mut)] hover:text-[var(--fg)] font-medium"
+                      }`}
+                      style={{ fontFamily: 'var(--b)' }}
+                    >
+                      <span
+                        className={`w-2 h-2 rounded-full shrink-0 border transition-all ${
+                          active
+                            ? "border-[var(--ac)] bg-[var(--ac)]"
+                            : "border-[var(--ln)] bg-transparent group-hover:border-[var(--ac)]"
+                        }`}
+                      />
+                      <span className="truncate">{h.text}</span>
+                    </a>
+                  </div>
+                );
+              })}
+            </div>
+          </nav>
+
+          {/* 3. Mini CTA Card */}
+          <div className="bg-[var(--cd)] p-5 rounded-2xl border border-[var(--ac)]/35 space-y-3">
+            <p className="font-display text-sm font-bold text-[var(--fg)] leading-snug" style={{ fontFamily: 'var(--d)' }}>
+              Have a project in mind?
+            </p>
+            <p className="text-xs text-[var(--mut)] leading-relaxed" style={{ fontFamily: 'var(--b)' }}>
+              Partner with ONYT to scale your brand &amp; digital systems.
             </p>
             <Link
               href="/contact"
-              className="btn py-2 px-4 text-xs font-semibold"
-              style={{ fontFamily: 'var(--b)' }}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--ac)] hover:bg-[var(--a2)] text-white font-mono text-[11px] uppercase tracking-wider font-semibold transition-all"
             >
-              <span>Let's Talk</span>
-              <span className="text-xs transition-transform group-hover:translate-x-0.5">&rarr;</span>
+              <span>Discuss your project</span>
+              <span>↗</span>
             </Link>
           </div>
-
-          {/* Grouped Table of Contents */}
-          <nav className="space-y-4">
-            <div className="space-y-2">
-              <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--fg)] flex items-center gap-2" style={{ fontFamily: 'var(--b)' }}>
-                <span className="text-[var(--ac)] font-bold text-[11px] font-mono">(I)</span>
-                <span>On this page</span>
-              </div>
-
-              <div className="space-y-1 pt-1">
-                {headingListWithRoman.map(h => {
-                  const active = activeHeadingId === h.id;
-                  return (
-                    <div key={h.id} className={h.level === 3 ? "pl-4" : ""}>
-                      <a
-                        href={`#${h.id}`}
-                        onClick={e => handleHeadingClick(e, h.id)}
-                        className={`group flex items-center gap-2.5 text-xs py-1.5 px-3 rounded-xl transition-all ${
-                          active
-                            ? "border border-[var(--ac)] bg-[var(--ac)]/10 text-[var(--fg)] font-bold shadow-xs"
-                            : "text-[var(--mut)] hover:text-[var(--fg)] font-medium"
-                        }`}
-                        style={{ fontFamily: 'var(--b)' }}
-                      >
-                        <span
-                          className={`w-2 h-2 rounded-full shrink-0 border transition-all ${
-                            active
-                              ? "border-[var(--ac)] bg-[var(--ac)]"
-                              : "border-[var(--ln)] bg-transparent group-hover:border-[var(--ac)]"
-                          }`}
-                        />
-                        <span className="truncate">{h.text}</span>
-                      </a>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </nav>
         </aside>
 
         {/* ─── RIGHT: Article ─── */}

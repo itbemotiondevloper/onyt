@@ -10,13 +10,12 @@ import AboutStudioReel from '@/components/about/AboutStudioReel';
 import AboutStory from '@/components/about/AboutStory';
 import AboutDisciplines from '@/components/about/AboutDisciplines';
 import AboutPrinciples from '@/components/about/AboutPrinciples';
-import AboutPeople from '@/components/about/AboutPeople';
+// import AboutPeople from '@/components/about/AboutPeople';
 import AboutPartners from '@/components/about/AboutPartners';
 import AboutPresence from '@/components/about/AboutPresence';
-import AboutWorkProof from '@/components/about/AboutWorkProof';
+// import AboutWorkProof from '@/components/about/AboutWorkProof';
 import IndustryFAQSection from '@/components/industries/IndustryFAQSection';
-import AboutInsights from '@/components/about/AboutInsights';
-import IndustryFinalCTA from '@/components/industries/IndustryFinalCTA';
+// import AboutInsights from '@/components/about/AboutInsights';
 
 export default function AboutPage() {
   return (
@@ -54,8 +53,8 @@ export default function AboutPage() {
         {/* 05 / 12 — OUR PRINCIPLES */}
         <AboutPrinciples />
 
-        {/* 06 / 12 — THE PEOPLE */}
-        <AboutPeople />
+        {/* 06 / 12 — THE PEOPLE (Hidden) */}
+        {/* <AboutPeople /> */}
 
         {/* 07 / 12 — WHO WE PARTNER WITH */}
         <AboutPartners />
@@ -63,17 +62,14 @@ export default function AboutPage() {
         {/* 08 / 12 — OUR PRESENCE */}
         <AboutPresence />
 
-        {/* 09 / 12 — OUR WORK */}
-        <AboutWorkProof />
+        {/* 09 / 12 — OUR WORK (Hidden) */}
+        {/* <AboutWorkProof /> */}
 
         {/* 10 / 12 — FAQ (INDUSTRY PAGE FAQ & TESTIMONIAL) */}
         <IndustryFAQSection />
 
-        {/* 11 / 12 — INSIGHTS */}
-        <AboutInsights />
-
-        {/* 12 / 12 — GET IN TOUCH (INDUSTRY PAGE FINAL CTA) */}
-        <IndustryFinalCTA />
+        {/* 11 / 12 — INSIGHTS (Hidden) */}
+        {/* <AboutInsights /> */}
       </main>
 
       {/* Global studio footer */}

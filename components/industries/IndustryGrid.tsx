@@ -1,110 +1,184 @@
 'use client';
 
-import React, { useRef } from 'react';
-import { useScroll, useTransform, useSpring } from 'motion/react';
+import React, { useState } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { ArrowUpRight } from 'lucide-react';
 import { INDUSTRIES_PAGE_DATA } from './industriesData';
-import AlbumRail, { type Album, type AlbumRailHandle } from '@/components/ui/AlbumRail';
 
 export default function IndustryGrid() {
   const { grid } = INDUSTRIES_PAGE_DATA;
-  const containerRef = useRef<HTMLDivElement>(null);
-  const railRef = useRef<AlbumRailHandle>(null);
-
-  // Transform industry items into Album format with ONYT branding
-  const albumItems: Album[] = grid.items.map((item) => ({
-    src: item.image || '/svc-dev.jpg',
-    alt: item.title,
-    title: item.title,
-    subtitle: item.shortDesc,
-    href: `/industries/${item.slug}`,
-    tags: item.tags,
-    number: item.number,
-    accent: '#ff4d00',
-  }));
-
-  const count = albumItems.length;
-
-  // Track page scroll to lock the screen and drive 3D card motion continuously
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end end'],
-  });
-
-  // Map scroll progress with buffers at start and end so Card 0 starts dead center
-  // and Card 5 ends dead center before unpinning
-  const rawPosition = useTransform(
-    scrollYProgress,
-    [0, 0.08, 0.92, 1],
-    [0, 0, count - 1, count - 1]
-  );
-
-  // Spring physics engine: silky-smooth fluid response on mouse wheel & trackpad
-  const smoothPosition = useSpring(rawPosition, {
-    stiffness: 220,
-    damping: 32,
-    mass: 0.6,
-  });
-
-  // Smooth scroll sync when arrows or scrubber are clicked
-  const handleGoTo = (index: number) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const containerTop = rect.top + scrollTop;
-    const scrollableDistance = containerRef.current.offsetHeight - window.innerHeight;
-    const targetScroll = containerTop + (index / (count - 1)) * scrollableDistance;
-    window.scrollTo({ top: targetScroll, behavior: 'smooth' });
-  };
+  const items = grid.items;
+  const [activeIdx, setActiveIdx] = useState<number>(0);
+  const activeItem = items[activeIdx] || items[0];
 
   return (
     <section
-      ref={containerRef}
       id="explorer"
-      className="relative w-full h-[380vh] bg-[var(--bg)] border-b border-[var(--ln)]"
+      className="relative w-full min-h-screen lg:h-[100svh] lg:min-h-[680px] lg:max-h-[980px] flex items-center justify-center bg-[var(--bg)] border-b border-[var(--ln)] px-6 sm:px-10 lg:px-16 pt-24 pb-14 lg:py-16 overflow-hidden"
       aria-label="Sectors we drive forward"
     >
-      {/* ── STICKY SCREEN-LOCKED VIEWPORT (FITS 100% IN ONE SCREEN) ── */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between py-4 sm:py-6 px-4 sm:px-8 lg:px-12 z-10">
-        
-        {/* Subtle ambient orange backdrop glow */}
-        <div
-          aria-hidden="true"
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] sm:w-[950px] h-[360px] bg-[radial-gradient(ellipse_at_center,rgba(255,77,0,0.12)_0%,rgba(255,77,0,0.02)_60%,transparent_80%)] blur-3xl pointer-events-none"
-        />
+      {/* Subtle Ambient Radial Glow */}
+      <div
+        aria-hidden="true"
+        className="absolute top-1/2 right-[15%] -translate-y-1/2 w-[620px] h-[460px] bg-[radial-gradient(ellipse_at_center,rgba(255,77,0,0.09)_0%,transparent_70%)] blur-3xl pointer-events-none"
+      />
 
-        {/* 1. CLEAN SECTION HEADER */}
-        <div className="w-full max-w-[1680px] mx-auto text-center shrink-0 pt-1 sm:pt-2">
-          <div className="inline-flex items-center gap-2 mb-1.5 text-xs font-mono font-bold tracking-widest uppercase text-[var(--ac)]">
-            <span className="w-2 h-2 rounded-full bg-[var(--ac)] animate-pulse" />
-            <span>SECTORS // EXPLORE BY VERTICAL</span>
+      <div className="w-full max-w-[1440px] mx-auto relative z-10 flex flex-col justify-center gap-6 sm:gap-8">
+        {/* Top Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[var(--ln)] pb-5">
+          <div>
+            <h2
+              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--fg)] leading-[0.98]"
+              style={{ fontFamily: 'var(--d)' }}
+            >
+              Sectors we drive <span className="text-[var(--ac)]">forward.</span>
+            </h2>
           </div>
 
-          <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--fg)] leading-none"
-            style={{ fontFamily: 'var(--d)' }}
+          <p
+            className="text-xs sm:text-sm text-[var(--mut)] max-w-sm leading-relaxed"
+            style={{ fontFamily: 'var(--b)' }}
           >
-            Sectors we drive <span className="text-[var(--ac)]">forward.</span>
-          </h2>
+            Select a vertical to inspect how we pair performance, brand, and custom engineering for category leadership.
+          </p>
         </div>
 
-        {/* 2. MAIN 3D COVER FLOW STAGE (WIDER WIDTH, AMPLE VERTICAL HEADROOM) */}
-        <div className="w-full max-w-[1680px] mx-auto flex-1 flex flex-col items-center justify-center my-auto min-h-0">
-          <AlbumRail
-            ref={railRef}
-            items={albumItems}
-            startIndex={0}
-            visible={3}
-            size={290}
-            aspect={1}
-            accentColor="#ff4d00"
-            loop={true}
-            draggable={true}
-            captions={true}
-            controls={false}
-            scrubber={false}
-            externalPosition={smoothPosition}
-            onGoTo={handleGoTo}
-          />
+        {/* Interactive Split Showcase */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
+          {/* Left Column: Instant Hover / Click Vertical List */}
+          <div className="lg:col-span-6 flex flex-col justify-between divide-y divide-[var(--ln)] border-y border-[var(--ln)]">
+            {items.map((item, idx) => {
+              const isActive = activeIdx === idx;
+              return (
+                <Link
+                  key={item.slug}
+                  href={`/industries/${item.slug}`}
+                  onMouseEnter={() => setActiveIdx(idx)}
+                  onFocus={() => setActiveIdx(idx)}
+                  className={`group flex items-center justify-between gap-4 py-3.5 sm:py-4 px-3 sm:px-4 transition-all duration-200 ${
+                    isActive
+                      ? 'bg-white/[0.04]'
+                      : 'hover:bg-white/[0.02]'
+                  }`}
+                >
+                  <div className="flex items-center gap-4 min-w-0">
+                    <span
+                      className={`font-mono text-xs font-semibold transition-colors ${
+                        isActive ? 'text-[var(--ac)]' : 'text-[var(--mut)]'
+                      }`}
+                    >
+                      {item.number}
+                    </span>
+
+                    <div className="min-w-0">
+                      <h3
+                        className={`text-lg sm:text-xl lg:text-2xl font-bold tracking-tight truncate transition-colors ${
+                          isActive ? 'text-[var(--fg)]' : 'text-[var(--fg)]/70 group-hover:text-[var(--fg)]'
+                        }`}
+                        style={{ fontFamily: 'var(--d)' }}
+                      >
+                        {item.title}
+                      </h3>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3 shrink-0">
+                    <div className="hidden sm:flex items-center gap-1.5">
+                      {(item.tags || []).slice(0, 2).map((tag) => (
+                        <span
+                          key={tag}
+                          className={`px-2.5 py-0.5 rounded-full text-[10.5px] font-medium border transition-colors ${
+                            isActive
+                              ? 'border-[var(--ac)]/40 text-[var(--ac)] bg-[var(--ac)]/10'
+                              : 'border-[var(--ln)] text-[var(--mut)]'
+                          }`}
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    <span
+                      className={`w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-200 ${
+                        isActive
+                          ? 'border-[var(--ac)] bg-[var(--ac)] text-white translate-x-0.5'
+                          : 'border-[var(--ln)] text-[var(--mut)] group-hover:border-[var(--fg)]/40'
+                      }`}
+                    >
+                      <ArrowUpRight className="w-4 h-4" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* Right Column: Cinematic Active Vertical Spotlight Card */}
+          <div className="lg:col-span-6 flex">
+            <Link
+              href={`/industries/${activeItem.slug}`}
+              className="group relative w-full min-h-[340px] sm:min-h-[400px] lg:min-h-[440px] rounded-3xl overflow-hidden border border-[var(--ln)] bg-[#0c0a09] shadow-2xl flex flex-col justify-end p-6 sm:p-8 transition-all duration-300 hover:border-[var(--ac)]/60"
+            >
+              {/* Background Image */}
+              <Image
+                key={activeItem.slug}
+                src={activeItem.image || '/svc-dev.jpg'}
+                alt={activeItem.title}
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover grayscale contrast-110 brightness-75 group-hover:scale-105 group-hover:grayscale-0 transition-all duration-700 ease-out"
+              />
+
+              {/* Gradient Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/55 to-black/20 pointer-events-none" />
+
+              {/* Top Badge */}
+              <div className="absolute top-5 left-6 right-6 flex items-center justify-between z-10">
+                <span className="font-mono text-xs uppercase tracking-widest text-[var(--ac)] font-semibold bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
+                  {activeItem.number} // VERTICAL
+                </span>
+                <span className="font-mono text-xs text-white/60 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
+                  {activeIdx + 1} / {items.length}
+                </span>
+              </div>
+
+              {/* Bottom Content */}
+              <div className="relative z-10 space-y-3">
+                <h3
+                  className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#F2EDE6] tracking-tight leading-none"
+                  style={{ fontFamily: 'var(--d)' }}
+                >
+                  {activeItem.title}
+                </h3>
+
+                <p
+                  className="text-sm sm:text-base text-white/75 leading-relaxed max-w-lg"
+                  style={{ fontFamily: 'var(--b)' }}
+                >
+                  {activeItem.shortDesc}
+                </p>
+
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <div className="flex flex-wrap gap-1.5">
+                    {(activeItem.tags || []).map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/10 text-white/85 border border-white/10"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--ac)] text-white text-xs font-semibold tracking-wide group-hover:bg-[var(--a2)] transition-colors">
+                    <span>Explore Sector</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </div>
+            </Link>
+          </div>
         </div>
       </div>
     </section>
