@@ -12,7 +12,7 @@ export default function Hero() {
             ONYT: Digital marketing, Branding, Web development, Scaling and Cyber security
           </h1>
           <div className="lbl tl">
-            <span className="rec"></span>Growth studio · Est. 2026
+            <span className="rec"></span>Growth studio · Est. 2020
           </div>
           <div className="lbl tr">
             <span id="tc">--:--:--</span> IST
