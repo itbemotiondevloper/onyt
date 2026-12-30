@@ -31,7 +31,7 @@ export default function ServiceValue({ data }: { data: ServiceDetailData }) {
     >
       <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         {/* Sticky Left Column with Scroll-Linked Word-by-Word Reveal */}
-        <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
+        <div className="lg:col-span-5 lg:sticky lg:top-28 flex flex-col gap-6">
           <h2
             className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#F2EDE6] uppercase leading-[0.94]"
             style={{ fontFamily: 'var(--d)' }}
@@ -56,23 +56,25 @@ export default function ServiceValue({ data }: { data: ServiceDetailData }) {
               const threshold = idx / Math.max(1, words.length - 1);
               const isLit = revealProgress >= threshold * 0.85;
               return (
-                <span
-                  key={idx}
-                  className="inline-block mr-1.5 transition-opacity duration-300"
-                  style={{
-                    color: '#F2EDE6',
-                    opacity: isLit ? 1 : 0.25,
-                  }}
-                >
-                  {word}
-                </span>
+                <React.Fragment key={idx}>
+                  <span
+                    className="inline-block transition-opacity duration-300"
+                    style={{
+                      color: '#F2EDE6',
+                      opacity: isLit ? 1 : 0.25,
+                    }}
+                  >
+                    {word}
+                  </span>
+                  {idx < words.length - 1 ? ' ' : ''}
+                </React.Fragment>
               );
             })}
           </p>
         </div>
 
         {/* Scrolling Right Column: 5 Problem -> Answer Cards with Gradient Hairline Divider */}
-        <div className="lg:col-span-7 space-y-5">
+        <div className="lg:col-span-7 flex flex-col gap-5">
           <div className="flex items-center justify-between pb-3 border-b border-white/10 font-mono text-xs uppercase tracking-widest text-white/45">
             <span>PROBLEMS WE HELP SOLVE</span>
             <span className="text-[#FF4D00]">0{data.problems.length}</span>

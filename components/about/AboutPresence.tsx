@@ -95,53 +95,36 @@ export default function AboutPresence() {
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[440px] bg-[var(--ac)]/[0.06] blur-[150px] rounded-full pointer-events-none"
       />
 
-      <div className="max-w-[1440px] w-full mx-auto relative z-10 flex flex-col gap-5 sm:gap-7">
-        {/* TOP ROW: Heading Left + Narrative Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-10 items-end presence-fade">
-          <div className="lg:col-span-7 flex flex-col justify-end">
+      <div className="max-w-[1440px] w-full mx-auto relative z-10 flex flex-col gap-3 sm:gap-4">
+        {/* TOP ROW: Compact Heading Left + Narrative Right */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-8 items-end presence-fade">
+          <div className="lg:col-span-6 flex flex-col justify-end">
             <h2
-              className="font-display text-3xl sm:text-4xl lg:text-[2.6vw] xl:text-[3.1rem] font-bold tracking-tight text-[var(--fg)] uppercase leading-[0.94]"
+              className="font-display text-xl sm:text-2xl lg:text-[1.85rem] font-bold tracking-tight text-[var(--fg)] uppercase leading-tight"
               style={{ fontFamily: 'var(--d)' }}
             >
-              <span>ROOTED IN INDIA.</span>
-              <br />
-              <span className="text-[var(--ac)]">CONNECTED EVERYWHERE.</span>
+              ROOTED IN INDIA. <span className="text-[var(--ac)]">CONNECTED EVERYWHERE.</span>
             </h2>
           </div>
 
-          <div className="lg:col-span-5 flex items-end lg:justify-end">
+          <div className="lg:col-span-6 flex items-end lg:justify-end">
             <p
-              className="font-body text-sm sm:text-[15px] text-[var(--mut)] leading-relaxed max-w-lg"
+              className="font-body text-xs sm:text-sm text-[var(--mut)] leading-relaxed max-w-xl lg:text-right"
               style={{ fontFamily: 'var(--b)' }}
             >
-              From our engineering and brand design studios in India, we partner with ambitious
-              founders and enterprises across the UAE, UK, US, Norway, Greece, Australia, and Canada.
+              From our studios in India, we partner with founders and enterprises across the UAE, UK, US, Norway, Greece, Australia, and Canada.
             </p>
           </div>
         </div>
 
-        {/* BOTTOM ROW: Full-Width Accurate Natural Earth Map Stage */}
-        <div className="w-full relative presence-fade">
-          <div className="relative w-full rounded-2xl overflow-hidden border border-[var(--ln)] bg-[var(--cd)] shadow-[0_25px_60px_rgba(0,0,0,0.16)] p-3.5 sm:p-5">
-            {/* Header Telemetry Strip */}
-            <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[var(--ln)] font-mono text-[10px] text-[var(--mut)]">
-              <div className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-[var(--ac)]" />
-                <span className="text-[var(--fg)] uppercase tracking-wider">
-                  GLOBAL PRESENCE // 8 COUNTRIES
-                </span>
-              </div>
-              <div className="flex items-center gap-4">
-                <span className="hidden sm:inline">IST {istTime}</span>
-                <span className="text-[var(--ac)]">LIVE CONNECTIVITY</span>
-              </div>
-            </div>
-
-            {/* SVG World Map Viewport */}
-            <div className="relative w-full h-[300px] sm:h-[360px] lg:h-[46vh] min-h-[280px] max-h-[450px] bg-[var(--bg)] rounded-xl overflow-hidden border border-[var(--ln)] flex items-center justify-center">
+        {/* BOTTOM ROW: Full-Width Borderless Natural Earth Map Stage */}
+        <div className="w-full relative presence-fade flex flex-col gap-3">
+          {/* SVG World Map Viewport — Full Width & Almost Full Screen */}
+          <div className="relative w-full h-[340px] sm:h-[460px] lg:h-[68vh] min-h-[320px] max-h-[680px] flex items-center justify-center">
               <svg
                 viewBox="0 0 1000 480"
-                className="w-full h-full object-contain px-2 sm:px-6 py-2"
+                preserveAspectRatio="xMidYMid meet"
+                className="w-full h-full"
                 role="img"
                 aria-label="World map highlighting India, UAE, UK, US, Norway, Greece, Australia, and Canada"
               >
@@ -322,7 +305,7 @@ export default function AboutPresence() {
             </div>
 
             {/* Bottom Country Selector Pills */}
-            <div className="flex flex-wrap gap-1.5 pt-3 mt-2.5 border-t border-[var(--ln)]">
+            <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[var(--ln)]">
               {HIGHLIGHT_COUNTRIES.map((country) => {
                 const isActive = activeCountry.code === country.code;
                 return (
@@ -343,7 +326,6 @@ export default function AboutPresence() {
                 );
               })}
             </div>
-          </div>
         </div>
       </div>
     </section>

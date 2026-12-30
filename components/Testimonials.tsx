@@ -15,10 +15,10 @@ interface Testimonial {
 const TESTIMONIALS: Testimonial[] = [
   {
     num: '01',
-    company: 'Surat Brand Partner',
+    company: 'Brand Partner',
     industry: 'Brand & Marketing',
     quote:
-      'Astronuts creative lab is one of only marketing agency in surat who truly works on your brand and provide tailored solution. Krupa Dalal has a unique perspective that can give your brand a needed x-factor. They provide all the services at one place including brand creation, brand guidelines, social media marketing, performance marketing and strategies.',
+      'onyt truly works on your brand and provides tailored solutions, all in one place. Krupa Dalal and her team gave me a truly professional service. Highly recommended.',
     author: 'Mayank Thakkar',
     role: '5 ★ Google Review',
     metricNum: '5.0 ★',
@@ -26,22 +26,66 @@ const TESTIMONIALS: Testimonial[] = [
   },
   {
     num: '02',
-    company: 'Growth Partner',
+    company: 'Creative Partner',
     industry: 'Digital Strategy',
     quote:
-      'We had pleasure working with Astronuts. The founder Krupa Dalal and team is highly professional, data driven and proactive in identifying growth opportunities. We highly recommend Astronuts — reliable and result oriented digital marketing partner!',
+      'Krupa and her team are excellent. Great support with digital marketing strategies and building strong brands. Highly recommend their services!',
+    author: 'Shriya Beats',
+    role: '5 ★ Google Review',
+    metricNum: '5.0 ★',
+    metricLabel: 'Verified Client',
+  },
+  {
+    num: '03',
+    company: 'Growth Partner',
+    industry: 'Performance Marketing',
+    quote:
+      'Krupa Dalal and team are highly professional, data driven and proactive in spotting growth opportunities. A reliable, result oriented digital marketing partner!',
     author: 'Jaya Pahlajani',
     role: '5 ★ Google Review',
     metricNum: '5.0 ★',
     metricLabel: 'Data-Driven ROI',
   },
   {
-    num: '03',
-    company: 'Creative Partner',
-    industry: 'Social & Brand',
+    num: '04',
+    company: 'Brand Partner',
+    industry: 'Creative Direction',
     quote:
-      'Krupa and her team are excellent at what they do. They provide great support in crafting effective digital marketing strategies and building strong brands. Highly recommend their services!',
-    author: 'Shriya Beats',
+      'Wonderful experience. Creative ideas and a team worth working with.',
+    author: 'Jinaay Shah (Jinay Chawala)',
+    role: '5 ★ Google Review',
+    metricNum: '5.0 ★',
+    metricLabel: 'Creative Partner',
+  },
+  {
+    num: '05',
+    company: 'Studio Client',
+    industry: 'Workflow & Delivery',
+    quote:
+      'Hardworking team with great experience and a professional workflow.',
+    author: 'Bhaumik Bhatt',
+    role: '5 ★ Google Review',
+    metricNum: '5.0 ★',
+    metricLabel: 'Verified Client',
+  },
+  {
+    num: '06',
+    company: 'Social Partner',
+    industry: 'Social & Product Growth',
+    quote:
+      'Best service and experience from the onyt team. Experts I highly recommend for growing your product or social media.',
+    author: 'Sandipa Thesiya',
+    role: '5 ★ Google Review',
+    metricNum: '5.0 ★',
+    metricLabel: 'Highly Recommended',
+  },
+  {
+    num: '07',
+    company: 'Growth Partner',
+    industry: 'Brand & Results',
+    quote:
+      "I've had the pleasure of working with onyt and I'm blown away by their exceptional service and results! Thank u guys!",
+    author: 'keerthana padmanabhan',
     role: '5 ★ Google Review',
     metricNum: '5.0 ★',
     metricLabel: 'Verified Client',
@@ -58,33 +102,39 @@ export default function Testimonials() {
         <p>Verified reviews from founders, brands, and partners who build and scale with us.</p>
       </div>
 
-      <div className="ts-deck">
-        {TESTIMONIALS.map((t) => (
-          <div key={t.num} className="ts-item rv">
-            <div className="ts-item-head">
-              <div className="ts-meta">
-                <span className="ts-num">{t.num}</span>
-                <span className="ts-co">{t.company}</span>
+      <div className="ts-marquee">
+        <div className="ts-track">
+          {[...TESTIMONIALS, ...TESTIMONIALS].map((t, idx) => (
+            <div
+              key={`${t.num}-${idx}`}
+              className="ts-item"
+              aria-hidden={idx >= TESTIMONIALS.length}
+            >
+              <div className="ts-item-head">
+                <div className="ts-meta">
+                  <span className="ts-num">{t.num}</span>
+                  <span className="ts-co">{t.company}</span>
+                </div>
+                <span className="ts-tag">{t.industry}</span>
               </div>
-              <span className="ts-tag">{t.industry}</span>
-            </div>
 
-            <p className="ts-quote">
-              “{t.quote}”
-            </p>
+              <p className="ts-quote">
+                “{t.quote}”
+              </p>
 
-            <div className="ts-item-foot">
-              <div className="ts-author">
-                <h4>{t.author}</h4>
-                <p>{t.role}</p>
-              </div>
-              <div className="ts-kpi">
-                <span className="ts-kpi-val">{t.metricNum}</span>
-                <span className="ts-kpi-lbl">{t.metricLabel}</span>
+              <div className="ts-item-foot">
+                <div className="ts-author">
+                  <h4>{t.author}</h4>
+                  <p>{t.role}</p>
+                </div>
+                <div className="ts-kpi">
+                  <span className="ts-kpi-val">{t.metricNum}</span>
+                  <span className="ts-kpi-lbl">{t.metricLabel}</span>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
 
       <div className="ts-bar rv">

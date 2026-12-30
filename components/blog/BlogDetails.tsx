@@ -4,6 +4,7 @@ import React, { useMemo, useState, useEffect, useCallback } from "react";
 import { ArrowLeft, Clock, Tag, Heart, Copy, Check, Share2, Flag, X, ChevronDown, LogOut } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 
 const RichEditor = dynamic(() => import("@/components/rich-text-editor/RichEditor"), {
@@ -159,6 +160,7 @@ interface CommentItemProps {
 }
 
 function CommentItem({ comment, replies, blog, user, profile, isRealUser, likesCounts, userLikes, onLikeToggle, onReplySubmitted }: CommentItemProps) {
+  const pathname = usePathname() || `/case-studies/${blog.slug}`;
   const [showReplyForm, setShowReplyForm] = useState(false);
   const [showReplies, setShowReplies] = useState(true);
   const [replyText, setReplyText] = useState("");
@@ -261,7 +263,7 @@ function CommentItem({ comment, replies, blog, user, profile, isRealUser, likesC
               ) : (
                 <div className="mt-2 p-4 border border-[var(--ln)] rounded-xl bg-[var(--bg)] text-center">
                   <p className="text-xs font-semibold text-[var(--mut)] mb-2">Sign in to reply</p>
-                  <Link href={`/login?required=comment&redirect=${encodeURIComponent(typeof window !== "undefined" ? window.location.pathname : "/blogs")}`} className="inline-block bg-[var(--ac)] text-white px-4 py-1.5 rounded-full text-xs font-bold hover:bg-[var(--a2)] transition-all">Sign In</Link>
+                  <Link href={`/login?required=comment&redirect=${encodeURIComponent(pathname)}`} className="inline-block bg-[var(--ac)] text-white px-4 py-1.5 rounded-full text-xs font-bold hover:bg-[var(--a2)] transition-all">Sign In</Link>
                 </div>
               )}
             </div>
@@ -301,6 +303,7 @@ function CommentItem({ comment, replies, blog, user, profile, isRealUser, likesC
    MAIN COMPONENT
 ══════════════════════════════════════════════════════════════════════ */
 function BlogDetails({ blog }: { blog: any }) {
+  const pathname = usePathname() || `/case-studies/${blog.slug}`;
   const { user, profile, logout } = useAuth();
   const isRealUser = Boolean(user && !user.isAnonymous);
 
@@ -811,7 +814,7 @@ function BlogDetails({ blog }: { blog: any }) {
               ) : (
                 <div className="text-center py-4">
                   <p className="text-[var(--mut)] font-semibold mb-4 text-sm" style={{ fontFamily: 'var(--b)' }}>Sign in to join the discussion</p>
-                  <Link href={`/login?required=comment&redirect=${encodeURIComponent(typeof window !== "undefined" ? window.location.pathname : `/blogs/${blog.slug}`)}`} className="btn inline-flex px-8 py-3.5 text-sm" style={{ fontFamily: 'var(--b)' }}>
+                  <Link href={`/login?required=comment&redirect=${encodeURIComponent(pathname)}`} className="btn inline-flex px-8 py-3.5 text-sm" style={{ fontFamily: 'var(--b)' }}>
                     Sign In to Comment
                   </Link>
                 </div>

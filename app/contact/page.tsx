@@ -117,7 +117,7 @@ export default function ContactPage() {
 
       <main className="flex-1 w-full bg-[var(--bg)] text-[var(--fg)]">
         {/* ══ 01. MINIMAL STUDIO HERO ══ */}
-        <section className="relative w-full min-h-[68vh] flex flex-col justify-between !px-6 sm:!px-10 lg:!px-16 !pt-28 sm:!pt-32 !pb-10 border-b border-[var(--ln)] overflow-hidden">
+        <section className="relative w-full min-h-[68vh] flex flex-col justify-between !px-6 sm:!px-10 lg:!px-16 !pt-28 sm:!pt-32 !pb-14 sm:!pb-16 border-b border-[var(--ln)] overflow-hidden">
           <div
             aria-hidden="true"
             className="absolute -top-24 right-[10%] w-[460px] h-[360px] bg-[var(--ac)]/[0.07] blur-[150px] rounded-full pointer-events-none"
@@ -153,7 +153,7 @@ export default function ContactPage() {
                 </h1>
               </div>
 
-              <div className="lg:col-span-4 space-y-6">
+              <div className="lg:col-span-4 flex flex-col gap-6">
                 <p
                   className="text-base sm:text-lg text-[var(--mut)] leading-relaxed"
                   style={{ fontFamily: 'var(--b)' }}
@@ -264,11 +264,10 @@ export default function ContactPage() {
                             type="button"
                             key={service}
                             onClick={() => toggleService(service)}
-                            className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all cursor-pointer ${
-                              active
-                                ? 'bg-[var(--ac)] text-white border-[var(--ac)]'
-                                : 'bg-transparent text-[var(--fg)] border-[var(--ln)] hover:border-[var(--ac)]'
-                            }`}
+                            className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all cursor-pointer ${active
+                              ? 'bg-[var(--ac)] text-white border-[var(--ac)]'
+                              : 'bg-transparent text-[var(--fg)] border-[var(--ln)] hover:border-[var(--ac)]'
+                              }`}
                           >
                             {service}
                           </button>

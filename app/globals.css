@@ -3253,25 +3253,29 @@ body.mo .mm a.mx {
 
 .faq-cta-box {
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 20px 22px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px 20px;
   border-radius: 16px;
   border: 1px solid var(--ln);
   background: color-mix(in srgb, var(--bg) 85%, rgba(255, 255, 255, .02));
-  max-width: 340px
+  max-width: 400px
 }
 
 .faq-cta-label {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--mut);
-  letter-spacing: .04em
+  letter-spacing: .02em
 }
 
 .faq-btn {
   padding: 9px 20px;
   font-size: 12.5px;
-  align-self: flex-start
+  white-space: nowrap;
+  flex-shrink: 0
 }
 
 .faq-accordion {
@@ -3752,7 +3756,7 @@ body.mo .mm a.mx {
 
 .fcols {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: 1.25fr repeat(4, 1fr);
   gap: 30px;
   border-top: 1px solid var(--ln);
   padding-top: 42px
@@ -4172,4 +4176,50 @@ html[data-theme="light"] .st .w.on {
   border-color: #ffffff !important;
   box-shadow: 0 0 24px 4px rgba(255, 77, 0, 0.8), 0 0 8px 1px #ff7a29 !important;
   transform: scale(1.15);
+}
+
+/* Automatic Horizontal Testimonials Flow */
+.ts-marquee {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  margin-bottom: 40px;
+  padding: 10px 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+
+.ts-track {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+  animation: tsFlow 48s linear infinite;
+  will-change: transform;
+}
+
+.ts-marquee:hover .ts-track {
+  animation-play-state: paused;
+}
+
+.ts-track .ts-item {
+  width: clamp(300px, 30vw, 410px);
+  flex-shrink: 0;
+  min-height: 360px;
+}
+
+@keyframes tsFlow {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+  }
 }

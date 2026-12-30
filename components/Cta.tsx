@@ -33,9 +33,9 @@ export default function Cta() {
             <b style={{ fontFamily: 'var(--d)' }}>hello@onyt.in</b>
             <i>↗</i>
           </a>
-          <a className="cl2" href="tel:+910000000000">
+          <a className="cl2" href="tel:+919033921032">
             <small>Call us</small>
-            <b style={{ fontFamily: 'var(--d)' }}>+91 00000 00000</b>
+            <b style={{ fontFamily: 'var(--d)' }}>+91 90339 21032</b>
             <i>↗</i>
           </a>
           <a className="cl2" href="https://instagram.com" target="_blank" rel="noopener noreferrer">

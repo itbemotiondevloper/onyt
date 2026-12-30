@@ -130,15 +130,15 @@ export default function ContinuousKineticLine() {
           const expH = expRect.height;
 
           waypoints.push({
-            x: heroLeft + heroW * (isMobile ? 0.14 : 0.04),
-            y: expTop + expH * 0.25,
+            x: heroLeft + heroW * (isMobile ? 0.16 : 0.12),
+            y: expTop + expH * 0.22,
           });
           waypoints.push({
-            x: heroLeft + heroW * (isMobile ? 0.06 : 0.025),
-            y: expTop + expH * 0.62,
+            x: heroLeft + heroW * (isMobile ? 0.72 : 0.56),
+            y: expTop + expH * 0.55,
           });
           waypoints.push({
-            x: heroLeft + heroW * (isMobile ? 0.10 : 0.045),
+            x: heroLeft + heroW * (isMobile ? 0.22 : 0.20),
             y: expTop + expH * 0.94,
           });
         }

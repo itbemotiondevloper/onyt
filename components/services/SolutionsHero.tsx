@@ -108,10 +108,10 @@ export default function SolutionsHero() {
         <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
 
           {/* ── LEFT COLUMN (Typography) ── */}
-          <div className="lg:col-span-6 flex flex-col z-20">
+          <div className="lg:col-span-6 flex flex-col gap-6 z-20">
             {/* Headline */}
             <h1
-              className="font-bold text-[var(--fg)] leading-[0.92] tracking-[-0.04em] mb-7"
+              className="font-bold text-[var(--fg)] leading-[0.92] tracking-[-0.04em]"
               style={{ fontFamily: 'var(--d)' }}
             >
               <span className="block overflow-hidden pb-1">
@@ -135,7 +135,7 @@ export default function SolutionsHero() {
             </h1>
 
             {/* Body */}
-            <div ref={bodyRef} className="opacity-0 mb-8 max-w-[460px]">
+            <div ref={bodyRef} className="opacity-0 max-w-[460px]">
               <p
                 className="text-[16px] leading-relaxed text-[var(--mut)] font-normal"
                 style={{ fontFamily: 'var(--b)' }}

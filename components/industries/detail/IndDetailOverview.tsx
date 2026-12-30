@@ -24,13 +24,39 @@ export default function IndDetailOverview({ data }: { data: IndustryDetailData }
       if (!sectionRef.current) return;
 
       ctx = gsap.context(() => {
-        const cards = sectionRef.current?.querySelectorAll('.challenge-flip-card');
-        cards?.forEach((card, idx) => {
+        const mm = gsap.matchMedia();
+
+        // Desktop: sequential scroll-driven flip while section is sticky
+        mm.add('(min-width: 1024px)', () => {
           ScrollTrigger.create({
-            trigger: card,
-            start: 'top 64%',
-            onEnter: () => setFlippedIndices((prev) => ({ ...prev, [idx]: true })),
-            onLeaveBack: () => setFlippedIndices((prev) => ({ ...prev, [idx]: false })),
+            trigger: sectionRef.current,
+            start: 'top top',
+            end: 'bottom bottom',
+            onUpdate: (self) => {
+              const p = self.progress;
+              const next0 = p >= 0.2;
+              const next1 = p >= 0.48;
+              const next2 = p >= 0.76;
+              setFlippedIndices((prev) => {
+                if (prev[0] === next0 && prev[1] === next1 && prev[2] === next2) {
+                  return prev;
+                }
+                return { 0: next0, 1: next1, 2: next2 };
+              });
+            },
+          });
+        });
+
+        // Mobile/Tablet: stacked cards flip individually near viewport center
+        mm.add('(max-width: 1023px)', () => {
+          const cards = sectionRef.current?.querySelectorAll('.challenge-flip-card');
+          cards?.forEach((card, idx) => {
+            ScrollTrigger.create({
+              trigger: card,
+              start: 'top 42%',
+              onEnter: () => setFlippedIndices((prev) => ({ ...prev, [idx]: true })),
+              onLeaveBack: () => setFlippedIndices((prev) => ({ ...prev, [idx]: false })),
+            });
           });
         });
       }, sectionRef);
@@ -47,9 +73,9 @@ export default function IndDetailOverview({ data }: { data: IndustryDetailData }
     <section
       ref={sectionRef}
       id="shift"
-      className="relative w-full py-24 sm:py-28 lg:py-32 px-6 sm:px-10 lg:px-16 border-b border-white/[0.08] bg-[#070605]"
+      className="relative w-full py-20 sm:py-24 lg:!py-0 lg:min-h-[240vh] px-6 sm:px-10 lg:px-16 border-b border-white/[0.08] bg-[#070605]"
     >
-      <div className="max-w-[1440px] mx-auto space-y-12">
+      <div className="max-w-[1440px] mx-auto w-full lg:sticky lg:top-0 lg:min-h-screen lg:flex lg:flex-col lg:justify-center flex flex-col gap-12">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-8">
           <div>
             <h2

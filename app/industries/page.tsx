@@ -45,14 +45,14 @@ export default function IndustriesPage() {
         {/* 5. PERFORMANCE STATISTICS */}
         <IndustryStats />
 
-        {/* 6. FEATURED CASE STUDIES */}
-        <IndustryCaseStudies />
+        {/* 6. FEATURED CASE STUDIES (Hidden) */}
+        {/* <IndustryCaseStudies /> */}
 
         {/* 7. FAQS & TESTIMONIAL */}
         <IndustryFAQSection />
 
-        {/* 8. FINAL CTA BANNER */}
-        <IndustryFinalCTA />
+        {/* 8. FINAL CTA BANNER (Hidden) */}
+        {/* <IndustryFinalCTA /> */}
       </main>
 
       {/* Global studio footer */}

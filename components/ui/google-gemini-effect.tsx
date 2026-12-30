@@ -13,7 +13,7 @@ const DISCIPLINES = [
   { num: "02", capability: "Branding", outcome: "Stronger Brand Recognition", y: 438.5 },
   { num: "03", capability: "Web & App Development", outcome: "Seamless Digital Experiences", y: 514 },
   { num: "04", capability: "Scaling & CRO", outcome: "Higher Conversions", y: 587.5 },
-  { num: "05", capability: "Cyber Security", outcome: "Secure Digital Infrastructure", y: 663 },
+  { num: "05", capability: "Cyber Security", outcome: "Protect & Sustain", y: 663 },
 ];
 
 export const GoogleGeminiEffect = ({
