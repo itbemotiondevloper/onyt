@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Plus, ArrowRight } from 'lucide-react';
 import { ServiceDetailData } from './serviceDetailData';
+import { AccentHeading } from '@/components/AccentHeading';
 
 export default function ServiceFAQ({ data }: { data: ServiceDetailData }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -16,14 +17,11 @@ export default function ServiceFAQ({ data }: { data: ServiceDetailData }) {
       <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
         {/* Sticky Left Column */}
         <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-4">
-          <span className="font-mono text-xs uppercase tracking-widest text-[#FF4D00] font-semibold block">
-            FAQ
-          </span>
           <h2
             className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#F2EDE6] uppercase leading-[0.95]"
             style={{ fontFamily: 'var(--d)' }}
           >
-            {data.faqTitle}
+            <AccentHeading text={data.faqTitle} />
           </h2>
           <p className="font-body text-sm sm:text-base text-white/60 leading-relaxed" style={{ fontFamily: 'var(--b)' }}>
             {data.faqSubtitle}

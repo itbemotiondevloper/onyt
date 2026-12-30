@@ -11,7 +11,15 @@ const STAGE_ICONS = [Compass, GitBranch, Layers, TrendingUp];
 export default function ServiceProcess({ data }: { data: ServiceDetailData }) {
   const containerRef = useRef<HTMLElement>(null);
   const [activeStage, setActiveStage] = useState(0);
+  const [isDesktop, setIsDesktop] = useState(false);
   const stages = data.processStages;
+
+  useEffect(() => {
+    const checkDesktop = () => setIsDesktop(window.innerWidth >= 1024);
+    checkDesktop();
+    window.addEventListener('resize', checkDesktop);
+    return () => window.removeEventListener('resize', checkDesktop);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -40,11 +48,8 @@ export default function ServiceProcess({ data }: { data: ServiceDetailData }) {
             style={{ fontFamily: 'var(--d)' }}
           >
             {data.processTitle.split(' ').slice(0, -1).join(' ')}{' '}
-            <span className="relative inline-block text-[#FF4D00] pb-1.5">
+            <span className="text-[#FF4D00]">
               {data.processTitle.split(' ').slice(-1)[0]}
-              <svg viewBox="0 0 180 12" fill="none" className="absolute left-0 bottom-0 w-full h-2" preserveAspectRatio="none">
-                <path d="M 2 8 Q 45 2, 90 7 T 178 5" stroke="#FF4D00" strokeWidth="2.5" strokeLinecap="round" />
-              </svg>
             </span>
           </h2>
 
@@ -90,7 +95,7 @@ export default function ServiceProcess({ data }: { data: ServiceDetailData }) {
           <div
             className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:gap-6 gap-4 w-full transition-transform duration-700 ease-out"
             style={{
-              transform: typeof window !== 'undefined' && window.innerWidth >= 1024
+              transform: isDesktop
                 ? `translateX(calc(-${Math.min(activeStage, 1)} * 240px))`
                 : undefined,
             }}

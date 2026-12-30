@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { ServiceDetailData } from './serviceDetailData';
+import { AccentHeading } from '@/components/AccentHeading';
 
 function DeliverableAccent({ index }: { index: number }) {
   if (index === 0) {
@@ -67,7 +68,7 @@ export default function ServiceDeliverables({ data }: { data: ServiceDetailData 
             className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#F2EDE6] uppercase leading-[0.95]"
             style={{ fontFamily: 'var(--d)' }}
           >
-            {data.deliverablesTitle}
+            <AccentHeading text={data.deliverablesTitle} />
           </h2>
           <p className="font-body text-sm sm:text-base text-white/60 max-w-md" style={{ fontFamily: 'var(--b)' }}>
             ~&gt; {data.deliverablesSubtitle}

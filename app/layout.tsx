@@ -5,8 +5,8 @@ import './admin.css';
 import { AuthProvider } from '@/providers/AuthProvider';
 
 export const metadata: Metadata = {
-  title: 'ONYT — Performance, Brand & Digital Studio',
-  description: 'ONYT is a digital studio for performance marketing, branding, website and application development.',
+  title: 'onyt — Performance, Brand & Digital Studio',
+  description: 'onyt is a digital studio for performance marketing, branding, website and application development.',
   icons: {
     icon: [
       { url: '/ONYT-06.png', type: 'image/png' },
@@ -21,6 +21,7 @@ export const metadata: Metadata = {
 const themeInit = `(function(){try{var t=localStorage.getItem('onyt-theme')||'dark';document.documentElement.setAttribute('data-theme',t);if(t==='dark'){document.documentElement.classList.add('dark')}else{document.documentElement.classList.remove('dark')}}catch(e){}})()`;
 
 import SmoothScrollProvider from '@/components/services/SmoothScrollProvider';
+import ContactPopupProvider from '@/components/ContactPopupProvider';
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <AuthProvider>
           <SmoothScrollProvider>
             {children}
+            <ContactPopupProvider />
           </SmoothScrollProvider>
         </AuthProvider>
       </body>

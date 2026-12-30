@@ -17,7 +17,7 @@ export default function ServiceFinalCTA({ data }: { data: ServiceDetailData }) {
             className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#F2EDE6] uppercase leading-none"
             style={{ fontFamily: 'var(--d)' }}
           >
-            Keep exploring.
+            Keep <span className="text-[#FF4D00]">exploring.</span>
           </h2>
           <Link
             href="/contact"

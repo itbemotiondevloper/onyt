@@ -2,7 +2,7 @@ import Overlays from '@/components/Overlays';
 import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
 import Marquee from '@/components/Marquee';
-import About from '@/components/About';
+// import About from '@/components/About';
 import Expand from '@/components/Expand';
 import Services from '@/components/Services';
 import Work from '@/components/Work';
@@ -18,8 +18,8 @@ import type { Metadata } from 'next';
 
 export async function generateMetadata(): Promise<Metadata> {
   return await generateSeoMetadata('Page', 'home', {
-    title: 'ONYT — Performance, Brand & Digital Studio',
-    description: 'ONYT is a digital studio for performance marketing, branding, website and application development.',
+    title: 'onyt — Performance, Brand & Digital Studio',
+    description: 'onyt is a digital studio for performance marketing, branding, website and application development.',
   });
 }
 
@@ -32,7 +32,7 @@ export default function Home() {
         <Hero />
         <Marquee />
         <Expand />
-        <About />
+        {/* <About /> */}
         <Services />
         <Work />
         <Process />

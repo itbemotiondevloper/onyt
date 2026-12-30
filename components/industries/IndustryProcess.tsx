@@ -16,10 +16,8 @@ export default function IndustryProcess() {
     >
       <div className="max-w-[1440px] mx-auto">
         
-        {/* HEADER: Eyebrow + Heading */}
+        {/* HEADER: Heading */}
         <div className="max-w-[760px] mb-16 sm:mb-20 lg:mb-24">
-          <div className="ey rv">The ONYT Approach</div>
-
           <div className="rv">
             <h2
               className="text-[34px] sm:text-[46px] lg:text-[56px] font-extrabold leading-[1.02] tracking-[-0.035em]"

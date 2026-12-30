@@ -20,6 +20,54 @@ interface Discipline {
 const DISCIPLINES: Discipline[] = [
   {
     num: '01',
+    category: 'BRAND ARCHITECTURE',
+    title: 'Branding',
+    shortTitle: 'Branding',
+    tagline: 'Distinctive identities. Lasting impressions.',
+    desc: 'Strategic brand identities and compelling visual languages that give businesses a distinct personality, build recognition, and create meaningful connections with their audience.',
+    deliverables: ['Logo & Visual Identity Systems', 'Brand Strategy & Positioning', 'Brand Guidelines & Collateral'],
+    metric: { val: '300+', label: 'Brand experiences' },
+    href: '/services/brand-identity',
+    renderGraphic: () => (
+      <svg className="svc-vector" viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="120" cy="80" r="56" stroke="currentColor" strokeOpacity="0.2" strokeWidth="1.5" />
+        <circle cx="120" cy="80" r="36" stroke="var(--ac)" strokeWidth="2" strokeOpacity="0.8" />
+        <circle cx="156" cy="80" r="36" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.5" strokeDasharray="4 4" />
+        <line x1="30" y1="80" x2="210" y2="80" stroke="currentColor" strokeOpacity="0.2" />
+        <line x1="120" y1="16" x2="120" y2="144" stroke="currentColor" strokeOpacity="0.2" />
+        <path d="M 106 102 L 120 54 L 134 102 Z" stroke="var(--fg)" strokeWidth="2.5" strokeLinejoin="round" />
+        <line x1="111" y1="88" x2="129" y2="88" stroke="var(--ac)" strokeWidth="2" />
+      </svg>
+    ),
+  },
+  {
+    num: '02',
+    category: 'DIGITAL FLAGSHIPS',
+    title: 'Web & App Development',
+    shortTitle: 'Web & App Development',
+    tagline: 'High-performance digital experiences.',
+    desc: 'Modern, responsive websites and applications engineered to deliver seamless user experiences, communicate your brand effectively, and turn visitors into customers.',
+    deliverables: ['UI/UX Experience Design', 'Custom Website Development', 'E-commerce & CMS Solutions', 'App development'],
+    metric: { val: '99+', label: 'Lighthouse score' },
+    href: '/services/website-development',
+    renderGraphic: () => (
+      <svg className="svc-vector" viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="28" y="24" width="184" height="116" rx="10" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.5" />
+        <line x1="28" y1="46" x2="212" y2="46" stroke="currentColor" strokeOpacity="0.18" />
+        <circle cx="42" cy="35" r="3" fill="var(--ac)" />
+        <circle cx="52" cy="35" r="3" fill="currentColor" fillOpacity="0.25" />
+        <circle cx="62" cy="35" r="3" fill="currentColor" fillOpacity="0.25" />
+        <rect x="42" y="58" width="68" height="12" rx="3" fill="currentColor" fillOpacity="0.12" />
+        <rect x="42" y="76" width="94" height="6" rx="2" fill="currentColor" fillOpacity="0.08" />
+        <rect x="42" y="87" width="80" height="6" rx="2" fill="currentColor" fillOpacity="0.08" />
+        <path d="M 172 70 L 186 84 L 172 98" stroke="var(--ac)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M 154 70 L 140 84 L 154 98" stroke="currentColor" strokeOpacity="0.3" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        <line x1="166" y1="66" x2="160" y2="102" stroke="var(--ac)" strokeOpacity="0.6" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    num: '03',
     category: 'GROWTH ENGINE',
     title: 'Digital Marketing',
     shortTitle: 'Digital Marketing',
@@ -49,54 +97,6 @@ const DISCIPLINES: Discipline[] = [
     ),
   },
   {
-    num: '02',
-    category: 'BRAND ARCHITECTURE',
-    title: 'Branding',
-    shortTitle: 'Branding',
-    tagline: 'Distinctive identities. Lasting impressions.',
-    desc: 'Strategic brand identities and compelling visual languages that give businesses a distinct personality, build recognition, and create meaningful connections with their audience.',
-    deliverables: ['Logo & Visual Identity Systems', 'Brand Strategy & Positioning', 'Brand Guidelines & Collateral'],
-    metric: { val: '300+', label: 'Brand experiences' },
-    href: '/services/brand-identity',
-    renderGraphic: () => (
-      <svg className="svc-vector" viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="120" cy="80" r="56" stroke="currentColor" strokeOpacity="0.2" strokeWidth="1.5" />
-        <circle cx="120" cy="80" r="36" stroke="var(--ac)" strokeWidth="2" strokeOpacity="0.8" />
-        <circle cx="156" cy="80" r="36" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.5" strokeDasharray="4 4" />
-        <line x1="30" y1="80" x2="210" y2="80" stroke="currentColor" strokeOpacity="0.2" />
-        <line x1="120" y1="16" x2="120" y2="144" stroke="currentColor" strokeOpacity="0.2" />
-        <path d="M 106 102 L 120 54 L 134 102 Z" stroke="var(--fg)" strokeWidth="2.5" strokeLinejoin="round" />
-        <line x1="111" y1="88" x2="129" y2="88" stroke="var(--ac)" strokeWidth="2" />
-      </svg>
-    ),
-  },
-  {
-    num: '03',
-    category: 'DIGITAL FLAGSHIPS',
-    title: 'Web Development',
-    shortTitle: 'Web Development',
-    tagline: 'High-performance digital experiences.',
-    desc: 'Modern, responsive websites engineered to deliver seamless user experiences, communicate your brand effectively, and turn visitors into customers.',
-    deliverables: ['UI/UX Experience Design', 'Custom Website Development', 'E-commerce & CMS Solutions', 'App development'],
-    metric: { val: '99+', label: 'Lighthouse score' },
-    href: '/services/website-development',
-    renderGraphic: () => (
-      <svg className="svc-vector" viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <rect x="28" y="24" width="184" height="116" rx="10" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.5" />
-        <line x1="28" y1="46" x2="212" y2="46" stroke="currentColor" strokeOpacity="0.18" />
-        <circle cx="42" cy="35" r="3" fill="var(--ac)" />
-        <circle cx="52" cy="35" r="3" fill="currentColor" fillOpacity="0.25" />
-        <circle cx="62" cy="35" r="3" fill="currentColor" fillOpacity="0.25" />
-        <rect x="42" y="58" width="68" height="12" rx="3" fill="currentColor" fillOpacity="0.12" />
-        <rect x="42" y="76" width="94" height="6" rx="2" fill="currentColor" fillOpacity="0.08" />
-        <rect x="42" y="87" width="80" height="6" rx="2" fill="currentColor" fillOpacity="0.08" />
-        <path d="M 172 70 L 186 84 L 172 98" stroke="var(--ac)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M 154 70 L 140 84 L 154 98" stroke="currentColor" strokeOpacity="0.3" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-        <line x1="166" y1="66" x2="160" y2="102" stroke="var(--ac)" strokeOpacity="0.6" strokeWidth="2" strokeLinecap="round" />
-      </svg>
-    ),
-  },
-  {
     num: '04',
     category: 'CRO & GROWTH',
     title: 'Scaling',
@@ -105,7 +105,7 @@ const DISCIPLINES: Discipline[] = [
     desc: 'A growth-focused approach combining conversion rate optimisation and performance strategies to improve customer journeys, maximise conversions, and drive sustainable business growth.',
     deliverables: ['Conversion Rate Optimisation', 'Funnel & Landing Page Optimisation', 'Growth Strategy & Performance Analytics'],
     metric: { val: '₹1,500Cr+', label: 'Client revenue driven' },
-    href: '/services/performance-marketing',
+    href: '/services/scaling-cro',
     renderGraphic: () => (
       <svg className="svc-vector" viewBox="0 0 240 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect x="36" y="58" width="46" height="46" rx="8" stroke="currentColor" strokeOpacity="0.25" strokeWidth="1.5" />
@@ -129,7 +129,7 @@ export default function Services() {
     <section id="services" className="svc-sec" aria-label="Our Services & Disciplines">
       {/* Sleek Clean Header */}
       <div className="svc-header rv">
-        <h2 className="svc-heading">Four disciplines. One growth engine.</h2>
+        <h2 className="svc-heading">Four disciplines. <span style={{ color: 'var(--ac)' }}>One growth engine.</span></h2>
         <div className="svc-header-meta">
           <p>Use them together or on their own. Built to stand out and scale.</p>
           <Link href="/services" className="btn g svc-explore-btn">

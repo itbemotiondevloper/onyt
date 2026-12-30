@@ -68,18 +68,18 @@ export default function FinalCTA() {
   return (
     <section
       id="cta"
-      className="w-full bg-[var(--bg)] text-[var(--fg)] py-24 md:py-32 overflow-hidden border-t border-[var(--ln)]"
+      className="w-full bg-[var(--bg)] text-[var(--fg)] !py-16 md:!py-20 overflow-hidden border-t border-[var(--ln)]"
       aria-label="Let's Talk"
     >
       <div className="max-w-[1440px] mx-auto px-8 lg:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
           {/* LEFT: CTA Typography */}
-          <div className="lg:col-span-6 z-10">
+          <div className="lg:col-span-6 z-10 flex flex-col items-start gap-6">
 
             <h2
               ref={h2Ref}
-              className="font-bold text-[var(--fg)] leading-[0.90] tracking-[-0.04em] mb-6"
+              className="font-bold text-[var(--fg)] leading-[0.90] tracking-[-0.04em]"
               style={{
                 fontSize: 'clamp(48px, 5.8vw, 96px)',
                 fontFamily: 'var(--d)',
@@ -93,7 +93,7 @@ export default function FinalCTA() {
               </span>
             </h2>
 
-            <FadeReveal delay={0.3} className="mb-8 max-w-md">
+            <FadeReveal delay={0.3} className="max-w-md">
               <p
                 className="text-[16px] text-[var(--mut)] leading-relaxed"
                 style={{ fontFamily: 'var(--b)' }}
@@ -106,6 +106,7 @@ export default function FinalCTA() {
             <FadeReveal delay={0.45}>
               <Link
                 href="/contact"
+                data-contact-popup="true"
                 className="inline-flex items-center gap-2.5 bg-[var(--ac)] text-white text-[13.5px] font-semibold rounded-full px-8 py-4 hover:bg-[var(--a2)] transition-all duration-200 shadow-md shadow-[var(--ac)]/25 group"
                 style={{ fontFamily: 'var(--b)' }}
               >
@@ -122,8 +123,8 @@ export default function FinalCTA() {
               className="relative rounded-2xl overflow-hidden aspect-[16/10] w-full bg-[var(--cd)] shadow-xl border border-[var(--ln)]"
             >
               <Image
-                src="/cta-digital-flow.jpg"
-                alt="Digital Transformation Visualization — Layered UI Planes Flowing into Structured Architecture"
+                src="/cta-clear-direction.jpg"
+                alt="Clear Direction — From fragmented ideas to structured growth systems"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-center"

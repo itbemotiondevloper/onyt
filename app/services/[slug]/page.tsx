@@ -15,10 +15,10 @@ export async function generateMetadata({ params }: RouteProps): Promise<Metadata
   const cleanTitle = data.title || 'Performance Marketing';
 
   return await generateSeoMetadata('Solution', slug, {
-    title: `${cleanTitle} | ONYT Studio`,
+    title: `${cleanTitle} | onyt Studio`,
     description: data.subcopy,
     openGraph: {
-      title: `${cleanTitle} | ONYT Studio`,
+      title: `${cleanTitle} | onyt Studio`,
       description: data.subcopy,
       type: 'website',
     },
@@ -29,6 +29,8 @@ export async function generateStaticParams() {
   return [
     { slug: 'performance-marketing' },
     { slug: 'brand-identity' },
+    { slug: 'scaling-cro' },
+    { slug: 'cyber-security' },
     { slug: 'digital-engineering' },
     { slug: 'website-development' },
     { slug: 'search-engine-optimization' },

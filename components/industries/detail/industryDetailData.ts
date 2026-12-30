@@ -639,7 +639,433 @@ export const INDUSTRY_DETAILS_MAP: Record<string, IndustryDetailData> = {
     nextIndustry: {
       title: 'Startups & SaaS',
       subtitle: 'From idea to scale.',
-      href: '/industries/saas-technology',
+      href: '/industries/startups-saas',
     },
   },
 };
+
+function createIndustryDetail(cfg: {
+  slug: string;
+  name: string;
+  heroTitleLine1: string;
+  heroTitleLine2: string;
+  heroSubcopy: string;
+  pipelineNodes: string[];
+  challenges: { today: string; withSystem: string }[];
+  operations: { title: string; description: string }[];
+  segments: { title: string; description: string }[];
+  nextTitle: string;
+  nextSubtitle: string;
+  nextHref: string;
+}): IndustryDetailData {
+  return {
+    slug: cfg.slug,
+    name: cfg.name,
+    heroTitleLine1: cfg.heroTitleLine1,
+    heroTitleLine2: cfg.heroTitleLine2,
+    heroSubcopy: cfg.heroSubcopy,
+    pipelineLabel: `HOW ${cfg.name.toUpperCase()} CONNECTS`,
+    pipelineNodes: cfg.pipelineNodes,
+    challengesTitle: 'What gets in the way',
+    challengesSubtitle: `Common challenges ${cfg.name} teams run into`,
+    challenges: cfg.challenges.map((c, i) => ({
+      num: `0${i + 1}`,
+      today: c.today,
+      withSystem: c.withSystem,
+    })),
+    operationsTitle: 'Where it all connects',
+    operationsSubtitle: 'How each part of your system stays in step',
+    operations: cfg.operations.map((o, i) => ({
+      num: `0${i + 1}`,
+      title: o.title,
+      description: o.description,
+    })),
+    segmentsTitle: 'Who we build for',
+    segmentsSubtitle: `Teams inside ${cfg.name} we partner with`,
+    segments: cfg.segments.map((s, i) => ({
+      num: `0${i + 1}`,
+      title: s.title,
+      description: s.description,
+    })),
+    toolkitTitle: 'One toolkit, shaped to your sector',
+    toolkitSubtitle: 'Capabilities aligned around your commercial goals',
+    toolkit: [
+      {
+        orderLabel: '01 · FOUNDATION',
+        title: 'Websites & Digital Platforms',
+        tagline: 'Built to convert and scale',
+        description: `Fast, custom Next.js platforms and portals tailored for ${cfg.name} workflows.`,
+        href: '/services/website-development',
+      },
+      {
+        orderLabel: '02 · ACQUISITION',
+        title: 'Performance Marketing & SEO',
+        tagline: 'High-intent demand',
+        description: 'Data-led paid media and technical search visibility that compound pipeline.',
+        href: '/services/performance-marketing',
+      },
+      {
+        orderLabel: '03 · BRAND',
+        title: 'Brand Identity & Systems',
+        tagline: 'Distinctive positioning',
+        description: 'Visual identity and messaging systems that command trust and category authority.',
+        href: '/services/brand-identity',
+      },
+      {
+        orderLabel: '04 · SCALE',
+        title: 'Custom Systems & CRO',
+        tagline: 'Operational clarity',
+        description: 'Bespoke portals, automations, and funnel optimization that remove manual friction.',
+        href: '/services/custom-technology-development',
+      },
+    ],
+    processTitle: 'How we work together',
+    processStages: [
+      { num: '01', title: 'Discover & Audit', description: `Map your ${cfg.name} workflows, bottlenecks, and growth levers.`, deliverables: ['Workflow audit', 'Channel diagnostics'] },
+      { num: '02', title: 'Architect & Design', description: 'Design the brand, UX, and system architecture around real users.', deliverables: ['System blueprint', 'UI/UX prototype'] },
+      { num: '03', title: 'Build & Integrate', description: 'Ship production software, campaigns, and tracking in tight sprints.', deliverables: ['Production build', 'Analytics & CRM sync'] },
+      { num: '04', title: 'Optimize & Scale', description: 'Continuously test, refine, and compound measurable commercial outcomes.', deliverables: ['CRO sprints', 'Scale reporting'] },
+    ],
+    faqTitle: 'Common questions',
+    faqSubtitle: `What ${cfg.name} teams ask before getting started`,
+    faqs: [
+      { question: `How fast can onyt launch for ${cfg.name}?`, answer: 'Initial strategy and architecture start within days, with core digital flagships or campaigns shipping in 3–6 weeks.' },
+      { question: 'Can you integrate with our existing CRM, ERP, or tools?', answer: 'Yes. We connect your website, lead capture, and portals cleanly with your existing operational stack.' },
+      { question: 'Do we own the code, brand assets, and data?', answer: '100%. All codebases, designs, ad accounts, and analytics belong completely to you.' },
+      { question: 'How do we get started?', answer: 'Send a brief via our contact form and a senior lead will reply within one working day.' },
+    ],
+    nextIndustry: {
+      title: cfg.nextTitle,
+      subtitle: cfg.nextSubtitle,
+      href: cfg.nextHref,
+    },
+  };
+}
+
+// Aliases for existing slugs -> bemotionlabs canonical slugs
+INDUSTRY_DETAILS_MAP['startups-saas'] = {
+  ...INDUSTRY_DETAILS_MAP['saas-technology'],
+  slug: 'startups-saas',
+  name: 'Startups & SaaS',
+};
+INDUSTRY_DETAILS_MAP['retail-ecommerce'] = {
+  ...INDUSTRY_DETAILS_MAP['e-commerce'],
+  slug: 'retail-ecommerce',
+  name: 'Retail & E-commerce',
+};
+INDUSTRY_DETAILS_MAP['healthcare-clinics'] = {
+  ...INDUSTRY_DETAILS_MAP['healthcare'],
+  slug: 'healthcare-clinics',
+  name: 'Healthcare & Clinics',
+};
+INDUSTRY_DETAILS_MAP['real-estate-construction'] = {
+  ...INDUSTRY_DETAILS_MAP['real-estate'],
+  slug: 'real-estate-construction',
+  name: 'Real Estate & Construction',
+};
+INDUSTRY_DETAILS_MAP['manufacturing-industrial'] = {
+  ...INDUSTRY_DETAILS_MAP['manufacturing'],
+  slug: 'manufacturing-industrial',
+  name: 'Manufacturing',
+};
+
+// Additional bemotionlabs industries
+INDUSTRY_DETAILS_MAP['creators-media'] = createIndustryDetail({
+  slug: 'creators-media',
+  name: 'Creators & Media',
+  heroTitleLine1: 'Owned homes for',
+  heroTitleLine2: 'creators & media.',
+  heroSubcopy: 'Websites, portfolios, content platforms and audience tools for authors, filmmakers, publishers and media businesses.',
+  pipelineNodes: ['Portfolio', 'Audience', 'Newsletter', 'Membership', 'Distribution'],
+  challenges: [
+    { today: 'Your work is spread across social profiles, with no single home for it.', withSystem: 'A website that presents your work beautifully, and is fully yours.' },
+    { today: 'People follow you, but you cannot reach them directly.', withSystem: 'A mailing list and audience tools that do not depend on a platform algorithm.' },
+    { today: 'Monetization relies purely on ad-hoc brand deals or platform payouts.', withSystem: 'Integrated memberships, digital drops, and direct reader/viewer conversion.' },
+    { today: 'Publishing across formats requires repetitive manual uploads.', withSystem: 'A clean CMS hub that structures articles, reels, films, and releases in one place.' },
+  ],
+  operations: [
+    { title: 'Owned Flagship', description: 'Your central editorial and portfolio home with zero platform lock-in.' },
+    { title: 'Direct Audience', description: 'First-party email capture, gated drops, and reader segmentation.' },
+    { title: 'Media Publishing', description: 'Fast video, audio, and long-form publishing built for Core Web Vitals.' },
+    { title: 'Revenue Engine', description: 'Sponsorship kits, subscriptions, and merchandise checkout.' },
+  ],
+  segments: [
+    { title: 'Independent Creators', description: 'Authors, filmmakers, and educators owning their audience.' },
+    { title: 'Digital Publishers', description: 'Editorial publications scaling reader revenue and sponsorships.' },
+    { title: 'Production Houses', description: 'Studios showcasing reels, directors, and commercial work.' },
+    { title: 'Media Collectives', description: 'Multi-show networks unifying distribution and analytics.' },
+  ],
+  nextTitle: 'B2B Commerce',
+  nextSubtitle: 'Live dealer portals & ordering.',
+  nextHref: '/industries/b2b-marketplaces-distribution',
+});
+
+INDUSTRY_DETAILS_MAP['b2b-marketplaces-distribution'] = createIndustryDetail({
+  slug: 'b2b-marketplaces-distribution',
+  name: 'B2B Commerce',
+  heroTitleLine1: 'B2B portals built',
+  heroTitleLine2: 'for real volume.',
+  heroSubcopy: 'Marketplaces, dealer portals and ordering platforms that connect manufacturers, distributors and buyers.',
+  pipelineNodes: ['Live Catalog', 'Dealer Pricing', 'Bulk Cart', 'ERP Sync', 'Dispatch'],
+  challenges: [
+    { today: 'Price lists and catalogues travel as PDFs and images, and go out of date fast.', withSystem: 'One live catalogue with current prices, stock and customer-specific rates.' },
+    { today: 'Orders arrive by calls and chats, and have to be retyped.', withSystem: 'Buyers order directly, and orders flow straight into your system.' },
+    { today: 'Dealers constantly call to check credit limits or order status.', withSystem: 'Self-serve dealer portal showing invoices, dues, and live dispatch status.' },
+    { today: 'New SKUs take weeks to reach regional distributors.', withSystem: 'Instant catalog updates with automated WhatsApp and email alerts.' },
+  ],
+  operations: [
+    { title: 'Tiered Pricing', description: 'Customer-specific rate cards, MOQs, and volume slabs.' },
+    { title: 'Direct Ordering', description: 'Fast SKU search, repeat order templates, and bulk CSV upload.' },
+    { title: 'Inventory Sync', description: 'Real-time warehouse stock reflected across dealer accounts.' },
+    { title: 'Credit & Dispatch', description: 'Automated ledger visibility and live shipment tracking.' },
+  ],
+  segments: [
+    { title: 'Manufacturers', description: 'Direct-to-dealer ordering replacing manual sales desk entry.' },
+    { title: 'Wholesale Distributors', description: 'Multi-brand catalogs with regional pricing rules.' },
+    { title: 'B2B Marketplaces', description: 'Multi-vendor discovery, RFQ workflows, and settlement.' },
+    { title: 'Import / Export Houses', description: 'International buyer portals with multi-currency quotes.' },
+  ],
+  nextTitle: 'Textile & Apparel',
+  nextSubtitle: 'From yarn to dispatch.',
+  nextHref: '/industries/textile-apparel',
+});
+
+INDUSTRY_DETAILS_MAP['textile-apparel'] = createIndustryDetail({
+  slug: 'textile-apparel',
+  name: 'Textile & Apparel',
+  heroTitleLine1: 'Clear visibility from',
+  heroTitleLine2: 'loom to dispatch.',
+  heroSubcopy: 'Production tracking, order management and inventory visibility for textile and apparel businesses.',
+  pipelineNodes: ['Order Capture', 'Yarn & Grey', 'Job Work', 'Shade QC', 'Dispatch'],
+  challenges: [
+    { today: 'Orders, designs and shades are tracked across notebooks and chat groups.', withSystem: 'Every order captured once, with its design, shade, quantity and dates.' },
+    { today: 'Nobody is sure how much yarn, grey fabric or finished stock sits where.', withSystem: 'Live visibility of materials, lots and job work in progress.' },
+    { today: 'Dyeing and printing job-work delays surface too late.', withSystem: 'Stage-wise mill and job-worker tracking with due-date alerts.' },
+    { today: 'Buyers ask for swatch availability and status repeatedly.', withSystem: 'Digital lookbooks and live order status links for buyers.' },
+  ],
+  operations: [
+    { title: 'Design & Shade Master', description: 'Centralized SKU, colorway, and fabric specification records.' },
+    { title: 'Lot & Stock Tracking', description: 'Real-time yarn, grey, and finished roll inventory by godown.' },
+    { title: 'Job Work Ledger', description: 'Track material issued to mills, wastage, and expected returns.' },
+    { title: 'Buyer Showcase', description: 'Private digital catalogs for wholesale buyers and exporters.' },
+  ],
+  segments: [
+    { title: 'Fabric Mills', description: 'Weaving, dyeing, and finishing operations visibility.' },
+    { title: 'Apparel Manufacturers', description: 'Cut-to-pack tracking and buyer order management.' },
+    { title: 'Wholesale Traders', description: 'Live bale/roll stock and dealer ordering portals.' },
+    { title: 'Export Houses', description: 'Sample tracking, compliance docs, and shipment schedules.' },
+  ],
+  nextTitle: 'Professional Services',
+  nextSubtitle: 'Client portals & delivery.',
+  nextHref: '/industries/professional-services',
+});
+
+INDUSTRY_DETAILS_MAP['professional-services'] = createIndustryDetail({
+  slug: 'professional-services',
+  name: 'Professional Services',
+  heroTitleLine1: 'Sharper client',
+  heroTitleLine2: 'delivery systems.',
+  heroSubcopy: 'Client portals, document workflows and project tracking for accounting, legal, consulting and agency teams.',
+  pipelineNodes: ['Intake', 'Client Portal', 'Approvals', 'Milestones', 'Billing'],
+  challenges: [
+    { today: 'Client documents arrive by email and chat, and get lost.', withSystem: 'One secure place for requests, uploads and approvals.' },
+    { today: 'Deadlines and who-does-what live in people heads.', withSystem: 'Tasks, owners and due dates visible to the whole team.' },
+    { today: 'Clients constantly ask for status updates over calls.', withSystem: 'Branded client portals showing live deliverables and next steps.' },
+    { today: 'Your website looks dated compared to the caliber of your advice.', withSystem: 'An authoritative digital presence that converts high-value retainers.' },
+  ],
+  operations: [
+    { title: 'Client Portals', description: 'Secure document vaults, checklists, and milestone sign-offs.' },
+    { title: 'Workflow Automation', description: 'Automated onboarding, reminders, and recurring compliance tasks.' },
+    { title: 'Authority Brand', description: 'Editorial positioning and case studies that win enterprise mandates.' },
+    { title: 'Lead Qualification', description: 'Structured intake routing high-fit inquiries to partners.' },
+  ],
+  segments: [
+    { title: 'Consulting & Advisory', description: 'Strategy firms scaling inbound authority and client delivery.' },
+    { title: 'Legal & Compliance', description: 'Secure document collection and matter tracking.' },
+    { title: 'Accounting & Tax', description: 'Automated client checklists and filing workflows.' },
+    { title: 'Architecture & Design', description: 'Portfolio flagships and project approval portals.' },
+  ],
+  nextTitle: 'Energy & Solar',
+  nextSubtitle: 'Leads to installation.',
+  nextHref: '/industries/energy-solar',
+});
+
+INDUSTRY_DETAILS_MAP['energy-solar'] = createIndustryDetail({
+  slug: 'energy-solar',
+  name: 'Energy & Solar',
+  heroTitleLine1: 'Turn enquiries into',
+  heroTitleLine2: 'installed capacity.',
+  heroSubcopy: 'Lead tracking, quotations, project management and customer visibility for solar and energy businesses.',
+  pipelineNodes: ['Lead Capture', 'Site Survey', 'Fast Quote', 'Installation', 'Monitoring'],
+  challenges: [
+    { today: 'Enquiries arrive by calls, WhatsApp and forms, and some get lost.', withSystem: 'Every lead captured once, with an owner and a next step.' },
+    { today: 'Quotations are rebuilt by hand in spreadsheets, and take too long.', withSystem: 'Quotes built from your own rates, system sizes and templates, quickly and consistently.' },
+    { today: 'Subsidy, net-metering, and site milestones stall without tracking.', withSystem: 'Stage-by-stage installation tracker shared across sales and ops.' },
+    { today: 'Paid ads bring low-intent residential clicks instead of commercial roofs.', withSystem: 'Geo-targeted performance campaigns calibrated for C&I and high-value installs.' },
+  ],
+  operations: [
+    { title: 'Lead & Survey CRM', description: 'Instant assignment, roof-size capture, and follow-up reminders.' },
+    { title: 'Quote Generator', description: 'ROI & payback proposals generated in minutes from standard templates.' },
+    { title: 'Project Milestones', description: 'Track procurement, DISCOM approvals, and commissioning.' },
+    { title: 'Demand Generation', description: 'High-intent search and Meta funnels for residential and C&I.' },
+  ],
+  segments: [
+    { title: 'C&I Solar EPCs', description: 'Commercial and industrial rooftop pipeline and proposal systems.' },
+    { title: 'Residential Installers', description: 'Local lead engines and automated quote calculators.' },
+    { title: 'EV & Storage', description: 'Brand positioning and dealer/installer network portals.' },
+    { title: 'Energy Auditors', description: 'Diagnostic landing pages and enterprise lead capture.' },
+  ],
+  nextTitle: 'Beauty & Wellness',
+  nextSubtitle: 'Stores built for repeat.',
+  nextHref: '/industries/beauty-skincare-wellness',
+});
+
+INDUSTRY_DETAILS_MAP['beauty-skincare-wellness'] = createIndustryDetail({
+  slug: 'beauty-skincare-wellness',
+  name: 'Beauty & Wellness',
+  heroTitleLine1: 'Brands built for',
+  heroTitleLine2: 'repeat rituals.',
+  heroSubcopy: 'Online stores, subscriptions and customer journeys for skincare, beauty and wellness brands.',
+  pipelineNodes: ['Discovery', 'Routine Quiz', 'Checkout', 'Retention', 'Refills'],
+  challenges: [
+    { today: 'Product pages look lovely but do not help people choose.', withSystem: 'Clear ingredients, usage, routines and comparisons that help shoppers decide.' },
+    { today: 'Customers buy once and do not come back.', withSystem: 'Reorder reminders, subscriptions and loyalty that bring them back.' },
+    { today: 'Rising CAC makes first-order profitability hard to sustain.', withSystem: 'Bundle builders, AOV upsells, and creative testing that lift ROAS.' },
+    { today: 'Social content gets views but fails to convert into store sessions.', withSystem: 'Creator-led UGC funnels paired with high-converting landing pages.' },
+  ],
+  operations: [
+    { title: 'Guided Shopping', description: 'Skin/hair quizzes, ingredient breakdowns, and routine builders.' },
+    { title: 'Subscription & Refills', description: 'Automated replenishment cadence and WhatsApp/email flows.' },
+    { title: 'Creative Performance', description: 'High-velocity Meta & Instagram ad testing for hero SKUs.' },
+    { title: 'Brand Craft', description: 'Packaging, visual identity, and editorial PDPs that justify premium pricing.' },
+  ],
+  segments: [
+    { title: 'Skincare & Cosmetics', description: 'Clean beauty D2C flagships and retention engines.' },
+    { title: 'Supplements & Nutrition', description: 'Subscription-first storefronts and education funnels.' },
+    { title: 'Clinics & Spas', description: 'Treatment booking and retail product cross-sell.' },
+    { title: 'Ayurveda & Holistic', description: 'Modern brand storytelling rooted in provenance.' },
+  ],
+  nextTitle: 'D2C & Retail Brands',
+  nextSubtitle: 'Story-led commerce at scale.',
+  nextHref: '/industries/d2c-retail-brands',
+});
+
+INDUSTRY_DETAILS_MAP['d2c-retail-brands'] = createIndustryDetail({
+  slug: 'd2c-retail-brands',
+  name: 'D2C & Retail Brands',
+  heroTitleLine1: 'Story-led commerce',
+  heroTitleLine2: 'at full scale.',
+  heroSubcopy: 'Online stores, inventory sync and customer journeys for direct-to-consumer brands, retailers and wholesalers.',
+  pipelineNodes: ['Brand Story', 'Storefront', 'Omnichannel', 'Performance', 'Retention'],
+  challenges: [
+    { today: 'Product pages do not carry the brand story, so shoppers compare on price alone.', withSystem: 'A store that shows craft, quality and provenance, and gives people a reason to choose you.' },
+    { today: 'Online and in-store stock never quite match, and orders are handled separately.', withSystem: 'Stock kept in step across channels, with one unified order view.' },
+    { today: 'Checkout drop-offs and slow mobile pages waste paid ad spend.', withSystem: 'Sub-second storefronts and CRO-tested checkouts.' },
+    { today: 'Marketplace dependence erodes margins and customer data.', withSystem: 'Owned D2C acquisition channels that build first-party LTV.' },
+  ],
+  operations: [
+    { title: 'Editorial Storefronts', description: 'Custom Shopify & headless Next.js experiences built for conversion.' },
+    { title: 'Omnichannel Sync', description: 'Unified inventory across web, retail POS, and marketplaces.' },
+    { title: 'Paid Acquisition', description: 'ROAS-focused Meta, Google Shopping, and creator campaigns.' },
+    { title: 'Retention Loops', description: 'Post-purchase CRM flows that turn first-time buyers into advocates.' },
+  ],
+  segments: [
+    { title: 'Apparel & Lifestyle', description: 'Lookbook-driven stores with high-AOV merchandising.' },
+    { title: 'Food & Beverage', description: 'Fast-moving consumer brands scaling subscriptions and retail.' },
+    { title: 'Home & Living', description: 'High-consideration product showcases and configurators.' },
+    { title: 'Consumer Hardware', description: 'Launch campaigns and high-trust product flagships.' },
+  ],
+  nextTitle: 'Logistics & Transport',
+  nextSubtitle: 'Fleet & shipment visibility.',
+  nextHref: '/industries/logistics-transport',
+});
+
+INDUSTRY_DETAILS_MAP['logistics-transport'] = createIndustryDetail({
+  slug: 'logistics-transport',
+  name: 'Logistics & Transport',
+  heroTitleLine1: 'Every shipment',
+  heroTitleLine2: 'in clear view.',
+  heroSubcopy: 'Shipment tracking, fleet and driver coordination and customer visibility for transporters and logistics businesses.',
+  pipelineNodes: ['Booking', 'Fleet Assign', 'Live Transit', 'POD Upload', 'Billing'],
+  challenges: [
+    { today: 'Bookings and dispatch run on calls and WhatsApp.', withSystem: 'Bookings captured once, with vehicles and drivers assigned in one view.' },
+    { today: 'Customers keep calling to ask where the shipment is.', withSystem: 'Live status and delivery updates they can check themselves.' },
+    { today: 'Proof-of-delivery slips get delayed, slowing down invoicing.', withSystem: 'Mobile POD capture that triggers instant billing readiness.' },
+    { today: 'Enterprise shippers struggle to assess your network online.', withSystem: 'A sharp corporate flagship showing routes, fleet capacity, and SLAs.' },
+  ],
+  operations: [
+    { title: 'Dispatch Board', description: 'Assign trips, drivers, and vehicles from a single live schedule.' },
+    { title: 'Self-Serve Tracking', description: 'Shareable tracking links and automated milestone alerts.' },
+    { title: 'Digital POD', description: 'Instant delivery confirmation and document upload from the field.' },
+    { title: 'B2B Lead Capture', description: 'Route calculators and enterprise RFP intake.' },
+  ],
+  segments: [
+    { title: 'Fleet Operators', description: 'Full-truckload and part-load dispatch visibility.' },
+    { title: '3PL & Warehousing', description: 'Client inventory portals and SLA dashboards.' },
+    { title: 'Cold Chain', description: 'Compliance-ready monitoring and route reporting.' },
+    { title: 'Freight Forwarders', description: 'Digital quote requests and shipment milestones.' },
+  ],
+  nextTitle: 'Diamonds & Jewellery',
+  nextSubtitle: 'Precision parcel & catalog systems.',
+  nextHref: '/industries/diamonds-jewellery',
+});
+
+INDUSTRY_DETAILS_MAP['diamonds-jewellery'] = createIndustryDetail({
+  slug: 'diamonds-jewellery',
+  name: 'Diamonds & Jewellery',
+  heroTitleLine1: 'Precision tracking',
+  heroTitleLine2: '& luxury craft.',
+  heroSubcopy: 'Stone and parcel tracking, manufacturing visibility, trading tools and online catalogues for diamond and jewellery businesses.',
+  pipelineNodes: ['Parcel Lot', 'Manufacturing', 'Karigar QC', 'Live Catalog', 'B2B / D2C'],
+  challenges: [
+    { today: 'Stones and parcels are tracked in sheets, and nobody is quite sure what is where.', withSystem: 'Every stone and parcel followed by certificate, weight and location in one live stock view.' },
+    { today: 'Yield, wastage and worker or karigar job work are noted on paper.', withSystem: 'Process-wise tracking of yield, wastage and job work as it happens.' },
+    { today: 'International buyers expect real-time stock sheets, not static PDFs.', withSystem: 'Private B2B portals with live carat, clarity, cut, and pricing filters.' },
+    { today: 'Consumer jewellery websites fail to convey brilliance and trust.', withSystem: 'High-craft luxury flagships with 360° media and custom inquiry flows.' },
+  ],
+  operations: [
+    { title: 'Parcel & Cert Stock', description: 'Track GIA/IGI certificates, weights, and memo movements.' },
+    { title: 'Karigar & Yield', description: 'Monitor gold/diamond issue, loss, and stage completion.' },
+    { title: 'Private B2B Portals', description: 'Invite-only buyer portals with real-time stock availability.' },
+    { title: 'Luxury Flagships', description: 'Editorial D2C storefronts and bespoke appointment booking.' },
+  ],
+  segments: [
+    { title: 'Diamond Manufacturers', description: 'Rough-to-polished yield and parcel inventory systems.' },
+    { title: 'Jewellery Houses', description: 'Luxury brand identity, D2C stores, and custom configurators.' },
+    { title: 'B2B Wholesalers', description: 'Live digital stockrooms for global retailers.' },
+    { title: 'Lab-Grown Brands', description: 'Modern positioning and international performance marketing.' },
+  ],
+  nextTitle: 'Agriculture & Food',
+  nextSubtitle: 'Farm-to-export traceability.',
+  nextHref: '/industries/agriculture-food-processing',
+});
+
+INDUSTRY_DETAILS_MAP['agriculture-food-processing'] = createIndustryDetail({
+  slug: 'agriculture-food-processing',
+  name: 'Agriculture & Food Processing',
+  heroTitleLine1: 'Traceable supply from',
+  heroTitleLine2: 'harvest to export.',
+  heroSubcopy: 'Procurement, processing, stock and dispatch systems for agri businesses, food processors and exporters.',
+  pipelineNodes: ['Procurement', 'Grading', 'Processing', 'Batch QC', 'Export Dispatch'],
+  challenges: [
+    { today: 'Purchases from farmers and suppliers are recorded in books and slips.', withSystem: 'Every purchase recorded once, with rates, weights and payments.' },
+    { today: 'Batches, grades and expiry dates are tracked on paper.', withSystem: 'Batch-wise traceability and quality records you can find in seconds.' },
+    { today: 'Export buyers require rapid lot documentation and compliance.', withSystem: 'One-click batch certificates, packing lists, and shipment status.' },
+    { today: 'B2B buyers struggle to explore your product grades online.', withSystem: 'Clean international export catalogs with RFQ and sample workflows.' },
+  ],
+  operations: [
+    { title: 'Procurement Ledger', description: 'Digitized mandi/farmer weighbridge entries and payout tracking.' },
+    { title: 'Batch Traceability', description: 'Lot-wise grading, moisture/quality checks, and expiry alerts.' },
+    { title: 'Processing & Yield', description: 'Track raw-to-finished conversion and warehouse stock.' },
+    { title: 'Export Presence', description: 'Global B2B flagship built for international trade inquiries.' },
+  ],
+  segments: [
+    { title: 'Food Processors', description: 'Batch quality, packaging, and distributor dispatch.' },
+    { title: 'Agri Exporters', description: 'Traceability compliance and global buyer portals.' },
+    { title: 'Cold Storage & Mills', description: 'Lot occupancy, grading, and billing automation.' },
+    { title: 'D2C Farm Brands', description: 'Provenance storytelling and direct-to-home commerce.' },
+  ],
+  nextTitle: 'Startups & SaaS',
+  nextSubtitle: 'From idea to scale.',
+  nextHref: '/industries/startups-saas',
+});

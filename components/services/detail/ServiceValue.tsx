@@ -37,11 +37,8 @@ export default function ServiceValue({ data }: { data: ServiceDetailData }) {
             style={{ fontFamily: 'var(--d)' }}
           >
             {data.overviewTitle.split(' ').slice(0, -1).join(' ')}{' '}
-            <span className="relative inline-block text-[#FF4D00] pb-2">
+            <span className="text-[#FF4D00]">
               {data.overviewTitle.split(' ').slice(-1)[0]}
-              <svg viewBox="0 0 180 12" fill="none" className="absolute left-0 bottom-0 w-full h-2.5" preserveAspectRatio="none">
-                <path d="M 2 8 Q 45 2, 90 7 T 178 5" stroke="#FF4D00" strokeWidth="2.5" strokeLinecap="round" />
-              </svg>
             </span>
           </h2>
 
@@ -95,7 +92,7 @@ export default function ServiceValue({ data }: { data: ServiceDetailData }) {
                 “{item.problem}”
               </p>
 
-              {/* Hairline with ONYT orange-to-transparent gradient segment */}
+              {/* Hairline with onyt orange-to-transparent gradient segment */}
               <div className="h-[1px] w-full bg-white/10 relative overflow-hidden">
                 <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-[#FF4D00] to-[#FF8540]" />
               </div>

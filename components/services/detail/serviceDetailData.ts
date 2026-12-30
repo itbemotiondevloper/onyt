@@ -527,30 +527,180 @@ export const SERVICES_DETAIL_DATA: Record<string, ServiceDetailData> = {
   },
 };
 
-// Populate remaining service slugs cleanly using the same rich structure
 SERVICES_DETAIL_DATA['brand-identity'] = {
   ...SERVICES_DETAIL_DATA['website-development'],
   slug: 'brand-identity',
-  title: 'Brand Identity & Strategy',
-  breadcrumb: 'SERVICES / BRAND IDENTITY',
-  heroTitleLine1: 'Brand identity.',
-  heroTitleLine2: 'Distinctive and built to last.',
+  title: 'Branding & Visual Identity',
+  breadcrumb: 'SERVICES / BRANDING',
+  heroTitleLine1: 'Look like the brand',
+  heroTitleLine2: 'you want to be.',
   subcopy:
-    'Strategic positioning, visual identity systems, and editorial design languages that separate category leaders from the noise.',
-  tags: ['POSITIONING', 'LOGO SYSTEMS', 'DESIGN TOKENS', 'ART DIRECTION'],
+    'We create identities people remember and keep them consistent on screen, in print and on the street.',
+  tags: ['LOGO DESIGN', 'BRAND IDENTITY', 'PACKAGING', 'COLLATERAL'],
+  overviewTitle: 'Identity with real leverage',
+  overviewSubtitle: 'Why strong branding compounds every rupee you spend',
   overviewIntro:
-    'A strong brand makes every marketing rupee work harder. It builds instant recognition, justifies premium pricing, and keeps every touchpoint consistent.',
+    'A great logo means little if nobody remembers it. We build visual languages, packaging, and guidelines that give your business unmistakable recognition.',
   problems: [
-    { num: '01', problem: 'Our product is strong, but our brand looks generic and forgettable.', answer: 'We craft a distinctive visual language and positioning that sets you apart immediately.' },
-    { num: '02', problem: 'Every deck, social post, and web page looks like it came from a different company.', answer: 'We build a unified design system and brand guidelines your whole team can follow effortlessly.' },
-    { num: '03', problem: 'Customers compare us solely on price.', answer: 'We elevate perceived value through editorial typography, packaging, and sharper brand storytelling.' },
-    { num: '04', problem: 'We are rebranding and need it to translate cleanly to digital products.', answer: 'We design digital-first token systems ready for Next.js, mobile apps, and campaigns.' },
-    { num: '05', problem: 'We don’t know how to explain what makes us different in one sentence.', answer: 'We sharpen your verbal identity, messaging hierarchy, and category narrative.' },
+    { num: '01', problem: 'Our product is strong, but our brand looks generic and forgettable.', answer: 'We craft a distinctive visual identity and positioning that sets you apart immediately.' },
+    { num: '02', problem: 'Every deck, social post, and packaging box looks like a different company.', answer: 'We build a unified brand system and practical guidelines your whole team can follow.' },
+    { num: '03', problem: 'Customers compare us solely on price.', answer: 'We elevate perceived value through sharper typography, packaging, and brand storytelling.' },
+    { num: '04', problem: 'We are rebranding and need it to work across print, outdoor, and web.', answer: 'We design scalable identity systems tested on hoardings, brochures, packaging, and screens.' },
+    { num: '05', problem: 'We struggle to explain what makes us different in one line.', answer: 'We sharpen your brand positioning, tone of voice, and messaging hierarchy.' },
+  ],
+  buildTitle: 'What we craft',
+  buildSubtitle: 'Identities built for screens, print, and physical spaces',
+  builds: [
+    {
+      num: '01',
+      title: 'Logo & Identity Systems',
+      tagline: 'Primary marks, wordmarks, typography scales, and color systems engineered for instant recall.',
+      noteLabel: 'BEST FOR',
+      noteText: 'New launches & rebrands',
+      included: ['Custom logo suite', 'Color & type tokens', 'Usage guidelines'],
+    },
+    {
+      num: '02',
+      title: 'Packaging & Print',
+      tagline: 'Tactile packaging, brochures, and retail collateral designed to stand out on shelves and in hand.',
+      noteLabel: 'BEST FOR',
+      noteText: 'D2C, FMCG & retail brands',
+      included: ['Print-ready dielines', 'Brochures & decks', 'Material direction'],
+    },
+    {
+      num: '03',
+      title: 'Hoardings & Collateral',
+      tagline: 'High-impact outdoor hoardings, campaign key visuals, and marketing kits that hold attention.',
+      noteLabel: 'BEST FOR',
+      noteText: 'Multi-city brand campaigns',
+      included: ['OOH & hoardings', 'Social templates', 'Launch kits'],
+    },
+    {
+      num: '04',
+      title: 'Digital Brand Systems',
+      tagline: 'Design tokens, UI components, and motion rules ready for websites and mobile products.',
+      noteLabel: 'BEST FOR',
+      noteText: 'Tech & digital-first companies',
+      included: ['Figma token library', 'Web typography rules', 'Motion language'],
+    },
+  ],
+  deliverablesTitle: 'What you receive',
+  deliverablesSubtitle: 'Production-ready brand assets from day one',
+  deliverables: [
+    { num: '01', title: 'Complete Logo Suite', description: 'Vector master files (SVG, AI, PDF, PNG) across dark, light, and monochrome contexts.' },
+    { num: '02', title: 'Brand Guidelines Book', description: 'Clear rules for typography, color, spacing, photography, and tone of voice.' },
+    { num: '03', title: 'Print & Packaging Files', description: 'Press-ready artwork for brochures, boxes, labels, and outdoor hoardings.' },
+    { num: '04', title: 'Digital & Social Kit', description: 'Reusable Figma templates for social campaigns, pitch decks, and web banners.' },
+    { num: '05', title: 'Full Ownership', description: '100% copyright and source files transferred directly to your brand.' },
+  ],
+  pricingTitle: 'Brand engagements',
+  pricingSubtitle: 'Scoped around your stage of growth',
+  pricingTiers: [
+    { num: '01', name: 'Identity Foundation', subtitle: '2–3 weeks · Core mark & tokens', description: 'Logo suite, color palette, typography, and core brand guidelines.' },
+    { num: '02', name: 'Full Brand & Collateral', recommended: true, subtitle: '4–6 weeks · Complete system', description: 'Complete identity, positioning, packaging, brochures, and social kit.' },
+    { num: '03', name: 'Brand + Digital Flagship', subtitle: '6–8 weeks · End-to-end launch', description: 'End-to-end brand identity paired with a custom Next.js website launch.' },
+  ],
+  faqs: [
+    { question: 'Do we receive all editable source files?', answer: 'Yes — you get full vector source files (Figma, AI, SVG, EPS, PDF) and complete ownership.' },
+    { question: 'Can you design physical packaging and outdoor hoardings too?', answer: 'Yes. We deliver print-ready artwork for packaging, brochures, hoardings, and event collateral.' },
+    { question: 'How many design directions do you explore?', answer: 'We align on strategy first, then present focused, high-conviction creative directions with real-world mockups.' },
+    { question: 'Can you refresh our existing logo without losing recognition?', answer: 'Yes — we regularly modernize legacy marks while preserving brand equity.' },
   ],
   nextService: {
-    title: 'Digital Engineering',
-    subtitle: 'Sub-second platforms built for scale.',
-    href: '/services/digital-engineering',
+    title: 'Website & App Development',
+    subtitle: 'Built to look good and work hard.',
+    href: '/services/website-development',
+  },
+};
+
+SERVICES_DETAIL_DATA['scaling-cro'] = {
+  ...SERVICES_DETAIL_DATA['performance-marketing'],
+  slug: 'scaling-cro',
+  title: 'Scaling & CRO',
+  breadcrumb: 'SERVICES / SCALING & CRO',
+  heroTitleLine1: 'Get more from the traffic',
+  heroTitleLine2: 'you already have.',
+  subcopy:
+    'We find where customers drop off, test what works and improve every step so your business can grow smarter.',
+  tags: ['CONVERSION AUDITS', 'A/B TESTING', 'FUNNEL OPTIMISATION', 'ANALYTICS'],
+  overviewTitle: 'Compounding conversion lift',
+  overviewSubtitle: 'Why optimizing the funnel beats buying more clicks',
+  overviewIntro:
+    'Pouring budget into a leaky funnel wastes acquisition spend. We audit user journeys, run disciplined A/B experiments, and engineer higher conversion rates.',
+  problems: [
+    { num: '01', problem: 'We get strong traffic, but checkout and form completions are flat.', answer: 'We pinpoint exact drop-off steps via session recordings and funnel telemetry.' },
+    { num: '02', problem: 'Our landing pages convert poorly on mobile devices.', answer: 'We redesign above-the-fold clarity, speed, and thumb-friendly CTAs.' },
+    { num: '03', problem: 'We change pages based on opinions rather than evidence.', answer: 'We run structured A/B and multivariate tests with clear statistical winners.' },
+    { num: '04', problem: 'Our analytics dashboards don’t tell us what actually drives revenue.', answer: 'We configure clean event tracking, attribution, and cohort reporting.' },
+    { num: '05', problem: 'Rising CAC is squeezing margins as we try to scale.', answer: 'Higher conversion rates and AOV immediately unlock profitable ad scaling.' },
+  ],
+  buildTitle: 'How we scale',
+  buildSubtitle: 'Focused CRO and growth systems',
+  builds: [
+    { num: '01', title: 'Conversion Audits', tagline: 'Heuristic UX review, heatmap analysis, and checkout friction teardowns.', noteLabel: 'BEST FOR', noteText: 'Brands with steady traffic', included: ['Funnel drop-off map', 'Mobile UX audit', 'Prioritized fix list'] },
+    { num: '02', title: 'Landing Page Optimisation', tagline: 'High-converting campaign pages engineered for message match and speed.', noteLabel: 'BEST FOR', noteText: 'Paid media & launches', included: ['Copy hierarchy', 'Fast load speed', 'Social proof framing'] },
+    { num: '03', title: 'A/B Testing Sprints', tagline: 'Continuous hypothesis-driven experiments on pricing, offers, and layouts.', noteLabel: 'BEST FOR', noteText: 'Scaling e-commerce & SaaS', included: ['Test roadmap', 'Split-test setup', 'Lift reporting'] },
+    { num: '04', title: 'Analytics & Attribution', tagline: 'Server-side tracking, GA4, and revenue attribution you can trust.', noteLabel: 'BEST FOR', noteText: 'Multi-channel growth teams', included: ['Server-side CAPI', 'GA4 & CRM sync', 'LTV cohorts'] },
+  ],
+  nextService: {
+    title: 'Cyber Security',
+    subtitle: "Protect what you've built.",
+    href: '/services/cyber-security',
+  },
+};
+
+SERVICES_DETAIL_DATA['cyber-security'] = {
+  ...SERVICES_DETAIL_DATA['website-development'],
+  slug: 'cyber-security',
+  title: 'Cyber Security',
+  breadcrumb: 'SERVICES / CYBER SECURITY',
+  heroTitleLine1: 'Protect what',
+  heroTitleLine2: "you've built.",
+  subcopy:
+    'We find weak spots and help secure your website, data and systems before problems reach your business.',
+  tags: ['SECURITY AUDITS', 'VULNERABILITY ASSESSMENT', 'PENETRATION TESTING', 'RISK MANAGEMENT'],
+  overviewTitle: 'Proactive digital defense',
+  overviewSubtitle: 'Find vulnerabilities before attackers do',
+  overviewIntro:
+    'A single breach or downtime incident can erase years of brand trust. We audit your applications, harden infrastructure, and put continuous monitoring in place.',
+  problems: [
+    { num: '01', problem: 'We launched fast and aren’t sure if our web app or APIs have security gaps.', answer: 'We run thorough vulnerability assessments and manual penetration testing.' },
+    { num: '02', problem: 'Customer data, admin panels, or third-party plugins feel exposed.', answer: 'We lock down authentication, role permissions, headers, and API endpoints.' },
+    { num: '03', problem: 'We need clean security readiness before enterprise client audits.', answer: 'We deliver actionable remediation reports and verify every patch.' },
+    { num: '04', problem: 'We lack visibility into suspicious traffic or downtime risks.', answer: 'We configure WAF rules, rate limiting, and real-time security monitoring.' },
+  ],
+  buildTitle: 'Security scope',
+  buildSubtitle: 'Practical protection across apps, data, and infrastructure',
+  builds: [
+    { num: '01', title: 'Website & App Security Audits', tagline: 'Deep-dive inspection of codebases, dependencies, auth flows, and hosting configs.', noteLabel: 'BEST FOR', noteText: 'Websites & SaaS apps', included: ['OWASP Top 10 check', 'Auth & session review', 'Dependency scan'] },
+    { num: '02', title: 'Vulnerability & Pen Testing', tagline: 'Simulated real-world attack testing to uncover exploitable weak points.', noteLabel: 'BEST FOR', noteText: 'E-commerce & portals', included: ['API & endpoint testing', 'Privilege escalation check', 'Severity report'] },
+    { num: '03', title: 'Data & Infrastructure Protection', tagline: 'Encryption, firewall hardening, secrets management, and backup resilience.', noteLabel: 'BEST FOR', noteText: 'Growing digital teams', included: ['WAF & DDoS rules', 'Access control', 'Secrets hygiene'] },
+    { num: '04', title: 'Monitoring & Risk Management', tagline: 'Ongoing alerts, uptime checks, and patch governance to keep systems safe.', noteLabel: 'BEST FOR', noteText: 'Always-on businesses', included: ['24/7 alert rules', 'Monthly posture review', 'Incident playbook'] },
+  ],
+  deliverablesTitle: 'Security deliverables',
+  deliverablesSubtitle: 'Clear findings and verified hardening',
+  deliverables: [
+    { num: '01', title: 'Vulnerability Report', description: 'Prioritized list of findings with exact reproduction steps and severity ratings.' },
+    { num: '02', title: 'Remediation & Patching', description: 'Hands-on fixes for headers, CORS, auth, SQL/XSS surfaces, and cloud configs.' },
+    { num: '03', title: 'Infrastructure Hardening', description: 'WAF rules, rate limiting, SSL/TLS enforcement, and least-privilege IAM.' },
+    { num: '04', title: 'Executive Sign-Off', description: 'Clear posture summary for leadership and enterprise procurement reviews.' },
+  ],
+  pricingTitle: 'Security engagements',
+  pricingSubtitle: 'From one-time audits to continuous defense',
+  pricingTiers: [
+    { num: '01', name: 'Security Audit & VAPT', subtitle: '1–2 weeks · Full assessment', description: 'Full vulnerability assessment, pen test, and prioritized remediation report.' },
+    { num: '02', name: 'Hardening + Remediation', recommended: true, subtitle: '2–3 weeks · Audit + Fixes', description: 'Audit plus hands-on patching, WAF setup, and infrastructure lockdown.' },
+    { num: '03', name: 'Ongoing Monitoring', subtitle: 'Monthly · Continuous defense', description: 'Continuous vulnerability checks, dependency alerts, and risk reviews.' },
+  ],
+  faqs: [
+    { question: 'Will penetration testing disrupt our live website?', answer: 'No — we coordinate testing windows and use controlled, non-destructive verification methods.' },
+    { question: 'Do you also fix the vulnerabilities you find?', answer: 'Yes. Unlike pure audit firms, our engineers can directly patch and verify every issue.' },
+    { question: 'Can you secure WordPress, Shopify, or custom Next.js apps?', answer: 'Yes — we audit and harden both custom stacks and managed CMS/e-commerce setups.' },
+  ],
+  nextService: {
+    title: 'Branding & Visual Identity',
+    subtitle: 'Look like the brand you want to be.',
+    href: '/services/brand-identity',
   },
 };
 
@@ -588,6 +738,11 @@ SERVICES_DETAIL_DATA['search-engine-optimization'] = {
   subcopy:
     'Technical SEO, semantic content architecture, and AI-search readiness that capture high-intent buyers without paying for every click.',
   tags: ['TECHNICAL SEO', 'CONTENT CLUSTERS', 'SCHEMA', 'AUTHORITY'],
+  nextService: {
+    title: 'Scaling & CRO',
+    subtitle: 'Get more from the traffic you already have.',
+    href: '/services/scaling-cro',
+  },
 };
 
 SERVICES_DETAIL_DATA['content-strategy-creation'] = {

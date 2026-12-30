@@ -4,6 +4,7 @@ import React from 'react';
 import { useParams } from 'next/navigation';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
+import Motion from '@/components/Motion';
 import { INDUSTRY_DETAILS_MAP } from '@/components/industries/detail/industryDetailData';
 
 import IndDetailHero from '@/components/industries/detail/IndDetailHero';
@@ -23,7 +24,11 @@ export default function DynamicIndustryDetailPage() {
   const data = INDUSTRY_DETAILS_MAP[slug.toLowerCase()] || INDUSTRY_DETAILS_MAP['manufacturing'];
 
   return (
-    <main className="min-h-screen bg-[var(--bg)] text-[var(--fg)] font-sans antialiased selection:bg-[var(--ac)] selection:text-white">
+    <>
+      <div className="pb" id="pb"></div>
+      <div className="gr"></div>
+      <div className="cur"></div>
+      <main className="min-h-screen bg-[var(--bg)] text-[var(--fg)] font-sans antialiased selection:bg-[var(--ac)] selection:text-white">
       {/* 1. NAVBAR */}
       <Nav />
 
@@ -42,7 +47,7 @@ export default function DynamicIndustryDetailPage() {
       {/* 6. FEATURED CASE STUDY */}
       <IndDetailCaseStudy data={data} />
 
-      {/* 7. WHY CHOOSE ONYT */}
+      {/* 7. WHY CHOOSE onyt */}
       <IndDetailWhyChoose data={data} />
 
       {/* 8. FAQ */}
@@ -53,6 +58,8 @@ export default function DynamicIndustryDetailPage() {
 
       {/* 10. FOOTER */}
       <Footer />
-    </main>
+      </main>
+      <Motion />
+    </>
   );
 }

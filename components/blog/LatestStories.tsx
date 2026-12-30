@@ -1,10 +1,9 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { postsService } from '@/services/posts.service';
 import { ARTICLES_DATA } from '@/data/blogData';
 
 export interface Article {
@@ -17,24 +16,14 @@ export interface Article {
   category: string;
 }
 
-const formatDate = (dateString: any) => {
-  if (!dateString) return '';
-  const dateObj = typeof dateString.toDate === 'function' ? dateString.toDate() : new Date(dateString);
-  return dateObj.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  });
-};
-
-const INITIAL_STORIES: Article[] = Object.values(ARTICLES_DATA).map((article: any) => ({
+const INITIAL_STORIES: Article[] = Object.values(ARTICLES_DATA).map((article) => ({
   id: article.slug,
   slug: article.slug,
-  title: (article.title || '').replace(/Digitory/gi, 'ONYT'),
-  excerpt: (article.excerpt || '').replace(/Digitory/gi, 'ONYT'),
-  date: article.date || 'July 2026',
-  image: article.image || '/blogpage.jpg',
-  category: article.category || 'Strategy',
+  title: article.title,
+  excerpt: article.introText,
+  date: article.date,
+  image: article.image || '/svc-performance.jpg',
+  category: article.category,
 }));
 
 interface LatestStoriesProps {
@@ -43,38 +32,15 @@ interface LatestStoriesProps {
 }
 
 export default function LatestStories({
-  selectedCategory = 'All Blogs',
+  selectedCategory = 'All Case Studies',
   searchQuery = '',
 }: LatestStoriesProps) {
   const [visibleCount, setVisibleCount] = useState(12);
-  const [allStories, setAllStories] = useState<Article[]>(INITIAL_STORIES);
-
-  useEffect(() => {
-    let isMounted = true;
-    async function loadPosts() {
-      try {
-        const posts = await postsService.getPosts({ status: 'Published', contentType: 'blog' });
-        if (isMounted && posts && posts.length > 0) {
-          const mapped: Article[] = posts.map((p: any) => ({
-            id: p._id || p.id || p.slug,
-            slug: p.slug,
-            title: (p.title || '').replace(/Digitory/gi, 'ONYT'),
-            excerpt: p.excerpt || '',
-            date: formatDate(p.createdAt || p.publishedAt),
-            image: p.featuredImage || '/hero-workspace.jpg',
-            category: p.category?.name || p.categoryName || 'Strategy',
-          }));
-          setAllStories(mapped);
-        }
-      } catch {}
-    }
-    loadPosts();
-    return () => { isMounted = false; };
-  }, []);
+  const allStories = INITIAL_STORIES;
 
   const filteredStories = allStories.filter((article) => {
     const matchesCategory =
-      selectedCategory === 'All Blogs' ||
+      selectedCategory === 'All Case Studies' ||
       article.category.toLowerCase() === selectedCategory.toLowerCase();
     const matchesSearch =
       searchQuery.trim() === '' ||
@@ -82,137 +48,95 @@ export default function LatestStories({
     return matchesCategory && matchesSearch;
   });
 
-  const featured = filteredStories[0];
-  const gridStories = filteredStories.slice(1, visibleCount + 1);
+  const visibleStories = filteredStories.slice(0, visibleCount);
 
   return (
-    <section className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-12 md:py-16 space-y-16">
-      {/* Featured Article Split */}
-      {featured && (
-        <Link
-          href={`/blogs/${featured.slug}`}
-          className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center p-6 sm:p-10 rounded-3xl border border-[var(--ln)] bg-[var(--cd)] hover:border-[var(--ac)]/60 transition-all"
+    <section id="case-study-list" className="w-full max-w-[1440px] mx-auto !px-6 sm:!px-10 lg:!px-16 !py-12 md:!py-16 flex flex-col gap-8">
+      {/* Header */}
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--ln)] pb-5">
+        <h2
+          className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--fg)] uppercase"
+          style={{ fontFamily: 'var(--d)' }}
         >
-          <div className="lg:col-span-6 space-y-5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-3 py-1 rounded-full bg-[var(--ac)] text-white font-mono text-[10.5px] uppercase tracking-widest font-bold">
-                FEATURED ARTICLE
-              </span>
-              <span className="px-3 py-1 rounded-full border border-[var(--ln)] text-[var(--mut)] font-mono text-[10.5px] uppercase tracking-widest">
-                {featured.category}
-              </span>
-            </div>
+          All <span className="text-[var(--ac)]">case studies</span>
+        </h2>
+        <span className="font-mono text-xs text-[var(--mut)] uppercase tracking-widest">
+          {filteredStories.length} {filteredStories.length === 1 ? 'CASE STUDY' : 'CASE STUDIES'}
+        </span>
+      </div>
 
-            <h2
-              className="text-2xl sm:text-4xl font-bold tracking-tight text-[var(--fg)] leading-tight group-hover:text-[var(--ac)] transition-colors"
-              style={{ fontFamily: 'var(--d)' }}
+      {/* 2-Column Editorial Case Study Showcase */}
+      {filteredStories.length === 0 ? (
+        <div className="py-16 text-center text-[var(--mut)] font-mono text-sm">
+          No case studies match your current filter.
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          {visibleStories.map((story, idx) => (
+            <Link
+              key={story.id}
+              href={`/case-studies/${story.slug}`}
+              className="group rounded-2xl border border-[var(--ln)] bg-[var(--cd)] hover:border-[var(--ac)]/65 overflow-hidden flex flex-col sm:flex-row transition-all duration-300"
             >
-              {featured.title}
-            </h2>
+              <div className="relative sm:w-[44%] aspect-[16/10] sm:aspect-auto sm:min-h-[220px] bg-[var(--bg)] overflow-hidden border-b sm:border-b-0 sm:border-r border-[var(--ln)] shrink-0">
+                <Image
+                  src={story.image}
+                  alt={story.title}
+                  fill
+                  sizes="(max-width: 640px) 100vw, 24vw"
+                  className="object-cover object-top group-hover:scale-[1.04] transition-transform duration-500"
+                />
+              </div>
 
-            {featured.excerpt && (
-              <p className="text-sm sm:text-base text-[var(--mut)] leading-relaxed line-clamp-3" style={{ fontFamily: 'var(--b)' }}>
-                {featured.excerpt}
-              </p>
-            )}
+              <div className="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2 font-mono text-[10.5px] uppercase tracking-widest">
+                    <span className="text-[var(--ac)] font-semibold">{story.category}</span>
+                    <span className="text-[var(--mut)]">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                  </div>
 
-            <div className="flex items-center justify-between pt-3 border-t border-[var(--ln)]">
-              <span className="font-mono text-xs text-[var(--mut)] uppercase tracking-wider">
-                {featured.date}
-              </span>
-              <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-[var(--ac)] font-semibold">
-                <span>Read article</span>
-                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </span>
-            </div>
-          </div>
+                  <h3
+                    className="text-lg sm:text-xl font-bold text-[var(--fg)] leading-snug group-hover:text-[var(--ac)] transition-colors line-clamp-2"
+                    style={{ fontFamily: 'var(--d)' }}
+                  >
+                    {story.title}
+                  </h3>
 
-          <div className="lg:col-span-6 relative aspect-[16/10] rounded-2xl overflow-hidden border border-[var(--ln)] bg-[#120f0d]">
-            <Image
-              src={featured.image}
-              alt={featured.title}
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-contain p-2 group-hover:scale-[1.03] transition-transform duration-700"
-            />
-          </div>
-        </Link>
+                  {story.excerpt && (
+                    <p
+                      className="text-xs sm:text-sm text-[var(--mut)] leading-relaxed line-clamp-2"
+                      style={{ fontFamily: 'var(--b)' }}
+                    >
+                      {story.excerpt}
+                    </p>
+                  )}
+                </div>
+
+                <div className="pt-3 border-t border-[var(--ln)] flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-[var(--mut)] group-hover:text-[var(--ac)]">
+                  <span>{story.date || 'Case Study'}</span>
+                  <span className="inline-flex items-center gap-1">
+                    Read <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </span>
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
       )}
 
-      {/* Latest Stories Grid */}
-      <div className="space-y-8">
-        <div className="flex items-end justify-between border-b border-[var(--ln)] pb-5">
-          <h2
-            className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--fg)] uppercase"
-            style={{ fontFamily: 'var(--d)' }}
+      {filteredStories.length > visibleCount && (
+        <div className="pt-4 text-center">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((v) => v + 8)}
+            className="px-7 py-3 rounded-full border border-[var(--ln)] hover:border-[var(--ac)] text-xs font-mono uppercase tracking-wider text-[var(--fg)] hover:text-[var(--ac)] transition-colors cursor-pointer"
           >
-            Latest <span className="text-[var(--ac)]">stories</span>
-          </h2>
-          <span className="font-mono text-xs text-[var(--mut)] uppercase tracking-widest">
-            {filteredStories.length} ARTICLES
-          </span>
+            Load more case studies
+          </button>
         </div>
-
-        {filteredStories.length === 0 ? (
-          <div className="py-16 text-center text-[var(--mut)] font-mono text-sm">
-            No articles match your current filter.
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {gridStories.map((story) => (
-              <Link
-                key={story.id}
-                href={`/blogs/${story.slug}`}
-                className="group rounded-2xl border border-[var(--ln)] bg-[var(--cd)] hover:border-[var(--ac)]/60 overflow-hidden flex flex-col justify-between transition-all duration-300"
-              >
-                <div className="relative aspect-[16/10] bg-[#120f0d] overflow-hidden border-b border-[var(--ln)]">
-                  <Image
-                    src={story.image}
-                    alt={story.title}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 33vw"
-                    className="object-contain p-2 group-hover:scale-[1.03] transition-transform duration-500"
-                  />
-                </div>
-
-                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                  <div>
-                    <div className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-widest text-[var(--ac)] mb-2">
-                      <span>{story.category}</span>
-                      <span className="text-[var(--mut)]">·</span>
-                      <span className="text-[var(--mut)]">{story.date}</span>
-                    </div>
-
-                    <h3
-                      className="text-lg sm:text-xl font-bold text-[var(--fg)] leading-snug group-hover:text-[var(--ac)] transition-colors line-clamp-2"
-                      style={{ fontFamily: 'var(--d)' }}
-                    >
-                      {story.title}
-                    </h3>
-                  </div>
-
-                  <div className="pt-3 border-t border-[var(--ln)] flex items-center justify-between font-mono text-xs uppercase tracking-wider text-[var(--mut)] group-hover:text-[var(--ac)]">
-                    <span>Read article</span>
-                    <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </div>
-                </div>
-              </Link>
-            ))}
-          </div>
-        )}
-
-        {filteredStories.length > visibleCount + 1 && (
-          <div className="pt-6 text-center">
-            <button
-              type="button"
-              onClick={() => setVisibleCount((v) => v + 9)}
-              className="px-7 py-3 rounded-full border border-[var(--ln)] hover:border-[var(--ac)] text-xs font-mono uppercase tracking-wider text-[var(--fg)] hover:text-[var(--ac)] transition-colors cursor-pointer"
-            >
-              Load more articles
-            </button>
-          </div>
-        )}
-      </div>
+      )}
     </section>
   );
 }

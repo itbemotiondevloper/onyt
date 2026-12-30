@@ -49,11 +49,8 @@ export default function IndDetailSolutions({ data }: { data: IndustryDetailData 
               style={{ fontFamily: 'var(--d)' }}
             >
               {data.operationsTitle.split(' ').slice(0, -1).join(' ')}{' '}
-              <span className="relative inline-block text-[#FF4D00] pb-1.5">
+              <span className="text-[#FF4D00]">
                 {data.operationsTitle.split(' ').slice(-1)[0]}
-                <svg viewBox="0 0 180 12" fill="none" className="absolute left-0 bottom-0 w-full h-2" preserveAspectRatio="none">
-                  <path d="M 2 8 Q 45 2, 90 7 T 178 5" stroke="#FF4D00" strokeWidth="2.5" strokeLinecap="round" />
-                </svg>
               </span>
             </h2>
             <p className="font-body text-sm sm:text-base text-white/60 mt-2" style={{ fontFamily: 'var(--b)' }}>

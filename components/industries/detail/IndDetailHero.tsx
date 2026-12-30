@@ -67,27 +67,8 @@ export default function IndDetailHero({ data }: { data: IndustryDetailData }) {
               style={{ fontFamily: 'var(--d)' }}
             >
               <span className="block">{data.heroTitleLine1}</span>
-              <span className="relative inline-block text-[#FF4D00] pb-2">
+              <span className="text-[#FF4D00]">
                 {data.heroTitleLine2}
-                <svg
-                  viewBox="0 0 320 14"
-                  fill="none"
-                  className="absolute left-0 bottom-0 w-full h-3 pointer-events-none"
-                  preserveAspectRatio="none"
-                >
-                  <path
-                    d="M 2 9 Q 80 2, 160 8 T 318 6"
-                    stroke="url(#indHeroUnderline)"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                  />
-                  <defs>
-                    <linearGradient id="indHeroUnderline" x1="0" y1="0" x2="100%" y2="0">
-                      <stop offset="0%" stopColor="#FF4D00" />
-                      <stop offset="100%" stopColor="#FF944D" />
-                    </linearGradient>
-                  </defs>
-                </svg>
               </span>
             </h1>
 

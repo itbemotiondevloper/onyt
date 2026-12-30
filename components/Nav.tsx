@@ -7,10 +7,11 @@ import { usePathname } from 'next/navigation';
 import { Sun, Moon } from 'lucide-react';
 
 const NAV_ITEMS = [
+  { label: 'About', href: '/about', match: (p: string) => p.startsWith('/about') },
   { label: 'Services', href: '/services', match: (p: string) => p.startsWith('/services') },
   { label: 'Industries', href: '/industries', match: (p: string) => p.startsWith('/industries') },
-  { label: 'About', href: '/about', match: (p: string) => p.startsWith('/about') },
-  { label: 'Blog', href: '/blogs', match: (p: string) => p.startsWith('/blog') || p.startsWith('/resources') },
+
+  { label: 'Case Studies', href: '/case-studies', match: (p: string) => p.startsWith('/case-stud') || p.startsWith('/blog') || p.startsWith('/resources') },
   { label: 'Contact', href: '/contact', match: (p: string) => p.startsWith('/contact') },
 ];
 
@@ -52,7 +53,7 @@ export default function Nav() {
     }
     try {
       localStorage.setItem('onyt-theme', nextTheme);
-    } catch (e) {}
+    } catch (e) { }
   };
 
   // Close mobile drawer on route change
@@ -103,13 +104,13 @@ export default function Nav() {
   return (
     <>
       <nav className={`nb ${isScrolled ? 'scrolled' : ''}`} id="nb">
-        <Link className="nbl" href="/" aria-label="ONYT Home">
-          <img className="logo" alt="ONYT" src="/logo.png" />
+        <Link className="nbl" href="/" aria-label="onyt Home">
+          <img className="logo" alt="onyt" src="/logo.png" />
         </Link>
 
-        <div 
-          className="nv" 
-          id="nv" 
+        <div
+          className="nv"
+          id="nv"
           ref={nvRef}
           onMouseLeave={() => moveIndicator(getActiveElement())}
         >
@@ -146,14 +147,14 @@ export default function Nav() {
             )}
           </button>
 
-          <Link className="btn nbt" href="/contact">
+          <Link className="btn nbt" href="/contact" data-contact-popup="true">
             Let’s talk ↗
           </Link>
 
-          <button 
-            className="bgb" 
-            id="mb" 
-            aria-label="Menu" 
+          <button
+            className="bgb"
+            id="mb"
+            aria-label="Menu"
             aria-expanded={isMenuOpen}
             type="button"
             onClick={toggleMobileMenu}
@@ -166,9 +167,9 @@ export default function Nav() {
       <div className="mm" id="mm">
         <div>
           {NAV_ITEMS.map((item) => (
-            <Link 
+            <Link
               key={item.label}
-              className="mx" 
+              className="mx"
               href={item.href}
               onClick={closeMobileMenu}
             >
@@ -177,7 +178,7 @@ export default function Nav() {
           ))}
         </div>
         <div className="mf flex items-center justify-between">
-          <span>hello@onyt.com</span>
+          <span>hello@onyt.in</span>
           <button
             onClick={toggleTheme}
             className="tog"

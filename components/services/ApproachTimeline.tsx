@@ -125,19 +125,15 @@ export default function ApproachTimeline() {
     <section
       ref={containerRef}
       id="approach"
-      className="relative w-full h-[380vh] bg-[var(--bg)] text-[var(--fg)] border-b border-[var(--ln)]"
-      aria-label="The ONYT Delivery Protocol"
+      className="relative w-full min-h-screen lg:h-[380vh] bg-[var(--bg)] text-[var(--fg)] border-b border-[var(--ln)]"
+      aria-label="The onyt Delivery Protocol"
     >
-      {/* ── PINNED FULL-VIEWPORT STAGE (LOCKS WHEN SCROLLING) ── */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between px-6 sm:px-10 lg:px-16 pt-24 sm:pt-28 pb-5 sm:pb-6 z-10">
+      {/* ── PINNED FULL-VIEWPORT STAGE (LOCKS WHEN SCROLLING ON DESKTOP) ── */}
+      <div className="lg:sticky lg:top-0 lg:h-screen w-full lg:overflow-hidden flex flex-col justify-between px-6 sm:px-10 lg:px-16 pt-20 sm:pt-24 lg:pt-28 pb-10 sm:pb-12 lg:pb-6 z-10">
         
         {/* TOP BAR: Header & Progress Segment Readout */}
         <div className="w-full max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[var(--ln)]/60 pb-4 shrink-0">
           <div>
-            <div className="flex items-center gap-2 mb-1.5 text-xs font-mono font-bold tracking-widest uppercase text-[var(--ac)]">
-              <span className="w-2 h-2 rounded-full bg-[var(--ac)] animate-pulse" />
-              <span>THE DELIVERY PROTOCOL // 6-STAGE ENGINE</span>
-            </div>
             <h2
               className="text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight text-[var(--fg)] leading-tight"
               style={{ fontFamily: 'var(--d)' }}

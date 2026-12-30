@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://onyt.com';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://onyt.in';
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/blogs`,
+      url: `${baseUrl}/case-studies`,
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 0.8,

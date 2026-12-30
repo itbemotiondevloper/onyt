@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { IndustryDetailData } from './industryDetailData';
+import { AccentHeading } from '@/components/AccentHeading';
 
 export default function IndDetailFAQ({ data }: { data: IndustryDetailData }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -19,7 +20,7 @@ export default function IndDetailFAQ({ data }: { data: IndustryDetailData }) {
             className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#F2EDE6] uppercase leading-[0.95]"
             style={{ fontFamily: 'var(--d)' }}
           >
-            {data.faqTitle}
+            <AccentHeading text={data.faqTitle} />
           </h2>
           <p className="font-body text-sm sm:text-base text-white/60 leading-relaxed" style={{ fontFamily: 'var(--b)' }}>
             {data.faqSubtitle}

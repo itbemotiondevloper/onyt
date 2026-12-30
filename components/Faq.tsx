@@ -12,7 +12,7 @@ interface FAQ {
 const FAQS: FAQ[] = [
   {
     num: '01',
-    q: 'What types of projects does ONYT take on?',
+    q: 'What types of projects does onyt take on?',
     a: 'We partner with high-growth startups, scale-ups, and category-defining enterprises across performance marketing, brand identity systems, high-speed digital flagships (Next.js, React, Shopify Plus), and custom software application engineering.',
   },
   {
@@ -54,7 +54,7 @@ export default function Faq() {
       <div className="faq-wrap">
         {/* Left Sticky Column */}
         <div className="faq-left rv">
-          <h2>Got questions? We have clear answers.</h2>
+          <h2>Got questions? We have <span style={{ color: 'var(--ac)' }}>clear answers.</span></h2>
           <p>
             Transparent details on how we build, our sprint velocity, pricing models, and full IP ownership.
           </p>

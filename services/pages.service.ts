@@ -45,7 +45,7 @@ We employ industry-standard administrative, technical, and physical security mea
 We do not sell, trade, or rent your personal data to third parties. We may share information with trusted service providers who assist in operating our website and conducting our business under confidentiality agreements.
 
 5. Your Rights & Choices
-You may request access to, correction of, or deletion of your personal data at any time by reaching out to our team at hello@onyt.com.`
+You may request access to, correction of, or deletion of your personal data at any time by reaching out to our team at hello@onyt.in.`
   },
   {
     title: 'Terms of Service',
@@ -64,7 +64,7 @@ Project deliverables, timelines, milestones, and payment schedules for custom en
 ONYT shall not be liable for any indirect, incidental, consequential, or punitive damages arising out of or related to your access to or inability to access our services.
 
 5. Contact Us
-For questions regarding these Terms of Service, please contact us at hello@onyt.com.`
+For questions regarding these Terms of Service, please contact us at hello@onyt.in.`
   }
 ];
 

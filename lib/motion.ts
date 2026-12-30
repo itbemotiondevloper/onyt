@@ -160,14 +160,31 @@ export function initMotion(): () => void {
     });
   }
 
-  // Animated headings
+  // Animated headings (preserving inline accent spans)
   document.querySelectorAll('.hd h2,.ctx h2').forEach(function(h) {
-    if (h.dataset.split) return;
-    h.dataset.split = '1';
+    var el = h as HTMLElement;
+    if (el.dataset.split) return;
+    el.dataset.split = '1';
     var i = 0;
-    h.innerHTML = h.textContent.split(' ').map(function(w) {
-      return '<span class="sw"><i style="transition-delay:' + (i++ * 0.06) + 's">' + w + '</i></span>';
-    }).join(' ');
+    var parts: string[] = [];
+    Array.from(el.childNodes).forEach(function(node) {
+      var text = node.textContent || '';
+      var words = text.split(/\s+/).filter(Boolean);
+      if (!words.length) return;
+      if (node.nodeType === Node.ELEMENT_NODE) {
+        var childEl = node as HTMLElement;
+        var cls = childEl.className ? ' ' + childEl.className : '';
+        var css = childEl.getAttribute('style') || '';
+        words.forEach(function(w) {
+          parts.push('<span class="sw' + cls + '"' + (css ? ' style="' + css + '"' : '') + '><i style="transition-delay:' + (i++ * 0.06) + 's">' + w + '</i></span>');
+        });
+      } else {
+        words.forEach(function(w) {
+          parts.push('<span class="sw"><i style="transition-delay:' + (i++ * 0.06) + 's">' + w + '</i></span>');
+        });
+      }
+    });
+    el.innerHTML = parts.join(' ');
   });
 
   // Services transition stagger

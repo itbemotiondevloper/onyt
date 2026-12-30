@@ -9,7 +9,7 @@ export default function Hero() {
           <div className="gl"></div>
           <div className="spot" id="sp"></div>
           <h1 className="sr">
-            ONYT: Digital marketing, Branding, Web development, Scaling and Cyber security
+            onyt: Digital marketing, Branding, Web development, Scaling and Cyber security
           </h1>
           <div className="lbl tl">
             <span className="rec"></span>Growth studio · Est. 2020
@@ -18,7 +18,7 @@ export default function Hero() {
             <span id="tc">--:--:--</span> IST
           </div>
           <div className="hm" id="hm">
-            <img className="hlg" alt="ONYT" src="/logo-large.png" />
+            <img className="hlg" alt="onyt" src="/logo-large.png" />
             <div className="rot" id="rot">
               <span>Digital Marketing</span>
               <span>Branding</span>

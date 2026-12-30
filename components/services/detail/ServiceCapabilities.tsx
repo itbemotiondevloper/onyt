@@ -18,11 +18,8 @@ export default function ServiceCapabilities({ data }: { data: ServiceDetailData 
             style={{ fontFamily: 'var(--d)' }}
           >
             {data.buildTitle.split(' ').slice(0, -1).join(' ')}{' '}
-            <span className="relative inline-block text-[#FF4D00] pb-2">
+            <span className="text-[#FF4D00]">
               {data.buildTitle.split(' ').slice(-1)[0]}
-              <svg viewBox="0 0 180 12" fill="none" className="absolute left-0 bottom-0 w-full h-2.5" preserveAspectRatio="none">
-                <path d="M 2 8 Q 45 2, 90 7 T 178 5" stroke="#FF4D00" strokeWidth="2.5" strokeLinecap="round" />
-              </svg>
             </span>
           </h2>
           <p className="font-body text-sm sm:text-base text-white/65 max-w-md" style={{ fontFamily: 'var(--b)' }}>
@@ -41,7 +38,7 @@ export default function ServiceCapabilities({ data }: { data: ServiceDetailData 
                 zIndex: 10 + idx,
               }}
             >
-              {/* Top Bar with Wavy SVG Progress Line */}
+              {/* Top Bar with Straight Progress Line */}
               <div className="flex items-center justify-between gap-4 pb-5 border-b border-white/10">
                 <span className="font-mono text-xs uppercase tracking-widest text-[#FF4D00] font-semibold">
                   BUILD {b.num}
@@ -49,18 +46,18 @@ export default function ServiceCapabilities({ data }: { data: ServiceDetailData 
 
                 <svg viewBox="0 0 260 14" className="hidden sm:block flex-1 max-w-[260px] h-3.5" fill="none">
                   <path
-                    d="M 2 7 Q 34 2, 66 7 T 130 7 T 194 7 T 258 7"
+                    d="M 2 7 L 258 7"
                     stroke="rgba(255,255,255,0.15)"
                     strokeWidth="1.5"
                     strokeLinecap="round"
                   />
                   <path
-                    d="M 2 7 Q 34 2, 66 7 T 130 7 T 194 7 T 258 7"
+                    d="M 2 7 L 258 7"
                     stroke="#FF4D00"
                     strokeWidth="2"
                     strokeLinecap="round"
-                    strokeDasharray="260"
-                    strokeDashoffset={260 - ((idx + 1) / data.builds.length) * 260}
+                    strokeDasharray="256"
+                    strokeDashoffset={256 - ((idx + 1) / data.builds.length) * 256}
                   />
                 </svg>
 

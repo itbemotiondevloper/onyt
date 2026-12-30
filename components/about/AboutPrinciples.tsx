@@ -11,28 +11,33 @@ interface PrincipleItem {
 const PRINCIPLES: PrincipleItem[] = [
   {
     num: '01',
-    title: 'Outcome First',
-    desc: 'We measure our work by the real impact it creates.',
+    title: 'Clarity over jargon',
+    desc: "You'll always know what we're doing and why.",
   },
   {
     num: '02',
-    title: 'Think Beyond the Brief',
-    desc: 'We challenge assumptions and explore better answers.',
+    title: 'Design with purpose',
+    desc: 'Every creative choice has a job to do.',
   },
   {
     num: '03',
-    title: 'Creativity with Purpose',
-    desc: 'Every idea has a reason to exist.',
+    title: 'Results over noise',
+    desc: 'We measure what matters and improve it.',
   },
   {
     num: '04',
-    title: 'Built for Performance',
-    desc: 'Beautiful experiences should work exceptionally well.',
+    title: 'Ownership',
+    desc: 'We treat your goals like our own.',
   },
   {
     num: '05',
-    title: 'Never Stand Still',
-    desc: 'We question, learn, refine, and keep moving forward.',
+    title: 'We ask why before we build',
+    desc: "Before we design a logo or run an ad, we want to know what you sell, who buys it and what's holding you back. You get honest advice, even when it means doing less.",
+  },
+  {
+    num: '06',
+    title: 'Your brand, treated like our own',
+    desc: "Clear timelines, straight communication and a team that stays involved after launch. We don't just deliver files and disappear.",
   },
 ];
 
@@ -224,7 +229,7 @@ export default function AboutPrinciples() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full bg-[#070605] border-b border-white/[0.08] py-28 sm:py-36 lg:py-44 px-6 sm:px-10 lg:px-16"
+      className="relative w-full bg-[var(--bg)] border-b border-[var(--ln)] py-28 sm:py-36 lg:py-44 px-6 sm:px-10 lg:px-16"
       aria-label="Section 05: Our Principles — How We Think"
     >
       <div className="max-w-[1520px] mx-auto">
@@ -246,18 +251,18 @@ export default function AboutPrinciples() {
               <div className="overflow-hidden mb-5">
                 <h2
                   ref={headingTextRef}
-                  className="font-display font-bold text-4xl sm:text-5xl lg:text-[3.2rem] xl:text-[3.8rem] text-[#F2EDE6] tracking-[-0.035em] leading-[1.05]"
+                  className="font-display font-bold text-4xl sm:text-5xl lg:text-[3.2rem] xl:text-[3.8rem] text-[var(--fg)] tracking-[-0.035em] leading-[1.05]"
                 >
-                  How we think.
+                  What we <span className="text-[#FF4D00]">stand for.</span>
                 </h2>
               </div>
 
               {/* Small Introduction */}
               <p
                 ref={introTextRef}
-                className="font-body text-base sm:text-[17px] text-white/60 max-w-sm leading-relaxed"
+                className="font-body text-base sm:text-[17px] text-[var(--mut)] max-w-sm leading-relaxed"
               >
-                What we believe shapes everything we create.
+                Five years of experience as Astronuts, one team from first idea to final launch, and plans shaped around your business instead of a template.
               </p>
             </div>
           </div>
@@ -293,7 +298,7 @@ export default function AboutPrinciples() {
                       ref={(el) => {
                         numberRefs.current[idx] = el;
                       }}
-                      className="font-mono text-xs sm:text-[13px] tracking-widest text-white/40 group-hover:text-[#FF4D00] transition-colors duration-300"
+                      className="font-mono text-xs sm:text-[13px] tracking-widest text-[var(--mut)] group-hover:text-[var(--ac)] transition-colors duration-300"
                     >
                       {item.num}
                     </span>
@@ -304,7 +309,7 @@ export default function AboutPrinciples() {
                         ref={(el) => {
                           titleRefs.current[idx] = el;
                         }}
-                        className="font-display font-bold text-2xl sm:text-[1.75rem] lg:text-[2rem] text-[#F2EDE6] tracking-tight leading-snug transition-transform duration-300 group-hover:translate-x-2"
+                        className="font-display font-bold text-2xl sm:text-[1.75rem] lg:text-[2rem] text-[var(--fg)] tracking-tight leading-snug transition-transform duration-300 group-hover:translate-x-2"
                       >
                         {item.title}
                       </h3>
@@ -317,7 +322,7 @@ export default function AboutPrinciples() {
                       ref={(el) => {
                         descRefs.current[idx] = el;
                       }}
-                      className="font-body text-sm sm:text-[15.5px] text-white/60 group-hover:text-white/85 leading-relaxed transition-colors duration-300"
+                      className="font-body text-sm sm:text-[15.5px] text-[var(--mut)] group-hover:text-[var(--fg)] leading-relaxed transition-colors duration-300"
                     >
                       {item.desc}
                     </p>

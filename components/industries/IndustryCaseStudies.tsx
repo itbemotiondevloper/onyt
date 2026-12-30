@@ -16,10 +16,8 @@ export default function IndustryCaseStudies() {
     >
       <div className="max-w-[1440px] mx-auto">
         
-        {/* SECTION HEADER: Eyebrow + Headline */}
+        {/* SECTION HEADER: Headline */}
         <div className="max-w-[720px] mb-14 sm:mb-18">
-          <div className="ey rv">Featured Work</div>
-
           <div className="rv">
             <h2
               className="text-[34px] sm:text-[46px] lg:text-[56px] font-extrabold leading-[1.02] tracking-[-0.035em]"

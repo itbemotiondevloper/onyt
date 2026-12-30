@@ -184,7 +184,7 @@ export default function DetailHero({ data }: { data: SolutionDetailData }) {
                 <div className="relative w-full h-full rounded-lg overflow-hidden bg-[var(--bg)]">
                   <Image
                     src="/hero-device.jpg"
-                    alt="ONYT — Websites That Work for Your Business"
+                    alt="onyt — Websites That Work for Your Business"
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 55vw"

@@ -190,7 +190,7 @@ export default function AboutStory() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full bg-[#070605] overflow-hidden"
+      className="relative w-full bg-[var(--bg)] overflow-hidden"
       aria-label="Section 03: Our Origin — Ideas Are Nothing Until They Move"
     >
       {/* Pinned Desktop Viewport Stage */}
@@ -207,14 +207,14 @@ export default function AboutStory() {
           <div className="absolute left-[8.2%] top-[11%] z-30">
             <h2
               ref={ideasTextRef}
-              className="font-display font-bold text-[#F2EDE6] text-[6vw] xl:text-[6.4rem] 2xl:text-[7.4rem] uppercase italic leading-none tracking-[-0.035em] drop-shadow-md"
+              className="font-display font-bold text-[var(--fg)] text-[6vw] xl:text-[6.4rem] 2xl:text-[7.4rem] uppercase italic leading-none tracking-[-0.035em] drop-shadow-md"
             >
               IDEAS
             </h2>
 
             <div
               ref={areNothingRef}
-              className="flex items-center gap-3 mt-2.5 ml-1 font-mono text-xs sm:text-[13px] uppercase tracking-[0.28em] text-white/70"
+              className="flex items-center gap-3 mt-2.5 ml-1 font-mono text-xs sm:text-[13px] uppercase tracking-[0.28em] text-[var(--mut)]"
             >
               <span>ARE NOTHING</span>
               <span className="w-8 h-[1px] bg-white/25" aria-hidden="true" />
@@ -303,7 +303,7 @@ export default function AboutStory() {
               <div className="relative w-full h-full drop-shadow-[0_25px_50px_rgba(0,0,0,0.9)]">
                 <Image
                   src="/onyt_origin_design_and_image_references/plane_2_transparent.png"
-                  alt="Tactile creative paper with ONYT kinetic lightning symbol"
+                  alt="Tactile creative paper with onyt kinetic lightning symbol"
                   fill
                   sizes="25vw"
                   className="object-contain w-full h-full"
@@ -317,7 +317,7 @@ export default function AboutStory() {
           <div className="absolute left-[64.53%] top-[21.5%] z-30">
             <div
               ref={untilTheyRef}
-              className="font-mono text-xs sm:text-[13px] uppercase tracking-[0.28em] text-white/70 ml-1 mb-2"
+              className="font-mono text-xs sm:text-[13px] uppercase tracking-[0.28em] text-[var(--mut)] ml-1 mb-2"
             >
               UNTIL THEY
             </div>
@@ -333,7 +333,7 @@ export default function AboutStory() {
           {/* Lower Architectural Divider Line (Shifted up to 63%) */}
           <div
             ref={lowerDividerRef}
-            className="absolute left-[5.2%] right-[5.2%] top-[63%] h-[1px] bg-white/10 z-20"
+            className="absolute left-[5.2%] right-[5.2%] top-[63%] h-[1px] bg-[var(--ln)] z-20"
             aria-hidden="true"
           />
 
@@ -342,28 +342,28 @@ export default function AboutStory() {
             ref={lowerBandRef}
             className="absolute left-[5.2%] right-[5.2%] top-[66%] z-30 grid grid-cols-12 gap-8 items-start"
           >
-            {/* Column 1: Why ONYT Exists */}
+            {/* Column 1: The Way We Think */}
             <div className="col-span-3 flex flex-col items-start">
-              <span className="font-mono text-[11px] uppercase tracking-widest text-white/60">
-                WHY ONYT EXISTS
+              <span className="font-mono text-[11px] uppercase tracking-widest text-[var(--mut)]">
+                THE WAY WE THINK
               </span>
               <span className="w-6 h-[2px] bg-[#FF4D00] mt-2.5" aria-hidden="true" />
             </div>
 
-            {/* Column 2: Founding Conviction */}
-            <div className="col-span-5 pr-4 border-r border-white/10">
-              <p className="font-body text-[13.5px] text-white/75 leading-relaxed">
-                We founded ONYT on a single conviction: that real business momentum happens when creativity, engineering, and performance marketing work as one.
+            {/* Column 2: Pretty isn't enough */}
+            <div className="col-span-5 pr-4 border-r border-[var(--ln)]">
+              <p className="font-body text-[13.5px] text-[var(--mut)] leading-relaxed">
+                Pretty isn&apos;t enough. A great logo means little if nobody sees it. A busy campaign means little if it doesn&apos;t sell. We connect creativity with business sense, so every idea has a reason behind it and a goal in front of it.
               </p>
             </div>
 
-            {/* Column 3: ONYT Studio Creed */}
+            {/* Column 3: Built to bring it all together */}
             <div className="col-span-4 pl-2">
-              <blockquote className="font-body text-[13.5px] italic text-white/90 leading-relaxed">
-                “Strategy without craft is invisible. Craft without performance is decorative. We exist at the intersection of both.”
+              <blockquote className="font-body text-[13.5px] italic text-[var(--fg)] leading-relaxed">
+                “A brand today has to look good, show up online and turn attention into sales. onyt brings them together, with one team that takes responsibility for it.”
               </blockquote>
               <div className="mt-2 font-mono text-[10px] text-[#FF4D00] uppercase tracking-widest">
-                — ONYT STUDIO CREED // 2026
+                — BUILT TO BRING IT ALL TOGETHER
               </div>
             </div>
           </div>
@@ -375,20 +375,20 @@ export default function AboutStory() {
         <div className="block lg:hidden w-full h-full overflow-y-auto py-12 flex flex-col justify-between">
           {/* Stage 1: IDEAS ARE NOTHING */}
           <div className="mb-6">
-            <h2 className="font-display font-bold text-5xl sm:text-7xl text-[#F2EDE6] uppercase italic leading-none tracking-tight">
+            <h2 className="font-display font-bold text-5xl sm:text-7xl text-[var(--fg)] uppercase italic leading-none tracking-tight">
               IDEAS
             </h2>
-            <div className="flex items-center gap-2 mt-2 font-mono text-xs uppercase tracking-widest text-white/60">
+            <div className="flex items-center gap-2 mt-2 font-mono text-xs uppercase tracking-widest text-[var(--mut)]">
               <span>ARE NOTHING</span>
               <span className="w-6 h-[1px] bg-white/20" />
             </div>
           </div>
 
           {/* Stage 2: Central Tactile Paper Plane Imagery */}
-          <div className="relative w-full aspect-[4/3] my-4 rounded border border-white/10 bg-black/60 overflow-hidden shadow-2xl">
+          <div className="relative w-full aspect-[4/3] my-4 rounded border border-[var(--ln)] bg-[var(--cd)] overflow-hidden shadow-2xl">
             <Image
               src="/onyt_origin_design_and_image_references/00_approved_origin_design_reference.png"
-              alt="Creative strategy paper notes and ONYT kinetic symbol"
+              alt="Creative strategy paper notes and onyt kinetic symbol"
               fill
               sizes="100vw"
               className="object-cover contrast-110"
@@ -397,7 +397,7 @@ export default function AboutStory() {
 
           {/* Stage 3: UNTIL THEY MOVE. */}
           <div className="my-6 text-right">
-            <div className="font-mono text-xs uppercase tracking-widest text-white/60 mb-1">
+            <div className="font-mono text-xs uppercase tracking-widest text-[var(--mut)] mb-1">
               UNTIL THEY
             </div>
             <h2 className="font-display font-bold text-5xl sm:text-7xl text-[#FF4D00] uppercase italic leading-none tracking-tight">
@@ -406,22 +406,22 @@ export default function AboutStory() {
           </div>
 
           {/* Stage 4: Lower Creed and Conviction */}
-          <div className="pt-6 border-t border-white/10 space-y-4">
+          <div className="pt-6 border-t border-[var(--ln)] space-y-4">
             <div>
-              <span className="font-mono text-[10px] uppercase tracking-widest text-white/50 block mb-1">
-                WHY ONYT EXISTS //
+              <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--mut)] block mb-1">
+                THE WAY WE THINK //
               </span>
-              <p className="font-body text-sm text-white/75 leading-relaxed">
-                We founded ONYT on a single conviction: that real business momentum happens when creativity, engineering, and performance marketing work as one.
+              <p className="font-body text-sm text-[var(--mut)] leading-relaxed">
+                Pretty isn&apos;t enough. A great logo means little if nobody sees it. A busy campaign means little if it doesn&apos;t sell. We connect creativity with business sense, so every idea has a reason behind it and a goal in front of it.
               </p>
             </div>
 
-            <div className="pt-4 border-t border-white/10">
-              <p className="font-body text-sm italic text-white/90 leading-relaxed">
-                “Strategy without craft is invisible. Craft without performance is decorative. We exist at the intersection of both.”
+            <div className="pt-4 border-t border-[var(--ln)]">
+              <p className="font-body text-sm italic text-[var(--fg)] leading-relaxed">
+                “A brand today has to look good, show up online and turn attention into sales. onyt brings them together, with one team that takes responsibility for it.”
               </p>
               <div className="mt-1 font-mono text-[10px] text-[#FF4D00] uppercase tracking-widest">
-                — ONYT STUDIO CREED // 2026
+                — BUILT TO BRING IT ALL TOGETHER
               </div>
             </div>
           </div>

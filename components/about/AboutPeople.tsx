@@ -386,7 +386,7 @@ export default function AboutPeople() {
               <div className="flex items-center gap-2 mb-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D00]" />
                 <span className="font-mono text-[10px] text-[#FF4D00] uppercase tracking-widest font-bold">
-                  ONYT STUDIO STANDARD
+                  onyt STUDIO STANDARD
                 </span>
               </div>
               <p className="font-display text-sm sm:text-base font-semibold text-[#F2EDE6] leading-snug mb-3">
@@ -448,7 +448,7 @@ export default function AboutPeople() {
             <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-white/20 bg-[#0e0d0b] shadow-[0_25px_60px_rgba(0,0,0,0.95)]">
               <Image
                 src="/hero-workspace.jpg"
-                alt="ONYT Studio Workspace"
+                alt="onyt Studio Workspace"
                 fill
                 sizes="210px"
                 className="object-cover contrast-110 brightness-95"

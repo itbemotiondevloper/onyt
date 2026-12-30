@@ -53,7 +53,7 @@ export default function Testimonials() {
     <section id="testimonials" className="ts-sec">
       <div className="hd rv">
         <div>
-          <h2>What our partners say.</h2>
+          <h2>What our <span style={{ color: 'var(--ac)' }}>partners say.</span></h2>
         </div>
         <p>Verified reviews from founders, brands, and partners who build and scale with us.</p>
       </div>

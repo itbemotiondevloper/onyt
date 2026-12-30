@@ -64,11 +64,8 @@ export default function ServiceHero({ data }: { data: ServiceDetailData }) {
               style={{ fontFamily: 'var(--d)' }}
             >
               <span className="block">{data.heroTitleLine1}</span>
-              <span className="relative inline-block text-[#FF4D00] pb-2">
+              <span className="text-[#FF4D00]">
                 {data.heroTitleLine2}
-                <svg viewBox="0 0 320 14" fill="none" className="absolute left-0 bottom-0 w-full h-3" preserveAspectRatio="none">
-                  <path d="M 2 9 Q 80 2, 160 8 T 318 6" stroke="#FF4D00" strokeWidth="3" strokeLinecap="round" />
-                </svg>
               </span>
             </h1>
 

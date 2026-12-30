@@ -151,20 +151,30 @@ export const INDUSTRIES_PAGE_DATA: IndustriesPageContent = {
     ctaText: "Explore Industries ↘",
     ctaHref: "#explorer",
     kpis: [
-      { number: "06", label: "Industries" },
+      { number: "16", label: "Industries" },
       { number: "250+", label: "Projects" },
       { number: "3.5×", label: "Avg. growth" }
     ]
   },
   ticker: {
-    prefix: "ONYT WORKS WITH —",
+    prefix: "onyt WORKS WITH —",
     items: [
-      "E-COMMERCE",
-      "HEALTHCARE",
-      "REAL ESTATE",
+      "STARTUPS & SAAS",
+      "CREATORS & MEDIA",
+      "B2B COMMERCE",
+      "TEXTILE & APPAREL",
+      "PROFESSIONAL SERVICES",
+      "ENERGY & SOLAR",
       "MANUFACTURING",
-      "SAAS & TECHNOLOGY",
-      "EDUCATION"
+      "BEAUTY & WELLNESS",
+      "RETAIL & E-COMMERCE",
+      "REAL ESTATE & CONSTRUCTION",
+      "EDUCATION",
+      "HEALTHCARE & CLINICS",
+      "D2C & RETAIL BRANDS",
+      "LOGISTICS & TRANSPORT",
+      "DIAMONDS & JEWELLERY",
+      "AGRICULTURE & FOOD"
     ]
   },
   grid: {
@@ -177,63 +187,153 @@ export const INDUSTRIES_PAGE_DATA: IndustriesPageContent = {
     subhead: "Deep domain execution across specialized verticals where digital velocity delivers outsized market share.",
     items: [
       {
-        id: "e-commerce",
+        id: "startups-saas",
         number: "01",
-        title: "E-Commerce",
-        slug: "e-commerce",
-        shortDesc: "End-to-end growth for D2C and consumer brands — from acquisition to retention and beyond.",
-        tags: ["Performance", "Brand", "Engineering"],
-        image: "/svc-dev.jpg"
-      },
-      {
-        id: "healthcare",
-        number: "02",
-        title: "Healthcare",
-        slug: "healthcare",
-        shortDesc: "Clear, trustworthy digital experiences designed around patient confidence, accessibility and clinical rigor.",
-        tags: ["UX Strategy", "Identity", "Accessibility"],
-        image: "/svc-seo.jpg"
-      },
-      {
-        id: "real-estate",
-        number: "03",
-        title: "Real Estate",
-        slug: "real-estate",
-        shortDesc: "A performance-first digital ecosystem that drove higher quality inquiries and faster conversions.",
-        tags: ["Lead Engines", "Visual Flagships", "Brand Architecture"],
-        image: "/svc-web.jpg"
-      },
-      {
-        id: "manufacturing",
-        number: "04",
-        title: "Manufacturing",
-        slug: "manufacturing",
-        shortDesc: "Digital platforms for complex industrial catalogs, distributor portals and international B2B buyer journeys.",
-        tags: ["B2B Architecture", "Catalog Systems", "Lead Capture"],
-        image: "/hero-workspace.jpg"
-      },
-      {
-        id: "saas-technology",
-        number: "05",
-        title: "SaaS & Technology",
-        slug: "saas-technology",
-        shortDesc: "Category-defining brand flagships, product positioning and conversion pipelines for enterprise software.",
-        tags: ["Product Motion", "Design Systems", "Funnel Scale"],
+        title: "Startups & SaaS",
+        slug: "startups-saas",
+        shortDesc: "Technical leadership, product engineering and flexible teams for founders building software products.",
+        tags: ["Product Engineering", "Tech Leadership", "Scale"],
         image: "/hero-device.jpg"
       },
       {
-        id: "education",
+        id: "creators-media",
+        number: "02",
+        title: "Creators & Media",
+        slug: "creators-media",
+        shortDesc: "Websites, portfolios, content platforms and audience tools for authors, filmmakers, publishers and media businesses.",
+        tags: ["Portfolios", "Content Platforms", "Audience"],
+        image: "/svc-content.jpg"
+      },
+      {
+        id: "b2b-marketplaces-distribution",
+        number: "03",
+        title: "B2B Commerce",
+        slug: "b2b-marketplaces-distribution",
+        shortDesc: "Marketplaces, dealer portals and ordering platforms that connect manufacturers, distributors and buyers.",
+        tags: ["Dealer Portals", "Live Catalogs", "Ordering"],
+        image: "/svc-dev.jpg"
+      },
+      {
+        id: "textile-apparel",
+        number: "04",
+        title: "Textile & Apparel",
+        slug: "textile-apparel",
+        shortDesc: "Production tracking, order management and inventory visibility for textile and apparel businesses.",
+        tags: ["Production", "Inventory", "Job Work"],
+        image: "/brand.jpg"
+      },
+      {
+        id: "professional-services",
+        number: "05",
+        title: "Professional Services",
+        slug: "professional-services",
+        shortDesc: "Client portals, document workflows and project tracking for accounting, legal, consulting and agency teams.",
+        tags: ["Client Portals", "Workflows", "Tracking"],
+        image: "/services-hero-onyt.jpg"
+      },
+      {
+        id: "energy-solar",
         number: "06",
+        title: "Energy & Solar",
+        slug: "energy-solar",
+        shortDesc: "Lead tracking, quotations, project management and customer visibility for solar and energy businesses.",
+        tags: ["Lead Capture", "Quotations", "Operations"],
+        image: "/svc-performance.jpg"
+      },
+      {
+        id: "manufacturing-industrial",
+        number: "07",
+        title: "Manufacturing",
+        slug: "manufacturing-industrial",
+        shortDesc: "Production planning, inventory, quality and dispatch systems for manufacturers and industrial businesses.",
+        tags: ["Planning", "Inventory", "Dispatch"],
+        image: "/cta-clear-direction.jpg"
+      },
+      {
+        id: "beauty-skincare-wellness",
+        number: "08",
+        title: "Beauty & Wellness",
+        slug: "beauty-skincare-wellness",
+        shortDesc: "Online stores, subscriptions and customer journeys for skincare, beauty and wellness brands.",
+        tags: ["E-Commerce", "Subscriptions", "Retention"],
+        image: "/svc-web.jpg"
+      },
+      {
+        id: "retail-ecommerce",
+        number: "09",
+        title: "Retail & E-commerce",
+        slug: "retail-ecommerce",
+        shortDesc: "Online stores, inventory sync and customer journeys for retailers, brands and wholesalers.",
+        tags: ["Omnichannel", "Inventory Sync", "CRO"],
+        image: "/svc-dev.jpg"
+      },
+      {
+        id: "real-estate-construction",
+        number: "10",
+        title: "Real Estate & Construction",
+        slug: "real-estate-construction",
+        shortDesc: "Lead management, unit inventory, site progress and payment tracking for developers, builders and brokers.",
+        tags: ["Lead Engines", "Unit Inventory", "Tracking"],
+        image: "/svc-web.jpg"
+      },
+      {
+        id: "education",
+        number: "11",
         title: "Education",
         slug: "education",
-        shortDesc: "Engaging learning portals, institutional credibility systems and student acquisition funnels that scale global enrollment.",
-        tags: ["Student Portals", "Enrollment UX", "Brand Media"],
+        shortDesc: "Admissions, fees, attendance and parent communication for schools, colleges and coaching institutes.",
+        tags: ["Admissions", "Portals", "Enrollment"],
         image: "/cs-photo.jpg"
+      },
+      {
+        id: "healthcare-clinics",
+        number: "12",
+        title: "Healthcare & Clinics",
+        slug: "healthcare-clinics",
+        shortDesc: "Appointment booking, patient communication and clinic operations for clinics, diagnostic centres and wellness practices.",
+        tags: ["Booking", "Patient UX", "Operations"],
+        image: "/svc-seo.jpg"
+      },
+      {
+        id: "d2c-retail-brands",
+        number: "13",
+        title: "D2C & Retail Brands",
+        slug: "d2c-retail-brands",
+        shortDesc: "Online stores, inventory sync and customer journeys for direct-to-consumer brands, retailers and wholesalers.",
+        tags: ["Brand Story", "CRO", "Performance"],
+        image: "/brand.jpg"
+      },
+      {
+        id: "logistics-transport",
+        number: "14",
+        title: "Logistics & Transport",
+        slug: "logistics-transport",
+        shortDesc: "Shipment tracking, fleet and driver coordination and customer visibility for transporters and logistics businesses.",
+        tags: ["Fleet Tracking", "Dispatch", "Visibility"],
+        image: "/data_driven.jpg"
+      },
+      {
+        id: "diamonds-jewellery",
+        number: "15",
+        title: "Diamonds & Jewellery",
+        slug: "diamonds-jewellery",
+        shortDesc: "Stone and parcel tracking, manufacturing visibility, trading tools and online catalogues for diamond and jewellery businesses.",
+        tags: ["Parcel Tracking", "Catalogues", "Yield"],
+        image: "/svc-content.jpg"
+      },
+      {
+        id: "agriculture-food-processing",
+        number: "16",
+        title: "Agriculture & Food Processing",
+        slug: "agriculture-food-processing",
+        shortDesc: "Procurement, processing, stock and dispatch systems for agri businesses, food processors and exporters.",
+        tags: ["Procurement", "Traceability", "Export"],
+        image: "/ai_driven_forecasting.jpg"
       }
     ]
   },
   process: {
-    eyebrow: "THE ONYT APPROACH",
+    eyebrow: "THE onyt APPROACH",
     title: {
       prefix: "A cross-industry engine for",
       highlight: "measurable growth."
@@ -274,27 +374,27 @@ export const INDUSTRIES_PAGE_DATA: IndustriesPageContent = {
     eyebrow: "FEATURED WORK",
     title: "Real results across",
     highlightWord: "industries.",
-    ctaText: "Explore all work",
-    ctaHref: "/work",
+    ctaText: "Explore all case studies",
+    ctaHref: "/case-studies",
     items: [
       {
-        id: "cs-real-estate",
+        id: "cs-hornback",
         number: "01",
-        industryTag: "Real Estate",
-        title: "Real Estate",
-        summary: "A performance-first digital ecosystem that drove higher quality inquiries and faster conversions.",
-        resultMetric: "4× Enquiries",
-        link: "/industries/real-estate",
+        industryTag: "D2C Mobility",
+        title: "Hornback",
+        summary: "Scaled e-bike sales from ₹6.5L to ₹18L in six months while lifting ROAS from 6.5x to 22x.",
+        resultMetric: "22× ROAS",
+        link: "/case-studies/hornback",
         variant: "shard"
       },
       {
-        id: "cs-hospitality",
+        id: "cs-takeboost",
         number: "02",
-        industryTag: "Hospitality",
-        title: "Hospitality",
-        summary: "A complete growth strategy to boost bookings, brand visibility and direct engagement.",
-        resultMetric: "+140% Direct Bookings",
-        link: "/industries/hospitality",
+        industryTag: "Health & Wellness",
+        title: "TakeBoost",
+        summary: "8 months of conversion rate optimisation and checkout UX engineering lifting CVR by 63%.",
+        resultMetric: "+63% Conversion Rate",
+        link: "/case-studies/takeboost-conversion-rate-optimisation",
         variant: "arcs"
       }
     ]
@@ -312,7 +412,7 @@ export const INDUSTRIES_PAGE_DATA: IndustriesPageContent = {
     ctaHref: "/contact",
     items: [
       {
-        question: "Which industries does ONYT work with?",
+        question: "Which industries does onyt work with?",
         answer: "We specialize in high-growth, high-stakes verticals including E-Commerce, Healthcare, Real Estate, Manufacturing, SaaS & Technology, and Education."
       },
       {

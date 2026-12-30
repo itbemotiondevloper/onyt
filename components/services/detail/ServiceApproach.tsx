@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { ServiceDetailData } from './serviceDetailData';
+import { AccentHeading } from '@/components/AccentHeading';
 
 export default function ServiceApproach({ data }: { data: ServiceDetailData }) {
   return (
@@ -15,7 +16,7 @@ export default function ServiceApproach({ data }: { data: ServiceDetailData }) {
             className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#F2EDE6] uppercase leading-[0.95]"
             style={{ fontFamily: 'var(--d)' }}
           >
-            {data.approachTitle}
+            <AccentHeading text={data.approachTitle} />
           </h2>
           <p className="font-body text-sm sm:text-base text-white/60 max-w-md" style={{ fontFamily: 'var(--b)' }}>
             ~&gt; {data.approachSubtitle}

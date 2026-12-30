@@ -288,7 +288,7 @@ export default function WhyQuest() {
     <section
       id="why"
       className="w-full bg-[var(--bg)] text-[var(--fg)] py-24 md:py-32 lg:py-36 border-b border-[var(--ln)] overflow-hidden"
-      aria-label="Why ONYT"
+      aria-label="Why onyt"
     >
       {/* Keyframe Animations for Live Superconscious-style interactive motion */}
       <style>{`

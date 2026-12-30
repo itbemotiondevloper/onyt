@@ -23,10 +23,8 @@ export default function IndustryFAQSection() {
         {/* 3-COLUMN INTEGRATED SECTION GRID */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           
-          {/* LEFT COLUMN: Eyebrow + Headline */}
+          {/* LEFT COLUMN: Headline */}
           <div className="lg:col-span-4 space-y-4">
-            <div className="ey rv">FAQs</div>
-
             <div className="rv">
               <h2
                 className="text-[34px] sm:text-[44px] lg:text-[50px] font-extrabold leading-[1.04] tracking-[-0.035em]"

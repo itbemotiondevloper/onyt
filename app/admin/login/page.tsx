@@ -38,7 +38,7 @@ export default function AdminLogin() {
         <div className="flex items-center justify-center mb-6">
           <Image
             src="/logo.png"
-            alt="ONYT Logo"
+            alt="onyt Logo"
             width={140}
             height={36}
             className="object-contain h-8 w-auto invert dark:invert-0"

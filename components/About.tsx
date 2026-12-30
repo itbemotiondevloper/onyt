@@ -5,7 +5,7 @@ export default function About() {
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
         <div className="in">
           <div className="about-left rv">
-            <h2>About ONYT</h2>
+            <h2>About onyt</h2>
           </div>
           <p className="st" id="st">
             We are a team of marketers, designers and engineers working as one. We plan the strategy, craft the brand, build the product and run the media, so every rupee spent turns into measurable growth.

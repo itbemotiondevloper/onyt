@@ -11,9 +11,9 @@ export async function generateSeoMetadata(pageType: string, idOrSlug: string, fa
   try {
     settings = await settingsService.getSettings();
   } catch (e) {
-    settings = { branding: { companyName: 'ONYT' } };
+    settings = { branding: { companyName: 'onyt' } };
   }
-  const companyName = settings?.branding?.companyName || 'ONYT';
+  const companyName = settings?.branding?.companyName || 'onyt';
 
   const customizeTitle = (title: any) => {
     if (typeof title === 'string') {

@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { ServiceDetailData } from './serviceDetailData';
+import { AccentHeading } from '@/components/AccentHeading';
 
 export default function ServiceCompare({ data }: { data: ServiceDetailData }) {
   return (
@@ -15,14 +16,11 @@ export default function ServiceCompare({ data }: { data: ServiceDetailData }) {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-8">
           <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[#FF4D00] font-semibold block mb-2">
-              WHICH DO YOU NEED
-            </span>
             <h2
               className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#F2EDE6] uppercase leading-[0.95]"
               style={{ fontFamily: 'var(--d)' }}
             >
-              {data.compareTitle}
+              <AccentHeading text={data.compareTitle} />
             </h2>
           </div>
 

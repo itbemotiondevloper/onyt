@@ -33,8 +33,7 @@ export default function SolutionsHero() {
         // Intro Timeline
         const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
-        tl.fromTo(eyebrowRef.current, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6 }, 0.2)
-          .fromTo(line1Ref.current, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power4.out' }, 0.35)
+        tl.fromTo(line1Ref.current, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power4.out' }, 0.25)
           .fromTo(line2Ref.current, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power4.out' }, 0.5)
           .fromTo(bodyRef.current, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7 }, 0.7)
           .fromTo(ctaRef.current, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, 0.85)
@@ -110,17 +109,6 @@ export default function SolutionsHero() {
 
           {/* ── LEFT COLUMN (Typography) ── */}
           <div className="lg:col-span-6 flex flex-col z-20">
-            {/* Eyebrow */}
-            <div ref={eyebrowRef} className="flex items-center gap-3 mb-6 opacity-0">
-              <span className="w-5 h-px bg-[var(--ac)]" />
-              <span
-                className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--ac)]"
-                style={{ fontFamily: 'var(--b)' }}
-              >
-                DIGITAL SOLUTIONS
-              </span>
-            </div>
-
             {/* Headline */}
             <h1
               className="font-bold text-[var(--fg)] leading-[0.92] tracking-[-0.04em] mb-7"
@@ -249,7 +237,7 @@ export default function SolutionsHero() {
                     <span className="w-2.5 h-2.5 rounded-full bg-[var(--ln)]" />
                   </div>
                   <div className="bg-[var(--bg)] px-4 py-1 rounded-md text-[10px] font-mono text-[var(--mut)] tracking-wide border border-[var(--ln)]">
-                    onyt.com / services
+                    onyt.in / services
                   </div>
                   <div className="w-12" />
                 </div>
@@ -257,8 +245,8 @@ export default function SolutionsHero() {
                 {/* Visual container */}
                 <div className="relative w-full h-[calc(100%-37px)] bg-[var(--bg)]">
                   <Image
-                    src="/hero-digital-ecosystem.jpg"
-                    alt="ONYT Digital Studio Ecosystem — Strategy, Web, SEO, Performance and Custom Systems"
+                    src="/services-hero-onyt.jpg"
+                    alt="onyt Digital Studio — Strategy, Brand, Engineering & Growth"
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 50vw"

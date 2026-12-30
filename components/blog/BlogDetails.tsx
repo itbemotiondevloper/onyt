@@ -16,11 +16,14 @@ import { useAuth } from "@/hooks/useAuth";
 import { signInAnonymously } from "firebase/auth";
 import { auth, db } from "@/lib/firebase/config";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { ARTICLES_DATA } from "@/data/blogData";
 
 /* ─── Helpers ────────────────────────────────────────────────────── */
 function formatDate(val: any) {
   if (!val) return "";
+  if (typeof val === "string" && !/^\d{4}-\d{2}-\d{2}/.test(val)) return val;
   const d = typeof val === "string" ? new Date(val) : val?.toDate?.() ?? new Date();
+  if (isNaN(d.getTime())) return String(val);
   return d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
 }
 function shareTwitter(title: string, url: string) {
@@ -303,7 +306,7 @@ function BlogDetails({ blog }: { blog: any }) {
 
   const readTime = useMemo(() => Math.max(1, Math.ceil((blog.content?.length || 0) / 100)), [blog.content]);
   const authorName = typeof blog.author === "object" && blog.author ? blog.author.name : (blog.author || "Admin");
-  const currentUrl = typeof window !== "undefined" ? window.location.href : `https://onyt.com/blogs/${blog.slug}`;
+  const currentUrl = typeof window !== "undefined" ? window.location.href : `https://onyt.in/blogs/${blog.slug}`;
 
   // Comments
   const [comments, setComments] = useState<any[]>([]);
@@ -362,6 +365,25 @@ function BlogDetails({ blog }: { blog: any }) {
 
   /* --- Related posts --- */
   useEffect(() => {
+    const localCurrent = ARTICLES_DATA[blog.slug];
+    if (localCurrent) {
+      const pool = (localCurrent.similarSlugs || [])
+        .map((s) => ARTICLES_DATA[s])
+        .filter(Boolean);
+      const fallback = Object.values(ARTICLES_DATA).filter((a) => a.slug !== blog.slug);
+      const list = (pool.length ? pool : fallback).slice(0, 3).map((a) => ({
+        _id: a.slug,
+        id: a.slug,
+        slug: a.slug,
+        title: a.title,
+        featuredImage: a.image,
+        categoryName: a.category,
+        createdAt: a.date,
+      }));
+      setRelatedPosts(list);
+      return;
+    }
+
     postsService.getPosts({ status: "Published" })
       .then((all: any[]) => {
         const others = all.filter((p: any) => p._id !== blog._id);
@@ -369,7 +391,7 @@ function BlogDetails({ blog }: { blog: any }) {
         setRelatedPosts((sameCat.length >= 2 ? sameCat : others).slice(0, 3));
       })
       .catch(console.error);
-  }, [blog._id, blog.categoryName, blog.category]);
+  }, [blog._id, blog.slug, blog.categoryName, blog.category]);
 
   /* --- TOC extraction --- */
   useEffect(() => {
@@ -461,12 +483,12 @@ function BlogDetails({ blog }: { blog: any }) {
       {/* Back */}
       <div className="mb-8">
         <Link
-          href="/blogs"
+          href="/case-studies"
           className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[var(--mut)] hover:text-[var(--ac)] transition-colors group"
           style={{ fontFamily: 'var(--b)' }}
         >
           <ArrowLeft size={13} className="group-hover:-translate-x-1 transition-transform text-[var(--ac)]" />
-          <span>Back to All Articles</span>
+          <span>Back to All Case Studies</span>
         </Link>
       </div>
 
@@ -474,7 +496,7 @@ function BlogDetails({ blog }: { blog: any }) {
       <div className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--mut)] mb-8">
         <Link href="/" className="hover:text-[var(--fg)] transition-colors">HOME</Link>
         <span className="text-[var(--ac)]">~&gt;</span>
-        <Link href="/blogs" className="hover:text-[var(--fg)] transition-colors">BLOGS</Link>
+        <Link href="/case-studies" className="hover:text-[var(--fg)] transition-colors">CASE STUDIES</Link>
         <span className="text-[var(--ac)]">~&gt;</span>
         <span className="text-[var(--fg)] font-semibold truncate max-w-md">{blog.title}</span>
       </div>
@@ -483,30 +505,15 @@ function BlogDetails({ blog }: { blog: any }) {
       <div className="flex flex-col lg:flex-row gap-10 xl:gap-16 items-start">
 
         {/* ─── LEFT: Sticky Sidebar ─── */}
-        <aside className="hidden lg:flex lg:flex-col w-[290px] shrink-0 sticky top-28 max-h-[calc(100vh-130px)] overflow-y-auto scrollbar-none space-y-4 pr-1">
-          {/* 1. Share Card */}
-          <div className="bg-[var(--cd)] p-5 rounded-2xl border border-[var(--ln)] space-y-3">
-            <span className="font-mono text-[10.5px] uppercase tracking-widest text-[var(--mut)] font-semibold block">
-              SHARE
-            </span>
-            <div className="flex items-center gap-2">
-              <button onClick={() => shareTwitter(blog.title, currentUrl)} title="Share on X" className="w-9 h-9 rounded-full border border-[var(--ln)] bg-[var(--bg)] flex items-center justify-center text-[var(--mut)] hover:text-[var(--ac)] hover:border-[var(--ac)] transition-all font-bold text-[10px] cursor-pointer">X</button>
-              <button onClick={() => shareLinkedIn(currentUrl)} title="Share on LinkedIn" className="w-9 h-9 rounded-full border border-[var(--ln)] bg-[var(--bg)] flex items-center justify-center text-[var(--mut)] hover:text-[var(--ac)] hover:border-[var(--ac)] transition-all font-bold text-[10px] cursor-pointer">IN</button>
-              <button onClick={() => shareWhatsApp(blog.title, currentUrl)} title="Share on WhatsApp" className="w-9 h-9 rounded-full border border-[var(--ln)] bg-[var(--bg)] flex items-center justify-center text-[var(--mut)] hover:text-[var(--ac)] hover:border-[var(--ac)] transition-all font-bold text-[10px] cursor-pointer">WA</button>
-              <button onClick={handleCopyLink} title="Copy link" className="w-9 h-9 rounded-full border border-[var(--ln)] bg-[var(--bg)] flex items-center justify-center text-[var(--mut)] hover:text-[var(--ac)] hover:border-[var(--ac)] transition-all cursor-pointer">
-                {copied ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
-              </button>
-            </div>
-          </div>
-
-          {/* 2. Table of Contents Card */}
-          <nav className="bg-[var(--cd)] p-5 rounded-2xl border border-[var(--ln)] space-y-3">
+        <aside className="hidden lg:flex lg:flex-col w-[290px] shrink-0 sticky top-28 max-h-[calc(100vh-130px)] overflow-y-auto scrollbar-none gap-5 pr-1">
+          {/* 1. Table of Contents Card */}
+          <nav className="bg-[var(--cd)] p-5 rounded-2xl border border-[var(--ln)] flex flex-col gap-3">
             <div className="text-xs font-extrabold uppercase tracking-wider text-[var(--fg)] flex items-center gap-2" style={{ fontFamily: 'var(--b)' }}>
               <span className="text-[var(--ac)] font-bold text-[11px] font-mono">(I)</span>
               <span>On this page</span>
             </div>
 
-            <div className="space-y-1 pt-1">
+            <div className="flex flex-col gap-1.5 pt-1">
               {headingListWithRoman.map(h => {
                 const active = activeHeadingId === h.id;
                 return (
@@ -536,13 +543,13 @@ function BlogDetails({ blog }: { blog: any }) {
             </div>
           </nav>
 
-          {/* 3. Mini CTA Card */}
-          <div className="bg-[var(--cd)] p-5 rounded-2xl border border-[var(--ac)]/35 space-y-3">
+          {/* 2. Mini CTA Card */}
+          <div className="bg-[var(--cd)] p-5 rounded-2xl border border-[var(--ac)]/35 flex flex-col gap-3 items-start">
             <p className="font-display text-sm font-bold text-[var(--fg)] leading-snug" style={{ fontFamily: 'var(--d)' }}>
               Have a project in mind?
             </p>
             <p className="text-xs text-[var(--mut)] leading-relaxed" style={{ fontFamily: 'var(--b)' }}>
-              Partner with ONYT to scale your brand &amp; digital systems.
+              Partner with onyt to scale your brand &amp; digital systems.
             </p>
             <Link
               href="/contact"
@@ -555,17 +562,17 @@ function BlogDetails({ blog }: { blog: any }) {
         </aside>
 
         {/* ─── RIGHT: Article ─── */}
-        <div className="flex-1 min-w-0">
+        <div className="flex-1 min-w-0 flex flex-col gap-8">
 
           {/* Mobile TOC */}
           {headings.length >= 2 && (
-            <div className="lg:hidden mb-8 border border-[var(--ln)] rounded-2xl overflow-hidden bg-[var(--cd)] shadow-xs">
+            <div className="lg:hidden border border-[var(--ln)] rounded-2xl overflow-hidden bg-[var(--cd)] shadow-xs">
               <details className="group">
                 <summary className="flex items-center justify-between px-4 py-3 cursor-pointer select-none font-bold text-[11px] uppercase tracking-wider text-[var(--mut)] bg-[var(--bg)]">
                   <span>On this page</span>
                   <ChevronDown size={14} className="transition-transform group-open:rotate-180 text-[var(--mut)]" />
                 </summary>
-                <nav className="px-4 pb-4 pt-3 border-t border-[var(--ln)] space-y-2">
+                <nav className="px-4 pb-4 pt-3 border-t border-[var(--ln)] flex flex-col gap-2">
                   {headingListWithRoman.map(h => (
                     <a key={h.id} href={`#${h.id}`} onClick={e => handleHeadingClick(e, h.id)} className={`flex items-center gap-2 text-xs transition-colors py-1 ${h.level === 3 ? "pl-4 text-[var(--mut)]" : "font-semibold"} ${activeHeadingId === h.id ? "text-[var(--ac)] font-bold" : "text-[var(--mut)]"}`}>
                       <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${activeHeadingId === h.id ? "bg-[var(--ac)]" : "bg-zinc-600"}`} />
@@ -578,9 +585,9 @@ function BlogDetails({ blog }: { blog: any }) {
           )}
 
           {/* ══ HEADER ══ */}
-          <header className="mb-10">
+          <header className="flex flex-col gap-5">
             {/* Chapter / Category Pill Badge */}
-            <div className="mb-4">
+            <div>
               <span 
                 className="inline-flex items-center gap-2 bg-[var(--ac)]/15 text-[var(--ac)] border border-[var(--ac)]/30 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider font-mono"
                 style={{ fontFamily: 'var(--b)' }}
@@ -591,14 +598,14 @@ function BlogDetails({ blog }: { blog: any }) {
 
             {/* Main Article Title */}
             <h1 
-              className="text-[32px] sm:text-[44px] lg:text-[54px] font-extrabold tracking-[-0.03em] text-[var(--fg)] leading-[1.08] mb-6"
+              className="text-[30px] sm:text-[42px] lg:text-[50px] font-extrabold tracking-[-0.03em] text-[var(--fg)] leading-[1.08]"
               style={{ fontFamily: 'var(--d)' }}
             >
               {blog.title}
             </h1>
 
             {/* Author + date + read time + share row */}
-            <div className="flex items-center justify-between flex-wrap gap-4 pt-4 border-t border-[var(--ln)]">
+            <div className="flex items-center justify-between flex-wrap gap-4 pt-5 border-t border-[var(--ln)]">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-[var(--cd)] border border-[var(--ln)] text-[var(--fg)] flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
                   {authorName.charAt(0).toUpperCase()}
@@ -629,7 +636,7 @@ function BlogDetails({ blog }: { blog: any }) {
 
           {/* ══ FEATURED IMAGE ══ */}
           {blog.featuredImage && (
-            <div className="w-full aspect-[21/9] sm:aspect-[2/1] bg-[var(--cd)] rounded-[24px] overflow-hidden mb-12 relative border border-[var(--ln)] shadow-md">
+            <div className="w-full aspect-[21/9] sm:aspect-[2/1] bg-[var(--cd)] rounded-[24px] overflow-hidden relative border border-[var(--ln)] shadow-md">
               <Image src={blog.featuredImage} alt={blog.title} fill className="object-cover object-top" priority sizes="(max-width: 768px) 100vw, 1200px" />
             </div>
           )}
@@ -637,7 +644,7 @@ function BlogDetails({ blog }: { blog: any }) {
           {/* ══ EXCERPT ══ */}
           {blog.excerpt && (
             <div 
-              className="text-lg md:text-xl text-[var(--fg)]/85 font-normal leading-relaxed mb-10 border-l-2 border-[var(--ac)] pl-6 italic"
+              className="text-lg md:text-xl text-[var(--fg)]/90 font-medium leading-relaxed border-l-2 border-[var(--ac)] pl-6 italic"
               style={{ fontFamily: 'var(--b)' }}
             >
               {blog.excerpt}
@@ -648,14 +655,14 @@ function BlogDetails({ blog }: { blog: any }) {
           <div 
             className="prose prose-lg max-w-none text-[var(--fg)]/85
             [&_.ProseMirror]:bg-transparent [&_.ProseMirror]:border-none [&_.ProseMirror]:text-[var(--fg)]/85 [&_.ProseMirror]:px-0 [&_.ProseMirror]:py-0 [&_.ProseMirror]:min-h-0 focus:outline-none select-none
-            [&_p]:text-[17px] [&_p]:leading-[1.85] [&_p]:text-[var(--fg)]/85 [&_p]:mb-6
-            [&_h2]:text-[26px] sm:[&_h2]:text-[32px] [&_h2]:font-bold [&_h2]:tracking-[-0.02em] [&_h2]:text-[var(--fg)] [&_h2]:mt-12 [&_h2]:mb-4
-            [&_h3]:text-[21px] sm:[&_h3]:text-[24px] [&_h3]:font-bold [&_h3]:tracking-[-0.02em] [&_h3]:text-[var(--fg)] [&_h3]:mt-8 [&_h3]:mb-3
-            [&_blockquote]:border-l-2 [&_blockquote]:border-[var(--ac)] [&_blockquote]:pl-6 [&_blockquote]:italic [&_blockquote]:my-8 [&_blockquote]:text-[var(--fg)]/90
-            [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-6 [&_ul]:space-y-2.5
-            [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-6 [&_ol]:space-y-2.5
+            [&_p]:text-[17px] [&_p]:leading-[1.85] [&_p]:text-[var(--fg)]/85 [&_p]:!mb-5
+            [&_h2]:text-[26px] sm:[&_h2]:text-[30px] [&_h2]:font-bold [&_h2]:tracking-[-0.02em] [&_h2]:text-[var(--fg)] [&_h2]:!mt-10 [&_h2]:!mb-3
+            [&_h3]:text-[21px] sm:[&_h3]:text-[24px] [&_h3]:font-bold [&_h3]:tracking-[-0.02em] [&_h3]:text-[var(--fg)] [&_h3]:!mt-8 [&_h3]:!mb-3
+            [&_blockquote]:border-l-2 [&_blockquote]:border-[var(--ac)] [&_blockquote]:pl-6 [&_blockquote]:italic [&_blockquote]:!my-6 [&_blockquote]:text-[var(--fg)]/90
+            [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:!mb-6 [&_ul]:flex [&_ul]:flex-col [&_ul]:gap-2.5
+            [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:!mb-6 [&_ol]:flex [&_ol]:flex-col [&_ol]:gap-2.5
             [&_li]:text-[16px] [&_li]:leading-relaxed [&_li]:text-[var(--fg)]/85
-            [&_img]:rounded-2xl [&_img]:border [&_img]:border-[var(--ln)] [&_img]:shadow-md [&_img]:my-8
+            [&_img]:rounded-2xl [&_img]:border [&_img]:border-[var(--ln)] [&_img]:shadow-md [&_img]:!my-8
             [&_a]:text-[var(--ac)] [&_a]:no-underline hover:[&_a]:underline [&_a]:font-semibold
           "
             style={{ fontFamily: 'var(--b)' }}
@@ -817,17 +824,17 @@ function BlogDetails({ blog }: { blog: any }) {
             <div className="mt-16 pt-12 border-t border-[var(--ln)]">
               <div className="flex items-center gap-2 mb-2">
                 <Share2 size={14} className="text-[var(--ac)]" />
-                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[var(--ac)] font-mono">More Reads</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[var(--ac)] font-mono">More Case Studies</span>
               </div>
               <h2 
                 className="text-2xl sm:text-3xl font-extrabold text-[var(--fg)] tracking-tight mb-8"
                 style={{ fontFamily: 'var(--d)' }}
               >
-                You might also like
+                You might <span className="text-[var(--ac)]">also like</span>
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {relatedPosts.map((post: any) => (
-                  <Link key={post._id || post.id} href={`/blogs/${post.slug}`} className="group flex flex-col gap-3 p-5 rounded-[24px] border border-[var(--ln)] bg-[var(--cd)] hover:border-[var(--ac)]/60 hover:shadow-lg transition-all">
+                  <Link key={post._id || post.id} href={`/case-studies/${post.slug}`} className="group flex flex-col gap-3 p-5 rounded-[24px] border border-[var(--ln)] bg-[var(--cd)] hover:border-[var(--ac)]/60 hover:shadow-lg transition-all">
                     {post.featuredImage && (
                       <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden bg-[var(--bg)] border border-[var(--ln)]/50">
                         <Image src={post.featuredImage} alt={post.title} fill className="object-cover object-top group-hover:scale-105 transition-transform duration-300" sizes="(max-width: 640px) 100vw, 33vw" />

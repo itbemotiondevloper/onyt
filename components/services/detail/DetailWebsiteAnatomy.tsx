@@ -123,7 +123,7 @@ export default function DetailWebsiteAnatomy({ data }: { data: SolutionDetailDat
     >
       <div className="max-w-[1440px] mx-auto px-6 sm:px-8 lg:px-16 relative z-10">
         
-        {/* Eyebrow index with ONYT brand styling */}
+        {/* Eyebrow index with onyt brand styling */}
         <div className="flex items-center gap-3 mb-6">
           <span className="text-[11px] font-bold text-[var(--ac)] uppercase tracking-[0.2em]">05</span>
           <span className="w-5 h-px bg-[var(--ln)]" />

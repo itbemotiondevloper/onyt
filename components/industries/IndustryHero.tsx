@@ -92,10 +92,8 @@ export default function IndustryHero() {
       {/* HERO 3-COLUMN STUDIO GRID */}
       <div className="ind-hero-grid">
         
-        {/* COLUMN 1: Eyebrow + 4-Line Editorial Headline */}
+        {/* COLUMN 1: 4-Line Editorial Headline */}
         <div>
-          <div className="ey rv">Industries</div>
-
           <div className="rv">
             <h1 className="ind-hero-h1">
               <span>Industry</span>
@@ -121,8 +119,8 @@ export default function IndustryHero() {
         <div className="ind-hero-kpi-stack rv">
           {/* KPI 1 */}
           <div className="ind-hero-kpi-cell">
-            <div data-n="6" className="ind-hero-kpi-num">
-              06
+            <div data-n="16" className="ind-hero-kpi-num">
+              16
             </div>
             <div className="ind-hero-kpi-lbl">
               Industries

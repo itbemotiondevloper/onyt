@@ -173,7 +173,7 @@ export interface AboutData {
 
 export const ABOUT_PAGE_DATA: AboutData = {
   hero: {
-    kicker: 'ONYT STUDIO // ABOUT // CREATIVE GROWTH',
+    kicker: 'onyt STUDIO // ABOUT // CREATIVE GROWTH',
     statement1: {
       line1: "WE DON'T JUST",
       line2: 'MAKE THINGS',
@@ -189,9 +189,9 @@ export const ABOUT_PAGE_DATA: AboutData = {
     badge: 'EST. 2026 · ZERO COMPROMISE',
   },
   studioReel: {
-    tag: '02 / 12 — STUDIO REEL',
-    title: 'THE WORK IN MOTION',
-    subtitle: 'A glimpse into the velocity, code, and craft powering modern category leaders.',
+    tag: '02 / 12 — OUR STORY',
+    title: 'Built to bring it all together',
+    subtitle: 'A brand today has to look good, show up online and turn attention into sales. Handling these in separate places slows everything down.',
     duration: '01:48',
     videoSrc: '/mobile.mp4',
   },
@@ -203,13 +203,13 @@ export const ABOUT_PAGE_DATA: AboutData = {
       part3: 'MOVE.',
     },
     narrativeP1:
-      'We founded ONYT on a single conviction: that real business momentum requires creativity, engineering, and performance marketing to operate as a single unified force. No silos. No handoffs between disconnected agencies. Just raw velocity and measurable outcomes.',
+      'We founded onyt on a single conviction: that real business momentum requires creativity, engineering, and performance marketing to operate as a single unified force. No silos. No handoffs between disconnected agencies. Just raw velocity and measurable outcomes.',
     narrativeP2:
       'Too many brands waste months in strategy meetings only to launch static websites that fail to convert, or burn marketing spend on campaigns with broken digital foundations. We engineer the complete growth loop from Day 0.',
     studioQuote:
       '“Strategy without craft is invisible. Craft without performance is decorative. We exist at the intersection of both.”',
     image: '/story.jpg',
-    imageCaption: 'ONYT Studio Archive // Crafting brand systems and Next.js applications.',
+    imageCaption: 'onyt Studio Archive // Crafting brand systems and Next.js applications.',
   },
   disciplines: {
     tag: '04 / 12 — THREE DISCIPLINES',
@@ -351,37 +351,45 @@ export const ABOUT_PAGE_DATA: AboutData = {
     ],
   },
   partners: {
-    tag: '07 / 12 — PARTNERSHIP PHILOSOPHY',
+    tag: '07 / 12 — WHO WE WORK WITH',
     headline: {
-      line1: 'GOOD WORK',
-      line2: 'STARTS WITH',
-      line3: 'THE RIGHT PEOPLE.',
+      line1: 'FOR BRANDS',
+      line2: 'READY TO',
+      line3: 'MOVE.',
     },
-    subtext: 'We are intentionally selective about client engagements. We partner where our collective intelligence can create asymmetric competitive advantage.',
+    subtext: "Whether you're a new business finding your identity or an established one chasing your next stage of growth, we meet you where you are and build from there.",
     profiles: [
       {
-        tier: '01 // SEED & SERIES A',
-        label: 'EMERGING BRANDS',
-        whoFor: 'Venture-backed startups with product-market fit ready to command their category.',
-        challenge: 'Weak digital presence that doesn’t reflect the caliber of their underlying technology.',
-        approach: 'Rapid end-to-end brand identity and high-converting Next.js flagship launch in 6–8 weeks.',
-        engagement: 'Sprint-Based Studio Partnership',
+        tier: '01 // HOW WE WORK',
+        label: 'LISTEN',
+        whoFor: 'We learn your business, audience and challenges.',
+        challenge: 'Starting without clarity wastes time, budget, and creative energy.',
+        approach: 'We ask why before we build — so every decision is grounded in what you sell and who buys it.',
+        engagement: 'Step 01 · Discovery',
       },
       {
-        tier: '02 // SERIES B & GROWTH',
-        label: 'SCALING BUSINESSES',
-        whoFor: 'High-growth companies experiencing diminishing returns on paid acquisition and fragmented digital touchpoints.',
-        challenge: 'Rising CAC, inconsistent design systems, and legacy tech stack slowing sprint velocity.',
-        approach: 'Full funnel CRO architecture, design token overhaul, and performance marketing acceleration.',
-        engagement: 'Quarterly Growth Flywheels',
+        tier: '02 // HOW WE WORK',
+        label: 'PLAN',
+        whoFor: 'We map the right moves for your goals and budget.',
+        challenge: 'Disconnected agencies sell templates instead of what your business actually needs.',
+        approach: 'Plans shaped around your business instead of a template, with clear timelines and straight communication.',
+        engagement: 'Step 02 · Strategy',
       },
       {
-        tier: '03 // INDUSTRY LEADERS',
-        label: 'ESTABLISHED COMPANIES',
-        whoFor: 'Enterprises and category flagships modernizing their digital products for the next decade.',
-        challenge: 'Complex stakeholder environments and technical inertia holding back modern web experiences.',
-        approach: 'Architectural modernization, headless platform engineering, and category-defining brand flagships.',
-        engagement: 'Strategic Multi-Year Engagements',
+        tier: '03 // HOW WE WORK',
+        label: 'CREATE',
+        whoFor: 'We design, build and launch with care.',
+        challenge: 'Handing off between separate design, marketing, and tech vendors slows everything down.',
+        approach: 'One team from first idea to final launch — uniting brand, web, and campaigns.',
+        engagement: 'Step 03 · Execution',
+      },
+      {
+        tier: '04 // READY TO BE onyt?',
+        label: 'GROW',
+        whoFor: "We track performance, test ideas and keep sharpening — let's build what's next.",
+        challenge: 'Delivering files and disappearing leaves brands stuck right after launch.',
+        approach: 'A team that stays involved after launch, measuring what matters and improving it.',
+        engagement: 'Step 04 · Compounding',
       },
     ],
     antiProfile: {
@@ -452,7 +460,7 @@ export const ABOUT_PAGE_DATA: AboutData = {
     items: [
       {
         num: '01',
-        q: 'How does ONYT differ from a traditional digital agency?',
+        q: 'How does onyt differ from a traditional digital agency?',
         a: 'Traditional agencies either specialize in design or performance marketing. Designers build sites that look pretty but don’t convert; media buyers run ads to landing pages with broken brand trust. We unite brand identity, conversion architecture, and custom code under one unified engineering team.',
         category: 'Studio Model',
       },
@@ -523,6 +531,6 @@ export const ABOUT_PAGE_DATA: AboutData = {
       'We partner with founders and leaders ready to pull the future forward. Reach out directly to discuss your next flagship.',
     buttonText: "Let's Talk ↗",
     buttonHref: '/contact',
-    email: 'hello@onyt.com',
+    email: 'hello@onyt.in',
   },
 };

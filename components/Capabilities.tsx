@@ -59,7 +59,7 @@ const CAPABILITIES: Capability[] = [
       'Funnel Development',
       'Performance Analytics',
     ],
-    href: '/services/performance-marketing',
+    href: '/services/scaling-cro',
   },
   {
     num: '05',
@@ -73,15 +73,26 @@ const CAPABILITIES: Capability[] = [
       'Security Monitoring',
       'Risk Management',
     ],
-    href: '/services',
+    href: '/services/cyber-security',
   },
 ];
 
 export default function Capabilities() {
   return (
     <section className="caps-sec" id="capabilities">
-      <div className="rv">
-        <h2>Engineered for compound growth &amp; category leadership.</h2>
+      <div className="rv" style={{ marginBottom: '32px' }}>
+        <h2
+          style={{
+            fontFamily: 'var(--d)',
+            fontSize: 'clamp(32px, 4.2vw, 58px)',
+            fontWeight: 700,
+            lineHeight: 1.05,
+            letterSpacing: '-0.03em',
+            maxWidth: '920px',
+          }}
+        >
+          Engineered for <span style={{ color: 'var(--ac)' }}>compound growth</span> &amp; category leadership.
+        </h2>
       </div>
 
       <div className="caps-list">

@@ -4,6 +4,7 @@ import React from 'react';
 import SmoothScrollProvider from '@/components/services/SmoothScrollProvider';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
+import Motion from '@/components/Motion';
 
 import { getServiceDetailData, ServiceDetailData } from './serviceDetailData';
 import ServiceHero from './ServiceHero';
@@ -34,6 +35,9 @@ export default function SolutionDetailTemplate({
 
   return (
     <SmoothScrollProvider>
+      <div className="pb" id="pb"></div>
+      <div className="gr"></div>
+      <div className="cur"></div>
       <Nav />
 
       <main
@@ -55,6 +59,7 @@ export default function SolutionDetailTemplate({
       </main>
 
       <Footer />
+      <Motion />
     </SmoothScrollProvider>
   );
 }

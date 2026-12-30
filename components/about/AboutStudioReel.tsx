@@ -83,23 +83,34 @@ export default function AboutStudioReel() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full py-24 sm:py-32 px-6 sm:px-10 lg:px-16 border-b border-white/[0.08] overflow-hidden bg-[#070605]"
-      aria-label="ONYT Studio Reel"
+      className="relative w-full py-24 sm:py-32 px-6 sm:px-10 lg:px-16 border-b border-[var(--ln)] overflow-hidden bg-[var(--bg)]"
+      aria-label="onyt Studio Reel"
     >
       <div className="max-w-[1440px] mx-auto">
         {/* Section Header with Duration & Studio Narrative */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tight text-[#F2EDE6]">
-              {studioReel.title}
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tight text-[var(--fg)]">
+              {(() => {
+                const words = studioReel.title.trim().split(/\s+/);
+                const splitCount = words.length > 2 ? 2 : 1;
+                const prefix = words.slice(0, -splitCount).join(' ');
+                const highlight = words.slice(-splitCount).join(' ');
+                return (
+                  <>
+                    {prefix ? `${prefix} ` : ''}
+                    <span className="text-[#FF4D00]">{highlight}</span>
+                  </>
+                );
+              })()}
             </h2>
           </div>
 
           <div className="max-w-md">
-            <p className="font-body text-sm sm:text-base text-white/60 leading-relaxed mb-2">
+            <p className="font-body text-sm sm:text-base text-[var(--mut)] leading-relaxed mb-2">
               {studioReel.subtitle}
             </p>
-            <div className="flex items-center gap-4 font-mono text-xs text-white/40">
+            <div className="flex items-center gap-4 font-mono text-xs text-[var(--mut)]">
               <span>DURATION // {studioReel.duration}</span>
               <span>·</span>
               <span className="text-[#FF4D00]">4K DIGITAL CINEMA</span>
@@ -110,9 +121,9 @@ export default function AboutStudioReel() {
         {/* Large Cinematic Video Frame with Vertical Studio Reel Typography */}
         <div className="relative flex items-stretch gap-4 sm:gap-6">
           {/* Vertical Editorial Marker */}
-          <div className="hidden lg:flex flex-col items-center justify-between py-6 border-l border-white/10 pl-3">
+          <div className="hidden lg:flex flex-col items-center justify-between py-6 border-l border-[var(--ln)] pl-3">
             <span
-              className="font-mono text-[10px] uppercase tracking-widest text-white/30"
+              className="font-mono text-[10px] uppercase tracking-widest text-[var(--mut)]"
               style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
             >
               STUDIO REEL // 2026
@@ -124,7 +135,7 @@ export default function AboutStudioReel() {
           <div
             ref={frameRef}
             onClick={openModal}
-            className="group relative flex-1 aspect-[16/8.5] sm:aspect-[16/7.5] rounded-lg overflow-hidden border border-white/10 bg-black cursor-pointer shadow-2xl transition-all duration-500 hover:border-[#FF4D00]/50"
+            className="group relative flex-1 aspect-[16/8.5] sm:aspect-[16/7.5] rounded-lg overflow-hidden border border-[var(--ln)] bg-black cursor-pointer shadow-2xl transition-all duration-500 hover:border-[var(--ac)]/50"
           >
             {/* Ambient Background Video */}
             <video
@@ -160,7 +171,7 @@ export default function AboutStudioReel() {
               [ 001 // REEL ]
             </div>
             <div className="absolute bottom-4 right-4 font-mono text-[10px] text-white/40 tracking-widest">
-              ONYT 2026 // 4K 60FPS
+              onyt 2026 // 4K 60FPS
             </div>
           </div>
         </div>

@@ -9,11 +9,11 @@ const transition = {
 };
 
 const DISCIPLINES = [
-  { num: "01", name: "Website Development", y: 364 },
-  { num: "02", name: "Search Engine Optimization", y: 438.5 },
-  { num: "03", name: "Content & Copywriting", y: 514 },
-  { num: "04", name: "Performance Marketing", y: 587.5 },
-  { num: "05", name: "Custom Technology", y: 663 },
+  { num: "01", capability: "Digital Marketing", outcome: "Greater Visibility", y: 364 },
+  { num: "02", capability: "Branding", outcome: "Stronger Brand Recognition", y: 438.5 },
+  { num: "03", capability: "Web & App Development", outcome: "Seamless Digital Experiences", y: 514 },
+  { num: "04", capability: "Scaling & CRO", outcome: "Higher Conversions", y: 587.5 },
+  { num: "05", capability: "Cyber Security", outcome: "Secure Digital Infrastructure", y: 663 },
 ];
 
 export const GoogleGeminiEffect = ({
@@ -36,11 +36,6 @@ export const GoogleGeminiEffect = ({
     >
       {/* ── SECTION HEADER: Centered in Viewport Height ── */}
       <div className="flex flex-col items-center justify-center relative z-20 px-6 max-w-4xl mx-auto text-center mb-4 sm:mb-6 shrink-0">
-        {/* Eyebrow */}
-        <div className="ey justify-center mb-2 text-center text-xs tracking-[0.2em]">
-          THE CONNECTED ECOSYSTEM
-        </div>
-
         {/* Heading */}
         <h2
           className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold pb-2 text-center tracking-[-0.035em] text-[var(--fg)] leading-[1.08]"
@@ -56,11 +51,11 @@ export const GoogleGeminiEffect = ({
 
         {/* Reduced Paragraph */}
         <p
-          className="text-sm sm:text-base text-[var(--mut)] max-w-lg mx-auto leading-relaxed font-medium"
+          className="text-sm sm:text-base text-[var(--mut)] max-w-xl mx-auto leading-relaxed font-medium"
           style={{ fontFamily: "var(--b)" }}
         >
           {description ||
-            "Five core capabilities synchronized into a single compounding revenue engine."}
+            "Five core capabilities. One connected strategy. Measurable business growth."}
         </p>
       </div>
 
@@ -151,7 +146,7 @@ export const GoogleGeminiEffect = ({
             opacity="0.25"
           />
 
-          {/* ── 5 POINTS ON LEFT SIDE (EDGE-ALIGNED) ── */}
+          {/* ── 5 POINTS ON LEFT SIDE (CAPABILITIES) ── */}
           {DISCIPLINES.map((item) => (
             <g key={`left-${item.num}`}>
               <circle cx="16" cy={item.y} r="5" fill="var(--ac)" />
@@ -168,13 +163,13 @@ export const GoogleGeminiEffect = ({
               >
                 {item.num}{" "}
                 <tspan fill="var(--fg)" fontWeight="700">
-                  {item.name}
+                  {item.capability}
                 </tspan>
               </text>
             </g>
           ))}
 
-          {/* ── 5 POINTS ON RIGHT SIDE (EDGE-ALIGNED) ── */}
+          {/* ── 5 POINTS ON RIGHT SIDE (OUTCOMES) ── */}
           {DISCIPLINES.map((item) => (
             <g key={`right-${item.num}`}>
               <circle cx="1424" cy={item.y} r="5" fill="var(--ac)" />
@@ -190,7 +185,7 @@ export const GoogleGeminiEffect = ({
                 fontWeight="700"
                 letterSpacing="0.06em"
               >
-                {item.name}{" "}
+                {item.outcome}{" "}
                 <tspan fill="var(--ac)" fontWeight="800">
                   {item.num}
                 </tspan>

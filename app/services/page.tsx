@@ -2,22 +2,25 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Nav from '@/components/Nav';
 import SolutionsHero from '@/components/services/SolutionsHero';
-import SolutionsRail from '@/components/services/SolutionsRail';
+// import SolutionsRail from '@/components/services/SolutionsRail';
+import ServicesShowcase from '@/components/services/ServicesShowcase';
 import ConnectedSolutions from '@/components/services/ConnectedSolutions';
 import ApproachTimeline from '@/components/services/ApproachTimeline';
 import WhyQuest from '@/components/services/WhyQuest';
 import CaseStudiesShowcase from '@/components/services/CaseStudiesShowcase';
 import FinalCTA from '@/components/services/FinalCTA';
 import Footer from '@/components/Footer';
-import CustomCursor from '@/components/services/CustomCursor';
+import Motion from '@/components/Motion';
 
 export const dynamic = 'force-dynamic';
 
 export default function ServicesPage() {
   return (
     <>
-      {/* Custom cursor — desktop only, disabled on reduced motion */}
-      <CustomCursor />
+      {/* Studio Overlays & Global ONYT Cursor */}
+      <div className="pb" id="pb"></div>
+      <div className="gr"></div>
+      <div className="cur"></div>
 
       {/* Navigation */}
       <Nav />
@@ -26,8 +29,9 @@ export default function ServicesPage() {
         {/* 00 — Hero */}
         <SolutionsHero />
 
-        {/* 01 — Services horizontal rail */}
-        <SolutionsRail />
+        {/* 01 — Services horizontal rail (Hidden) */}
+        {/* <SolutionsRail /> */}
+        <ServicesShowcase />
 
         {/* 02 — Connected ecosystem */}
         <ConnectedSolutions />
@@ -35,7 +39,7 @@ export default function ServicesPage() {
         {/* 03 — Our approach */}
         <ApproachTimeline />
 
-        {/* 04 — Why ONYT */}
+        {/* 04 — Why onyt */}
         <WhyQuest />
 
         {/* 05 — Case studies */}
@@ -46,6 +50,7 @@ export default function ServicesPage() {
       </main>
 
       <Footer />
+      <Motion />
     </>
   );
 }

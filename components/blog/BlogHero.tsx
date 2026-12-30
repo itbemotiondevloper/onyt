@@ -1,11 +1,8 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
+import React, { useState } from 'react';
 import Link from 'next/link';
-import { Search, ArrowUpRight, Bookmark } from 'lucide-react';
-import { postsService } from '../../services/posts.service';
-import { categoriesService } from '../../services/categories.service';
+import { ArrowDownRight, ArrowUpRight, Search } from 'lucide-react';
 
 interface BlogHeroProps {
   selectedCategory?: string;
@@ -14,182 +11,121 @@ interface BlogHeroProps {
   onSearchChange?: (query: string) => void;
 }
 
-const formatDate = (dateString: any) => {
-  if (!dateString) return 'July 15, 2026';
-  const dateObj = typeof dateString.toDate === 'function' ? dateString.toDate() : new Date(dateString);
-  return dateObj.toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  });
-};
+const STUDIO_PROOF = [
+  { value: '₹1,500Cr+', label: 'Client Revenue' },
+  { value: '300+', label: 'Brand Launches' },
+  { value: '22x', label: 'Peak ROAS' },
+  { value: '9+', label: 'Global Markets' },
+];
+
+const CASE_STUDY_CATEGORIES = [
+  'All Case Studies',
+  'Performance Marketing',
+  'Brand Marketing',
+  'Social Media & Content',
+  'Website & CRO',
+];
 
 export default function BlogHero({
-  selectedCategory = 'All Blogs',
+  selectedCategory = 'All Case Studies',
   onSelectCategory,
   searchQuery = '',
   onSearchChange,
 }: BlogHeroProps) {
-  const [internalCategory, setInternalCategory] = useState('All Blogs');
-  const [featuredPost, setFeaturedPost] = useState<any>({
-    title: 'How Restaurants, Bars, and Breweries Can Slash Wastage and Unlock Growth Margins',
-    excerpt: 'Practical systems for cutting operational leakage, automating inventory telemetry, and protecting unit economics.',
-    slug: 'how-restaurants-bars-and-breweries-can-slash-wastage',
-    createdAt: '2026-07-15',
-    featuredImage: '/How Restaurants, Bars.jpg',
-    category: 'Strategy',
-  });
-
+  const [internalCategory, setInternalCategory] = useState('All Case Studies');
   const activeCategory = onSelectCategory ? selectedCategory : internalCategory;
+  const categories = CASE_STUDY_CATEGORIES;
 
-  useEffect(() => {
-    let isMounted = true;
-    async function loadFeatured() {
-      try {
-        const posts = await postsService.getPosts({ status: 'Published', isFeatured: true, limitCount: 1 });
-        if (isMounted && posts && posts.length > 0) {
-          setFeaturedPost(posts[0]);
-        }
-      } catch {}
-    }
-    loadFeatured();
-    return () => { isMounted = false; };
-  }, []);
-
-  const [categories, setCategories] = useState<string[]>([
-    'All Blogs',
-    'Strategy',
-    'Automation',
-    'Inventory',
-    'Restaurant Operations',
-    'Kitchen',
-  ]);
-
-  useEffect(() => {
-    let isMounted = true;
-    async function loadCategories() {
-      try {
-        const cats = await categoriesService.getCategories();
-        if (isMounted && cats && cats.length > 0) {
-          const names = Array.from(new Set(['All Blogs', ...cats.map((c: any) => c.name)]));
-          setCategories(names);
-        }
-      } catch {}
-    }
-    loadCategories();
-    return () => { isMounted = false; };
-  }, []);
-
-  const handleCategoryClick = (category: string) => {
-    if (onSelectCategory) onSelectCategory(category);
-    else setInternalCategory(category);
+  const handleCategoryClick = (cat: string) => {
+    if (onSelectCategory) onSelectCategory(cat);
+    else setInternalCategory(cat);
   };
 
-  const catName =
-    typeof featuredPost.category === 'object' && featuredPost.category
-      ? featuredPost.category.name
-      : featuredPost.category || featuredPost.categoryName || 'Strategy';
-
   return (
-    <section className="w-full border-b border-[var(--ln)] bg-[var(--bg)]">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 pb-12 sm:pb-16 space-y-12">
-        {/* 12-Col Hero Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center pt-6 lg:min-h-[68vh]">
-          {/* Left: Breadcrumb + H1 + Subcopy */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--mut)]">
-              <Link href="/" className="hover:text-[var(--fg)] transition-colors">HOME</Link>
-              <span className="text-[var(--ac)]">~&gt;</span>
-              <span className="text-[var(--fg)] font-semibold">BLOGS</span>
-            </div>
+    <section className="relative w-full min-h-[100svh] flex flex-col justify-between !px-6 sm:!px-10 lg:!px-16 !pt-28 sm:!pt-32 !pb-8 border-b border-[var(--ln)] overflow-hidden bg-[var(--bg)]">
+      {/* Subtle Ambient Radial Glow */}
+      <div
+        aria-hidden="true"
+        className="absolute top-1/4 right-[8%] w-[560px] h-[420px] bg-[var(--ac)]/[0.09] blur-[160px] rounded-full pointer-events-none"
+      />
 
-            <h1
-              className="text-4xl sm:text-6xl lg:text-[4.5vw] xl:text-[5rem] font-extrabold tracking-tight text-[var(--fg)] uppercase leading-[0.92]"
-              style={{ fontFamily: 'var(--d)' }}
-            >
-              <span>Ideas worth </span>
-              <span className="relative inline-block text-[var(--ac)] pb-2">
-                acting on.
-                <svg viewBox="0 0 260 14" fill="none" className="absolute left-0 bottom-0 w-full h-3" preserveAspectRatio="none">
-                  <path d="M 2 9 Q 65 2, 130 8 T 258 6" stroke="var(--ac)" strokeWidth="3" strokeLinecap="round" />
-                </svg>
-              </span>
-            </h1>
-
-            <p className="text-base sm:text-lg text-[var(--mut)] leading-relaxed max-w-lg" style={{ fontFamily: 'var(--b)' }}>
-              Practical notes on building brands and technology: performance systems, engineering, and the infrastructure behind them.
-            </p>
-
-            <div className="flex items-center gap-6 pt-2 font-mono text-[11px] uppercase tracking-widest text-[var(--mut)]">
-              <span>SCROLL |</span>
-              <span className="text-[var(--ac)]">LATEST FROM THE TEAM ~&gt;</span>
-            </div>
+      <div className="max-w-[1440px] w-full mx-auto relative z-10 flex-1 flex flex-col justify-between gap-10">
+        {/* Top Bar: Breadcrumb + Studio Tag */}
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--mut)]">
+            <Link href="/" className="hover:text-[var(--fg)] transition-colors">
+              HOME
+            </Link>
+            <span className="text-[var(--ac)]">~&gt;</span>
+            <span className="text-[var(--fg)] font-semibold">CASE STUDIES</span>
           </div>
 
-          {/* Right: Fanned Stacked Article Card Deck + Circular Read-Time Ring */}
-          <div className="lg:col-span-6 relative flex items-center justify-center py-6">
-            {/* Back Tilted Card */}
-            <div
-              aria-hidden="true"
-              className="hidden sm:block absolute w-[88%] max-w-[440px] h-[340px] rounded-3xl border border-[var(--ln)] bg-[var(--cd)]/60 -rotate-6 -translate-x-5 translate-y-4 pointer-events-none"
-            />
+          <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[var(--mut)]">
+            <span className="w-2 h-2 rounded-full bg-[var(--ac)] animate-pulse" />
+            <span>VERIFIED CLIENT OUTCOMES</span>
+          </div>
+        </div>
 
-            {/* Front Featured Stacked Card */}
-            <Link
-              href={`/blogs/${featuredPost.slug}`}
-              className="group relative z-10 w-full max-w-[450px] rounded-3xl border border-[var(--ln)] bg-[var(--cd)] hover:border-[var(--ac)] transition-all duration-300 shadow-2xl overflow-hidden"
-            >
-              {/* Bookmark Ribbon */}
-              <div className="absolute top-4 right-4 z-20 w-8 h-10 rounded-b-lg bg-[var(--ac)] text-white flex items-center justify-center shadow-lg">
-                <Bookmark className="w-4 h-4 fill-current" />
+        {/* Centerpiece: Oversized Headline + Subcopy + 2x2 Proof Grid */}
+        <div className="my-auto flex flex-col gap-10 lg:gap-12">
+          <h1
+            className="text-5xl sm:text-7xl lg:text-[6.2vw] xl:text-[6.8rem] font-extrabold tracking-[-0.04em] text-[var(--fg)] uppercase leading-[0.88]"
+            style={{ fontFamily: 'var(--d)' }}
+          >
+            Real brands.
+            <br />
+            Compound <span className="text-[var(--ac)]">outcomes.</span>
+          </h1>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+            <div className="lg:col-span-7 flex flex-col items-start gap-6">
+              <p
+                className="text-base sm:text-xl text-[var(--mut)] leading-relaxed max-w-xl"
+                style={{ fontFamily: 'var(--b)' }}
+              >
+                How we turn brand clarity, custom engineering, and performance marketing into
+                measurable category growth — documented without fluff.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4">
+                <a href="#case-study-list" className="btn">
+                  <span>Browse Case Studies</span>
+                  <ArrowDownRight className="w-4 h-4" />
+                </a>
+                <Link href="/contact" data-contact-popup="true" className="btn g">
+                  <span>Start a project</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
               </div>
+            </div>
 
-              <div className="relative h-52 w-full bg-[#120f0d] overflow-hidden border-b border-[var(--ln)]">
-                <Image
-                  src={featuredPost.featuredImage || '/How Restaurants, Bars.jpg'}
-                  alt={featuredPost.title}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 450px"
-                  className="object-contain p-2 group-hover:scale-[1.03] transition-transform duration-500"
-                />
-              </div>
-
-              <div className="p-6 space-y-3">
-                <div className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-widest text-[var(--ac)]">
-                  <span>{catName}</span>
-                  <span className="text-[var(--mut)]">·</span>
-                  <span className="text-[var(--mut)]">{formatDate(featuredPost.createdAt)}</span>
-                </div>
-
-                <h2
-                  className="text-lg sm:text-xl font-bold text-[var(--fg)] leading-snug line-clamp-2 group-hover:text-[var(--ac)] transition-colors"
-                  style={{ fontFamily: 'var(--d)' }}
+            {/* Right: Clean 2x2 Hairline Studio Proof Strip */}
+            <div className="lg:col-span-5 grid grid-cols-2 border border-[var(--ln)] rounded-2xl overflow-hidden bg-[var(--cd)]">
+              {STUDIO_PROOF.map((stat, idx) => (
+                <div
+                  key={stat.label}
+                  className={`p-5 sm:p-6 flex flex-col justify-between gap-2 ${
+                    idx % 2 === 0 ? 'border-r border-[var(--ln)]' : ''
+                  } ${idx < 2 ? 'border-b border-[var(--ln)]' : ''}`}
                 >
-                  {featuredPost.title}
-                </h2>
-
-                <div className="pt-2 flex items-center justify-between font-mono text-xs uppercase tracking-wider text-[var(--mut)] group-hover:text-[var(--ac)]">
-                  <span>Read article</span>
-                  <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <span
+                    className="text-2xl sm:text-3xl font-extrabold text-[var(--ac)] tracking-tight leading-none"
+                    style={{ fontFamily: 'var(--d)' }}
+                  >
+                    {stat.value}
+                  </span>
+                  <span className="font-mono text-[10.5px] uppercase tracking-wider text-[var(--mut)]">
+                    {stat.label}
+                  </span>
                 </div>
-              </div>
-            </Link>
-
-            {/* Floating Circular Reading-Time Ring */}
-            <div className="hidden sm:flex absolute -bottom-2 right-2 lg:right-4 z-20 w-24 h-24 rounded-full border border-[var(--ac)]/50 bg-[var(--bg)] shadow-xl flex-col items-center justify-center text-center">
-              <span className="font-display text-lg font-extrabold text-[var(--ac)] leading-none" style={{ fontFamily: 'var(--d)' }}>
-                6 MIN
-              </span>
-              <span className="font-mono text-[9px] uppercase tracking-widest text-[var(--mut)] mt-1">
-                READ
-              </span>
+              ))}
             </div>
           </div>
         </div>
 
-        {/* Category Filter Bar + Search */}
-        <div className="pt-6 border-t border-[var(--ln)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+        {/* Bottom Anchored Filter Bar + Search */}
+        <div className="pt-5 border-t border-[var(--ln)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center gap-2">
             {categories.map((cat) => {
               const isAct = activeCategory.toLowerCase() === cat.toLowerCase();
               return (
@@ -198,16 +134,13 @@ export default function BlogHero({
                   type="button"
                   onClick={() => handleCategoryClick(cat)}
                   aria-pressed={isAct}
-                  className={`relative px-3.5 py-2 font-mono text-xs uppercase tracking-wider transition-colors cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider border transition-colors cursor-pointer ${
                     isAct
-                      ? 'text-[var(--ac)] font-bold'
-                      : 'text-[var(--mut)] hover:text-[var(--fg)]'
+                      ? 'bg-[var(--ac)] text-white border-[var(--ac)] font-semibold'
+                      : 'bg-transparent text-[var(--mut)] border-[var(--ln)] hover:border-[var(--ac)]/60 hover:text-[var(--fg)]'
                   }`}
                 >
-                  <span>{cat}</span>
-                  {isAct && (
-                    <span className="absolute inset-x-2 bottom-0 h-0.5 bg-[var(--ac)] rounded-full" />
-                  )}
+                  {cat}
                 </button>
               );
             })}
@@ -220,8 +153,8 @@ export default function BlogHero({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Search articles..."
-                className="w-full pl-10 pr-4 py-2.5 rounded-full border border-[var(--ln)] bg-[var(--cd)] text-sm text-[var(--fg)] placeholder:text-[var(--mut)] focus:outline-none focus:border-[var(--ac)] transition-colors"
+                placeholder="Search case studies..."
+                className="w-full pl-10 pr-4 py-2 rounded-full border border-[var(--ln)] bg-[var(--cd)] text-sm text-[var(--fg)] placeholder:text-[var(--mut)] focus:outline-none focus:border-[var(--ac)] transition-colors"
               />
             </div>
           )}

@@ -45,9 +45,9 @@ export default function IndustryGrid() {
         </div>
 
         {/* Interactive Split Showcase */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-stretch">
-          {/* Left Column: Instant Hover / Click Vertical List */}
-          <div className="lg:col-span-6 flex flex-col justify-between divide-y divide-[var(--ln)] border-y border-[var(--ln)]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left Column: Open-Air 2-Column Editorial Index (No Boxy Table) */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8">
             {items.map((item, idx) => {
               const isActive = activeIdx === idx;
               return (
@@ -56,66 +56,51 @@ export default function IndustryGrid() {
                   href={`/industries/${item.slug}`}
                   onMouseEnter={() => setActiveIdx(idx)}
                   onFocus={() => setActiveIdx(idx)}
-                  className={`group flex items-center justify-between gap-4 py-3.5 sm:py-4 px-3 sm:px-4 transition-all duration-200 ${
-                    isActive
-                      ? 'bg-white/[0.04]'
-                      : 'hover:bg-white/[0.02]'
-                  }`}
+                  className="group relative flex items-center justify-between gap-3 py-3 border-b border-[var(--ln)] transition-all duration-200"
                 >
-                  <div className="flex items-center gap-4 min-w-0">
+                  {/* Active bottom accent line */}
+                  <span
+                    aria-hidden="true"
+                    className={`absolute left-0 bottom-[-1px] h-[2px] bg-[var(--ac)] transition-all duration-300 ${
+                      isActive ? 'w-full' : 'w-0 group-hover:w-1/3'
+                    }`}
+                  />
+
+                  <div className="flex items-center gap-3.5 min-w-0">
                     <span
-                      className={`font-mono text-xs font-semibold transition-colors ${
+                      className={`font-mono text-[11px] font-semibold transition-colors shrink-0 ${
                         isActive ? 'text-[var(--ac)]' : 'text-[var(--mut)]'
                       }`}
                     >
                       {item.number}
                     </span>
 
-                    <div className="min-w-0">
-                      <h3
-                        className={`text-lg sm:text-xl lg:text-2xl font-bold tracking-tight truncate transition-colors ${
-                          isActive ? 'text-[var(--fg)]' : 'text-[var(--fg)]/70 group-hover:text-[var(--fg)]'
-                        }`}
-                        style={{ fontFamily: 'var(--d)' }}
-                      >
-                        {item.title}
-                      </h3>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-3 shrink-0">
-                    <div className="hidden sm:flex items-center gap-1.5">
-                      {(item.tags || []).slice(0, 2).map((tag) => (
-                        <span
-                          key={tag}
-                          className={`px-2.5 py-0.5 rounded-full text-[10.5px] font-medium border transition-colors ${
-                            isActive
-                              ? 'border-[var(--ac)]/40 text-[var(--ac)] bg-[var(--ac)]/10'
-                              : 'border-[var(--ln)] text-[var(--mut)]'
-                          }`}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-
-                    <span
-                      className={`w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-200 ${
+                    <h3
+                      className={`text-base sm:text-[17px] font-bold tracking-tight truncate transition-all duration-200 ${
                         isActive
-                          ? 'border-[var(--ac)] bg-[var(--ac)] text-white translate-x-0.5'
-                          : 'border-[var(--ln)] text-[var(--mut)] group-hover:border-[var(--fg)]/40'
+                          ? 'text-[var(--fg)] translate-x-1'
+                          : 'text-[var(--mut)] group-hover:text-[var(--fg)]'
                       }`}
+                      style={{ fontFamily: 'var(--d)' }}
                     >
-                      <ArrowUpRight className="w-4 h-4" />
-                    </span>
+                      {item.title}
+                    </h3>
                   </div>
+
+                  <ArrowUpRight
+                    className={`w-4 h-4 shrink-0 transition-all duration-200 ${
+                      isActive
+                        ? 'text-[var(--ac)] translate-x-0.5 -translate-y-0.5 opacity-100'
+                        : 'text-[var(--mut)] opacity-0 group-hover:opacity-70'
+                    }`}
+                  />
                 </Link>
               );
             })}
           </div>
 
           {/* Right Column: Cinematic Active Vertical Spotlight Card */}
-          <div className="lg:col-span-6 flex">
+          <div className="lg:col-span-5 flex">
             <Link
               href={`/industries/${activeItem.slug}`}
               className="group relative w-full min-h-[340px] sm:min-h-[400px] lg:min-h-[440px] rounded-3xl overflow-hidden border border-[var(--ln)] bg-[#0c0a09] shadow-2xl flex flex-col justify-end p-6 sm:p-8 transition-all duration-300 hover:border-[var(--ac)]/60"

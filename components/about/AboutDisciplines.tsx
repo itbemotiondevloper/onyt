@@ -295,7 +295,7 @@ export default function AboutDisciplines() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full bg-[#070605] border-b border-white/[0.08] overflow-hidden"
+      className="relative w-full bg-[var(--bg)] border-b border-[var(--ln)] overflow-hidden"
       aria-label="Section 04: Our Disciplines — Three Disciplines, One Momentum"
     >
       {/* Viewport Stage: Pinned on Desktop (100svh), Fluid on Mobile */}
@@ -311,23 +311,31 @@ export default function AboutDisciplines() {
             {/* Dominant Display Heading (Scaled Up) */}
             <h2
               ref={headingRef}
-              className="font-display font-bold text-5xl sm:text-6xl xl:text-[4.6rem] 2xl:text-[5.2rem] text-[#F2EDE6] uppercase leading-[0.93] tracking-[-0.035em] mb-6"
+              className="font-display font-bold text-5xl sm:text-6xl xl:text-[4.6rem] 2xl:text-[5.2rem] text-[var(--fg)] uppercase leading-[0.93] tracking-[-0.035em] mb-6"
             >
-              THREE
+              FOUR
               <br />
-              DISCIPLINES.
+              STRENGTHS.
               <br />
-              <span className="text-[#FF4D00] italic">ONE MOMENTUM.</span>
+              <span className="text-[#FF4D00] italic">ONE SHARP TEAM.</span>
             </h2>
 
             {/* Supporting Copy (Scaled Up) */}
             <p
               ref={supportRef}
-              className="font-body text-[15px] sm:text-base text-white/70 leading-relaxed max-w-[420px] mb-8 sm:mb-10"
+              className="font-body text-[15px] sm:text-base text-[var(--mut)] leading-relaxed max-w-[420px] mb-5"
             >
-              Performance, brand and engineering aren&apos;t separate services for us — they&apos;re connected
-              disciplines that move business forward together.
+              Branding, digital marketing, websites and apps, and scaling: everything your brand needs to stand out and sell.
             </p>
+
+            <div className="mb-8">
+              <Link
+                href="/services"
+                className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--ac)] hover:text-[var(--fg)] transition-colors"
+              >
+                <span>Know More →</span>
+              </Link>
+            </div>
 
             {/* Interactive Numbered Selector (Scaled Up) */}
             <div
@@ -357,14 +365,14 @@ export default function AboutDisciplines() {
                           <div className="w-2 h-2 rounded-full bg-[#FF4D00]" />
                         </div>
                       ) : (
-                        <div className="w-5 h-5 rounded-full border border-white/30 group-hover:border-white/60 transition-colors" />
+                        <div className="w-5 h-5 rounded-full border border-[var(--ln)] group-hover:border-[var(--fg)]/60 transition-colors" />
                       )}
                     </div>
 
                     {/* Number */}
                     <span
                       className={`font-mono text-sm tracking-widest transition-colors ${
-                        isActive ? 'text-[#FF4D00] font-semibold' : 'text-white/40 group-hover:text-white/70'
+                        isActive ? 'text-[var(--ac)] font-semibold' : 'text-[var(--mut)] group-hover:text-[var(--fg)]'
                       }`}
                     >
                       {item.num}
@@ -373,7 +381,7 @@ export default function AboutDisciplines() {
                     {/* Discipline Name */}
                     <span
                       className={`font-mono text-[13px] sm:text-[13.5px] tracking-wider uppercase transition-colors ${
-                        isActive ? 'text-[#F2EDE6] font-semibold' : 'text-white/50 group-hover:text-white/85'
+                        isActive ? 'text-[var(--fg)] font-semibold' : 'text-[var(--mut)] group-hover:text-[var(--fg)]'
                       }`}
                     >
                       {item.title}
@@ -454,7 +462,7 @@ export default function AboutDisciplines() {
                   cy="250"
                   r="210"
                   fill="none"
-                  stroke="rgba(255,255,255,0.12)"
+                  stroke="var(--ln)"
                   strokeWidth="1"
                 />
 
@@ -475,14 +483,14 @@ export default function AboutDisciplines() {
                             ? 'url(#activeSectorGrad)'
                             : isHovered
                             ? 'rgba(255,77,0,0.08)'
-                            : 'rgba(16,13,11,0.5)'
+                            : 'var(--cd)'
                         }
                         stroke={
                           isActive
-                            ? '#FF4D00'
+                            ? 'var(--ac)'
                             : isHovered
                             ? 'rgba(255,77,0,0.5)'
-                            : 'rgba(255,255,255,0.1)'
+                            : 'var(--ln)'
                         }
                         strokeWidth={isActive ? 1.5 : 1}
                         filter={isActive ? 'url(#sectorGlow)' : undefined}
@@ -505,7 +513,7 @@ export default function AboutDisciplines() {
                         <tspan
                           x={textCoord.x}
                           dy="-13"
-                          fill={isActive ? '#FF8540' : 'rgba(255,255,255,0.45)'}
+                          fill={isActive ? '#fff' : 'var(--mut)'}
                           className="font-mono text-[12px] sm:text-[13px] tracking-widest font-semibold"
                         >
                           {item.num}
@@ -515,7 +523,7 @@ export default function AboutDisciplines() {
                         <tspan
                           x={textCoord.x}
                           dy="18"
-                          fill={isActive ? '#F2EDE6' : 'rgba(255,255,255,0.85)'}
+                          fill={isActive ? '#fff' : 'var(--fg)'}
                           className="font-display font-bold uppercase italic text-[14px] sm:text-[15.5px] tracking-tight"
                         >
                           {item.line1}
@@ -525,7 +533,7 @@ export default function AboutDisciplines() {
                         <tspan
                           x={textCoord.x}
                           dy="17"
-                          fill={isActive ? '#F2EDE6' : 'rgba(255,255,255,0.85)'}
+                          fill={isActive ? '#fff' : 'var(--fg)'}
                           className="font-display font-bold uppercase italic text-[14px] sm:text-[15.5px] tracking-tight"
                         >
                           {item.line2}
@@ -546,7 +554,7 @@ export default function AboutDisciplines() {
                       y1={ptIn.y}
                       x2={ptOut.x}
                       y2={ptOut.y}
-                      stroke="rgba(255,255,255,0.14)"
+                      stroke="var(--ln)"
                       strokeWidth="1"
                     />
                   );
@@ -586,7 +594,7 @@ export default function AboutDisciplines() {
                   </g>
                 </g>
 
-                {/* 5. Central Hub with Straight ONYT Logo */}
+                {/* 5. Central Hub with Straight onyt Logo */}
                 <g className="pointer-events-none">
                   {/* Hub Background Disc */}
                   <circle
@@ -594,7 +602,7 @@ export default function AboutDisciplines() {
                     cy="250"
                     r="40"
                     fill="url(#hubRadial)"
-                    stroke="rgba(255,255,255,0.18)"
+                    stroke="var(--ln)"
                     strokeWidth="1.2"
                   />
 
@@ -608,7 +616,7 @@ export default function AboutDisciplines() {
                     strokeWidth="1"
                   />
 
-                  {/* Straight Centered ONYT Favicon Mark */}
+                  {/* Straight Centered onyt Favicon Mark */}
                   <image
                     href="/ONYT-06.png"
                     x="230"
@@ -637,18 +645,18 @@ export default function AboutDisciplines() {
               <span className="font-mono text-base sm:text-lg text-[#FF4D00] font-semibold tracking-widest">
                 {activeData.num}
               </span>
-              <span className="w-10 sm:w-14 h-[1px] bg-white/25" aria-hidden="true" />
+              <span className="w-10 sm:w-14 h-[1px] bg-[var(--ln)]" aria-hidden="true" />
             </div>
 
             {/* Active Discipline Title (Scaled Up) */}
-            <h3 className="font-display font-bold text-3xl sm:text-4xl xl:text-[2.7rem] 2xl:text-[3.1rem] text-[#F2EDE6] uppercase tracking-tight leading-[1.04] mb-5">
+            <h3 className="font-display font-bold text-3xl sm:text-4xl xl:text-[2.7rem] 2xl:text-[3.1rem] text-[var(--fg)] uppercase tracking-tight leading-[1.04] mb-5">
               {activeData.line1}
               <br />
               {activeData.line2}
             </h3>
 
             {/* Active Discipline Description (Scaled Up) */}
-            <p className="font-body text-[15px] sm:text-base text-white/75 leading-relaxed max-w-[320px] sm:max-w-[380px] mb-8 sm:mb-10">
+            <p className="font-body text-[15px] sm:text-base text-[var(--mut)] leading-relaxed max-w-[320px] sm:max-w-[380px] mb-8 sm:mb-10">
               {activeData.desc}
             </p>
 
@@ -656,7 +664,7 @@ export default function AboutDisciplines() {
             <div>
               <Link
                 href={activeData.link}
-                className="group inline-flex items-center gap-2.5 font-mono text-xs sm:text-[13px] tracking-[0.22em] text-[#F2EDE6] uppercase pb-1.5 border-b border-white/35 hover:border-[#FF4D00] hover:text-[#FF4D00] transition-colors"
+                className="group inline-flex items-center gap-2.5 font-mono text-xs sm:text-[13px] tracking-[0.22em] text-[var(--fg)] uppercase pb-1.5 border-b border-[var(--ln)] hover:border-[var(--ac)] hover:text-[var(--ac)] transition-colors"
               >
                 <span>EXPLORE</span>
                 <span className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">

@@ -3,8 +3,8 @@ import { generateSeoMetadata } from "@/lib/seo";
 
 export async function generateMetadata() {
   return await generateSeoMetadata('Page', 'blog', {
-    title: 'Blog & Insights | ONYT',
-    description: 'Read the latest stories, strategy insights, and technology guides.',
+    title: 'Case Studies | onyt',
+    description: 'Explore client case studies, growth outcomes, and engineering breakdowns.',
   });
 }
 

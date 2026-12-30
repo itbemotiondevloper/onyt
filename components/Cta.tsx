@@ -7,12 +7,12 @@ export default function Cta() {
       <div className="ctx-wrap">
         <div className="cx">
           <div className="rv">
-            <h2>Have a brand or product to grow? Let’s talk.</h2>
+            <h2>Have a brand or product to grow? <span style={{ color: 'var(--ac)' }}>Let’s talk.</span></h2>
             <div className="av">
               <i></i>Now booking projects for Q1 2027
             </div>
           </div>
-          <a className="spin rv" href="mailto:hello@onyt.com" aria-label="Email ONYT">
+          <a className="spin rv" href="mailto:hello@onyt.in" aria-label="Email onyt">
             <svg viewBox="0 0 200 200">
               <defs>
                 <path id="cp" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
@@ -28,9 +28,9 @@ export default function Cta() {
         </div>
 
         <div className="cr rv">
-          <a className="cl2" href="mailto:hello@onyt.com">
+          <a className="cl2" href="mailto:hello@onyt.in">
             <small>Start a project</small>
-            <b style={{ fontFamily: 'var(--d)' }}>hello@onyt.com</b>
+            <b style={{ fontFamily: 'var(--d)' }}>hello@onyt.in</b>
             <i>↗</i>
           </a>
           <a className="cl2" href="tel:+910000000000">

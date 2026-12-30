@@ -77,8 +77,8 @@ export default function AboutHero() {
   return (
     <header
       ref={sectionRef}
-      className="relative w-full h-[100svh] min-h-[640px] max-h-[1080px] overflow-hidden bg-[#070605] border-b border-white/[0.08]"
-      aria-label="About ONYT Hero"
+      className="relative w-full h-[100svh] min-h-[640px] max-h-[1080px] overflow-hidden bg-[var(--bg)] border-b border-[var(--ln)]"
+      aria-label="About onyt Hero"
     >
       {/* =========================================================================
           DESKTOP CANVAS (lg: 1024px+): Exact 1:1 Pixel Match to Approved Reference
@@ -86,18 +86,19 @@ export default function AboutHero() {
       <div className="hidden lg:block relative w-full h-full select-none">
         {/* Main Left Headline (Alabaster + Kinetic Flame Italic) */}
         <div className="absolute left-[5.2%] top-[20%] z-30 max-w-[48vw]">
-          <h1 className="font-display font-bold text-[#F2EDE6] text-4xl sm:text-6xl md:text-7xl lg:text-[4.8vw] xl:text-[5.2vw] 2xl:text-[5.6rem] uppercase leading-[0.92] tracking-[-0.035em] mb-1 sm:mb-2">
-            <span className="block">WE DON’T JUST</span>
-            <span className="block">MAKE THINGS</span>
-            <span className="block">LOOK GOOD.</span>
+          <h1 className="font-display font-bold text-[var(--fg)] text-4xl sm:text-6xl md:text-7xl lg:text-[4.8vw] xl:text-[5.2vw] 2xl:text-[5.6rem] uppercase leading-[0.92] tracking-[-0.035em] mb-1 sm:mb-2">
+            <span className="block">SIX YEARS IN.</span>
+            <span className="block">SHARPER THAN</span>
           </h1>
 
-          <div className="font-display font-bold text-[#FF4D00] text-4xl sm:text-6xl md:text-7xl lg:text-[4.8vw] xl:text-[5.2vw] 2xl:text-[5.6rem] uppercase leading-[0.92] tracking-[-0.035em]">
-            <span className="block">WE MAKE</span>
+          <div className="font-display font-bold text-[var(--ac)] text-4xl sm:text-6xl md:text-7xl lg:text-[4.8vw] xl:text-[5.2vw] 2xl:text-[5.6rem] uppercase leading-[0.92] tracking-[-0.035em]">
             <span className="block italic hover:translate-x-1.5 transition-transform duration-300 cursor-default">
-              THEM MATTER.
+              EVER.
             </span>
           </div>
+          <p className="font-body text-sm sm:text-base text-[var(--mut)] leading-relaxed max-w-md mt-6">
+            onyt is a creative and digital agency that builds brands, gets them noticed and helps them grow. We bring strategy, design, marketing and technology together, so every part of your brand works in the same direction.
+          </p>
         </div>
 
         
@@ -110,10 +111,11 @@ export default function AboutHero() {
         {/* 5. Lower-Right Category Labels: Divider + Stacked Labels */}
         <div className="absolute right-[8.5%] bottom-[12.5%] z-30 flex flex-col items-start text-left">
           <span className="w-6 h-[1.5px] bg-white/40 mb-3" aria-hidden="true" />
-          <div className="font-mono text-[10px] uppercase tracking-widest text-white/50 leading-relaxed flex flex-col gap-0.5">
-            <span>PERFORMANCE</span>
-            <span>BRAND</span>
-            <span>ENGINEERING</span>
+          <div className="font-mono text-[10px] uppercase tracking-widest text-[var(--mut)] leading-relaxed flex flex-col gap-0.5">
+            <span>BRANDING</span>
+            <span>DIGITAL MARKETING</span>
+            <span>WEBSITES &amp; APPS</span>
+            <span>SCALING</span>
           </div>
         </div>
 
@@ -121,7 +123,7 @@ export default function AboutHero() {
         {/* Panel B: Shadowed Studio (Plant Silhouette) */}
         <div
           ref={panelBRef}
-          className="absolute shadow-2xl border border-white/10 bg-[#0c0a09] overflow-hidden"
+          className="absolute shadow-2xl border border-[var(--ln)] bg-[var(--cd)] overflow-hidden"
           style={{
             left: '49.94%',
             top: '36.03%',
@@ -143,7 +145,7 @@ export default function AboutHero() {
         {/* Panel A: Architectural Light (Concrete Column with Diagonal Sun) */}
         <div
           ref={panelARef}
-          className="absolute shadow-2xl border border-white/10 bg-[#0c0a09] overflow-hidden"
+          className="absolute shadow-2xl border border-[var(--ln)] bg-[var(--cd)] overflow-hidden"
           style={{
             left: '57.72%',
             top: '16.05%',
@@ -165,7 +167,7 @@ export default function AboutHero() {
         {/* Panel D: Studio Workspace (Monitors & Sunlight on Desk) */}
         <div
           ref={panelDRef}
-          className="absolute shadow-2xl border border-white/10 bg-[#0c0a09] overflow-hidden"
+          className="absolute shadow-2xl border border-[var(--ln)] bg-[var(--cd)] overflow-hidden"
           style={{
             left: '33.79%',
             top: '78.64%',
@@ -187,7 +189,7 @@ export default function AboutHero() {
         {/* Panel C: Human Movement (Motion Silhouette Behind Ribbed Glass - FOREGROUND) */}
         <div
           ref={panelCRef}
-          className="absolute shadow-[0_25px_60px_rgba(0,0,0,0.9)] border border-white/15 bg-[#0c0a09] overflow-hidden"
+          className="absolute shadow-[0_25px_60px_rgba(0,0,0,0.28)] border border-[var(--ln)] bg-[var(--cd)] overflow-hidden"
           style={{
             left: '64.71%',
             top: '45.27%',
@@ -213,25 +215,21 @@ export default function AboutHero() {
       <div className="block lg:hidden w-full h-full overflow-y-auto px-6 py-20 flex flex-col justify-between">
         {/* Headline */}
         <div className="mb-8">
-          <h1 className="font-display font-bold text-[#F2EDE6] text-3xl sm:text-5xl uppercase leading-[0.95] tracking-tight mb-2">
-            <span>WE DON’T JUST</span>
+          <h1 className="font-display font-bold text-[var(--fg)] text-3xl sm:text-5xl uppercase leading-[0.95] tracking-tight mb-2">
+            <span>SIX YEARS IN.</span>
             <br />
-            <span>MAKE THINGS</span>
-            <br />
-            <span>LOOK GOOD.</span>
+            <span>SHARPER THAN</span>
           </h1>
 
-          <div className="font-display font-bold text-[#FF4D00] text-3xl sm:text-5xl uppercase leading-[0.95] tracking-tight">
-            <span>WE MAKE</span>
-            <br />
-            <span className="italic">THEM MATTER.</span>
+          <div className="font-display font-bold text-[var(--ac)] text-3xl sm:text-5xl uppercase leading-[0.95] tracking-tight">
+            <span className="italic">EVER.</span>
           </div>
         </div>
 
         {/* 4-Panel Collage Adaptive Layout */}
         <div className="relative w-full aspect-[16/10] my-4 rounded overflow-hidden">
           <div className="grid grid-cols-12 gap-2 h-full">
-            <div className="col-span-4 relative h-full rounded border border-white/10 overflow-hidden">
+            <div className="col-span-4 relative h-full rounded border border-[var(--ln)] overflow-hidden">
               <Image
                 src="/onyt_about_hero_reference_assets/01_architectural_light_panel.png"
                 alt="Architectural light"
@@ -239,7 +237,7 @@ export default function AboutHero() {
                 className="object-cover"
               />
             </div>
-            <div className="col-span-5 relative h-full rounded border border-white/15 overflow-hidden z-10 shadow-xl">
+            <div className="col-span-5 relative h-full rounded border border-[var(--ln)] overflow-hidden z-10 shadow-xl">
               <Image
                 src="/onyt_about_hero_reference_assets/03_motion_silhouette_panel.png"
                 alt="Motion silhouette"
@@ -248,7 +246,7 @@ export default function AboutHero() {
               />
             </div>
             <div className="col-span-3 flex flex-col gap-2 h-full">
-              <div className="relative flex-1 rounded border border-white/10 overflow-hidden">
+              <div className="relative flex-1 rounded border border-[var(--ln)] overflow-hidden">
                 <Image
                   src="/onyt_about_hero_reference_assets/02_shadowed_studio_panel.png"
                   alt="Studio atmosphere"
@@ -256,7 +254,7 @@ export default function AboutHero() {
                   className="object-cover"
                 />
               </div>
-              <div className="relative flex-1 rounded border border-white/10 overflow-hidden">
+              <div className="relative flex-1 rounded border border-[var(--ln)] overflow-hidden">
                 <Image
                   src="/onyt_about_hero_reference_assets/04_studio_workspace_panel.png"
                   alt="Creative studio workstation"
@@ -269,8 +267,10 @@ export default function AboutHero() {
         </div>
 
         {/* Supporting Copy */}
-        <div className="mt-6 pt-4 border-t border-white/10">
-
+        <div className="mt-6 pt-4 border-t border-[var(--ln)] space-y-3">
+          <p className="font-body text-sm text-[var(--mut)] leading-relaxed">
+            onyt is a creative and digital agency that builds brands, gets them noticed and helps them grow. We bring strategy, design, marketing and technology together, so every part of your brand works in the same direction.
+          </p>
           <div className="w-8 h-[2px] bg-[#FF4D00]" />
         </div>
       </div>

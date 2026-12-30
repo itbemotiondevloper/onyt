@@ -13,10 +13,6 @@ export default function IndustryStats() {
       style={{ background: 'var(--bg)' }}
     >
       <div className="max-w-[1440px] mx-auto">
-        
-        {/* Eyebrow */}
-        <div className="ey rv">Industries in numbers</div>
-
         {/* 4-COLUMN BALANCED METRICS GRID */}
         <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--ln)] border-y border-[var(--ln)] py-10 sm:py-14 rv">
           {stats.items.map((item, idx) => {

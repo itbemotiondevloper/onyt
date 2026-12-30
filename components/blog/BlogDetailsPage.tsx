@@ -4,6 +4,7 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import Motion from '@/components/Motion';
 import { postsService } from '@/services/posts.service';
+import { ARTICLES_DATA } from '@/data/blogData';
 import { notFound } from 'next/navigation';
 
 interface BlogDetailsPageSharedProps {
@@ -11,13 +12,42 @@ interface BlogDetailsPageSharedProps {
 }
 
 export async function BlogDetailsPageShared({ slug }: BlogDetailsPageSharedProps) {
-  const post = await postsService.getPublishedPostBySlug(slug);
-  if (!post) {
-    notFound();
-  }
+  const localArticle = ARTICLES_DATA[slug];
 
-  // Sanitize: convert all Firestore Timestamps / non-plain values to plain JSON
-  const plainPost = JSON.parse(JSON.stringify(post));
+  let plainPost: any = null;
+  if (localArticle) {
+    const htmlContent = [
+      `<p>${localArticle.introText}</p>`,
+      ...localArticle.sections.map((sec) => {
+        const paras = sec.paragraphs.map((p) => `<p>${p}</p>`).join('');
+        const bullets = sec.bulletPoints?.length
+          ? `<ul>${sec.bulletPoints.map((b) => `<li>${b}</li>`).join('')}</ul>`
+          : '';
+        return `<h2 id="${sec.id}">${sec.heading}</h2>${paras}${bullets}`;
+      }),
+    ].join('');
+
+    plainPost = {
+      _id: localArticle.slug,
+      id: localArticle.slug,
+      slug: localArticle.slug,
+      title: localArticle.title,
+      excerpt: localArticle.secondaryIntro || '',
+      featuredImage: localArticle.image,
+      category: localArticle.category,
+      categoryName: localArticle.category,
+      author: localArticle.author,
+      createdAt: localArticle.date,
+      content: htmlContent,
+      tags: [],
+    };
+  } else {
+    const post = await postsService.getPublishedPostBySlug(slug);
+    if (!post) {
+      notFound();
+    }
+    plainPost = JSON.parse(JSON.stringify(post));
+  }
 
   return (
     <>

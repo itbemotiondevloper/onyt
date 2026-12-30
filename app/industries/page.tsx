@@ -58,7 +58,7 @@ export default function IndustriesPage() {
       {/* Global studio footer */}
       <Footer />
 
-      {/* ONYT Homepage Motion Engine */}
+      {/* onyt Homepage Motion Engine */}
       <Motion />
     </>
   );

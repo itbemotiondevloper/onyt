@@ -6,7 +6,10 @@ export default function Process() {
         <div className="pcw">
           <div className="pl2">
             <div className="rv">
-              <h2>From Strategy to Sustainable Growth.</h2>
+              <h2>From Strategy to <span style={{ color: 'var(--ac)' }}>Sustainable Growth.</span></h2>
+              <p style={{ color: 'var(--mut)', fontSize: '15px', maxWidth: '380px', marginTop: '14px', lineHeight: 1.55 }}>
+                A clear, repeatable system turning strategy, brand craft, and performance into compounding revenue.
+              </p>
             </div>
             <div className="ring2 rv">
               <svg viewBox="0 0 120 120">

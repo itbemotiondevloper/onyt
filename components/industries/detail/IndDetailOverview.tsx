@@ -57,11 +57,8 @@ export default function IndDetailOverview({ data }: { data: IndustryDetailData }
               style={{ fontFamily: 'var(--d)' }}
             >
               {data.challengesTitle.split(' ').slice(0, -1).join(' ')}{' '}
-              <span className="relative inline-block text-[#FF4D00] pb-2">
+              <span className="text-[#FF4D00]">
                 {data.challengesTitle.split(' ').slice(-1)[0]}
-                <svg viewBox="0 0 180 12" fill="none" className="absolute left-0 bottom-0 w-full h-2.5" preserveAspectRatio="none">
-                  <path d="M 2 8 Q 45 2, 90 7 T 178 5" stroke="#FF4D00" strokeWidth="2.5" strokeLinecap="round" />
-                </svg>
               </span>
             </h2>
             <p className="font-body text-base text-white/60 mt-3" style={{ fontFamily: 'var(--b)' }}>
@@ -132,7 +129,7 @@ export default function IndDetailOverview({ data }: { data: IndustryDetailData }
                     </p>
 
                     <span className="font-mono text-[11px] uppercase tracking-wider text-[#FF4D00]">
-                      ONYT SYSTEM OUTCOME ✓
+                      onyt SYSTEM OUTCOME ✓
                     </span>
                   </div>
                 </div>

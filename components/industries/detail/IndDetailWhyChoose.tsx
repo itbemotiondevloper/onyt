@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { IndustryDetailData } from './industryDetailData';
+import { AccentHeading } from '@/components/AccentHeading';
 
 function ToolkitDiagram({ index }: { index: number }) {
   if (index === 0) {
@@ -72,7 +73,7 @@ export default function IndDetailWhyChoose({ data }: { data: IndustryDetailData 
             className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#F2EDE6] uppercase leading-[0.95]"
             style={{ fontFamily: 'var(--d)' }}
           >
-            {data.toolkitTitle}
+            <AccentHeading text={data.toolkitTitle} />
           </h2>
           <p className="font-body text-sm sm:text-base text-white/60 max-w-md" style={{ fontFamily: 'var(--b)' }}>
             ~&gt; {data.toolkitSubtitle}

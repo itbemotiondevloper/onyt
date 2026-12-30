@@ -11,6 +11,7 @@ import AboutStory from '@/components/about/AboutStory';
 import AboutDisciplines from '@/components/about/AboutDisciplines';
 import AboutPrinciples from '@/components/about/AboutPrinciples';
 // import AboutPeople from '@/components/about/AboutPeople';
+import AboutTeam from '@/components/about/AboutTeam';
 import AboutPartners from '@/components/about/AboutPartners';
 import AboutPresence from '@/components/about/AboutPresence';
 // import AboutWorkProof from '@/components/about/AboutWorkProof';
@@ -38,7 +39,7 @@ export default function AboutPage() {
           minHeight: '100vh',
         }}
       >
-        {/* 01 / 12 — ABOUT ONYT HERO */}
+        {/* 01 / 12 — ABOUT onyt HERO */}
         <AboutHero />
 
         {/* 02 / 12 — STUDIO REEL */}
@@ -47,7 +48,7 @@ export default function AboutPage() {
         {/* 03 / 12 — OUR STORY */}
         <AboutStory />
 
-        {/* 04 / 12 — WHAT MAKES US ONYT (DISCIPLINES) */}
+        {/* 04 / 12 — WHAT MAKES US onyt (DISCIPLINES) */}
         <AboutDisciplines />
 
         {/* 05 / 12 — OUR PRINCIPLES */}
@@ -64,11 +65,15 @@ export default function AboutPage() {
 
         {/* 09 / 12 — OUR WORK (Hidden) */}
         {/* <AboutWorkProof /> */}
+        {/* 11 / 12 — MEET THE onyt CREW */}
+        <AboutTeam />
 
         {/* 10 / 12 — FAQ (INDUSTRY PAGE FAQ & TESTIMONIAL) */}
         <IndustryFAQSection />
 
-        {/* 11 / 12 — INSIGHTS (Hidden) */}
+
+
+        {/* 12 / 12 — INSIGHTS (Hidden) */}
         {/* <AboutInsights /> */}
       </main>
 

@@ -63,7 +63,18 @@ export default function IndustryFinalCTA() {
               className="text-[28px] sm:text-[38px] lg:text-[46px] font-extrabold leading-[1.08] tracking-[-0.035em]"
               style={{ fontFamily: 'var(--d)', color: 'var(--fg)' }}
             >
-              {finalCta.title}
+              {(() => {
+                const words = finalCta.title.trim().split(/\s+/);
+                const splitCount = words.length > 2 ? 2 : 1;
+                const prefix = words.slice(0, -splitCount).join(' ');
+                const highlight = words.slice(-splitCount).join(' ');
+                return (
+                  <>
+                    {prefix ? `${prefix} ` : ''}
+                    <span style={{ color: 'var(--ac)' }}>{highlight}</span>
+                  </>
+                );
+              })()}
             </h2>
           </div>
 

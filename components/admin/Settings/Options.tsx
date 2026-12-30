@@ -18,8 +18,8 @@ export default function Options({ className }: OptionsProps) {
   const [logoBlackUrl, setLogoBlackUrl] = useState('/logo.png');
   const [logoWhiteUrl, setLogoWhiteUrl] = useState('/logo.png');
   const [logoFooterUrl, setLogoFooterUrl] = useState('/logo.png');
-  const [companyName, setCompanyName] = useState('ONYT');
-  const [siteTitle, setSiteTitle] = useState('ONYT — Performance, Brand & Digital Studio');
+  const [companyName, setCompanyName] = useState('onyt');
+  const [siteTitle, setSiteTitle] = useState('onyt — Performance, Brand & Digital Studio');
   const [faviconUrl, setFaviconUrl] = useState('/ONYT-06.png');
   const [desktopVideoUrl, setDesktopVideoUrl] = useState('/mobile.mp4');
   const [mobileVideoUrl, setMobileVideoUrl] = useState('/mobile.mp4');
@@ -276,7 +276,7 @@ export default function Options({ className }: OptionsProps) {
               value={companyName}
               onChange={(e) => setCompanyName(e.target.value)}
               className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 text-sm focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-100"
-              placeholder="ONYT"
+              placeholder="onyt"
             />
           </div>
 
@@ -286,7 +286,7 @@ export default function Options({ className }: OptionsProps) {
               value={siteTitle}
               onChange={(e) => setSiteTitle(e.target.value)}
               className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 text-sm focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-100"
-              placeholder="ONYT — Performance, Brand & Digital Studio"
+              placeholder="onyt — Performance, Brand & Digital Studio"
             />
           </div>
 

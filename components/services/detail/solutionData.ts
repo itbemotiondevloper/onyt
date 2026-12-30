@@ -180,7 +180,7 @@ export const SOLUTIONS_DETAIL_DATA: Record<string, SolutionDetailData> = {
     // FAQs (Exactly 4 questions)
     faqs: [
       {
-        question: 'What types of websites does ONYT develop?',
+        question: 'What types of websites does onyt develop?',
         answer: 'We develop custom corporate websites, B2B lead generation portals, e-commerce storefronts, service business sites, and bespoke web applications built on modern frameworks like Next.js.',
       },
       {

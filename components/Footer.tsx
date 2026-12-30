@@ -32,7 +32,7 @@ export default function Footer() {
     <>
       <footer id="ft">
         <div ref={fbigRef} className="fbig rv">
-          <img alt="ONYT" src="/logo-large.png" />
+          <img alt="onyt" src="/logo-large.png" />
         </div>
         <div className="fcols">
           <div>
@@ -47,7 +47,7 @@ export default function Footer() {
           </div>
           <div>
             <h4>Connect</h4>
-            <a href="mailto:hello@onyt.com">hello@onyt.com</a>
+            <a href="mailto:hello@onyt.in">hello@onyt.in</a>
             <a href="tel:+910000000000">+91 00000 00000</a>
             <Link href="/contact" style={{marginTop:'8px',color:'var(--ac)'}}>
               Contact form ↗
@@ -58,7 +58,7 @@ export default function Footer() {
             <Link href="/about">About Studio</Link>
             <Link href="/services">Services</Link>
             <Link href="/industries">Industries</Link>
-            <Link href="/blogs">Blog &amp; Insights</Link>
+            <Link href="/case-studies">Case Studies</Link>
             <Link href="/#work">Work</Link>
             <Link href="/#process">Process</Link>
             <Link href="/#caps">Capabilities</Link>
@@ -74,8 +74,12 @@ export default function Footer() {
           </div>
         </div>
         <div className="fb2">
-          <span>© 2026 ONYT. All rights reserved.</span>
-          <a href="#top">Back to top ↑</a>
+          <span>© 2026 onyt. All rights reserved.</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '20px', flexWrap: 'wrap' }}>
+            <Link href="/privacy-policy">Privacy Policy</Link>
+            <Link href="/terms">Terms &amp; Conditions</Link>
+            <a href="#top">Back to top ↑</a>
+          </div>
         </div>
       </footer>
     </>

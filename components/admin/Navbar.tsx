@@ -217,7 +217,7 @@ const Navbar: React.FC<NavbarProps> = ({ className }) => {
           <Link href="/admin/seo" className="block">
             <img
               src={logoBlack}
-              alt="ONYT Logo"
+              alt="onyt Logo"
               className="object-contain h-7 w-auto invert dark:invert-0"
             />
           </Link>
