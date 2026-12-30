@@ -9,7 +9,7 @@ import IndustryHero from '@/components/industries/IndustryHero';
 import IndustryTicker from '@/components/industries/IndustryTicker';
 import IndustryGrid from '@/components/industries/IndustryGrid';
 import IndustryProcess from '@/components/industries/IndustryProcess';
-import IndustryStats from '@/components/industries/IndustryStats';
+// import IndustryStats from '@/components/industries/IndustryStats';
 import IndustryCaseStudies from '@/components/industries/IndustryCaseStudies';
 import IndustryFAQSection from '@/components/industries/IndustryFAQSection';
 import IndustryFinalCTA from '@/components/industries/IndustryFinalCTA';
@@ -42,8 +42,8 @@ export default function IndustriesPage() {
         {/* 4. GROWTH PROCESS */}
         <IndustryProcess />
 
-        {/* 5. PERFORMANCE STATISTICS */}
-        <IndustryStats />
+        {/* 5. PERFORMANCE STATISTICS (Hidden) */}
+        {/* <IndustryStats /> */}
 
         {/* 6. FEATURED CASE STUDIES (Hidden) */}
         {/* <IndustryCaseStudies /> */}

@@ -38,7 +38,7 @@ const CAPABILITIES: Capability[] = [
   },
   {
     num: '03',
-    title: 'Web Development',
+    title: 'Web & App Development',
     desc: 'Creating high-performance digital experiences that strengthen your online presence and turn visitors into customers.',
     tags: [
       'Website Design & Development',

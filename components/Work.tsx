@@ -96,12 +96,17 @@ export default function Work() {
                 Launches and <span style={{ color: 'var(--ac)' }}>growth stories.</span>
               </h2>
             </div>
-            <p>
-              Real client partnerships across India, UAE, UK, USA, Norway, Greece, Australia, Canada &amp; Bahrain.
-            </p>
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '14px' }}>
+              <p>
+                Real client partnerships across 10+ countries worldwide.
+              </p>
+              <Link href="/case-studies" className="btn">
+                See all ↗
+              </Link>
+            </div>
           </div>
           <div className="wt" id="wt">
-            {STORIES.map((s) => (
+            {STORIES.slice(0, 4).map((s) => (
               <Link key={s.slug} href={`/case-studies/${s.slug}`} className="hc" data-v="View">
                 <div className={`art ${s.art}`}></div>
                 <img alt={s.name} src={s.img} />

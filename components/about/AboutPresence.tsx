@@ -112,7 +112,7 @@ export default function AboutPresence() {
               className="font-body text-xs sm:text-sm text-[var(--mut)] leading-relaxed max-w-xl lg:text-right"
               style={{ fontFamily: 'var(--b)' }}
             >
-              From our studios in India, we partner with founders and enterprises across the UAE, UK, US, Norway, Greece, Australia, and Canada.
+              From our studios in India, we partner with founders and enterprises across the UAE, UK, USA, Norway, Greece, Australia, Canada, and Bahrain.
             </p>
           </div>
         </div>
@@ -126,7 +126,7 @@ export default function AboutPresence() {
                 preserveAspectRatio="xMidYMid meet"
                 className="w-full h-full"
                 role="img"
-                aria-label="World map highlighting India, UAE, UK, US, Norway, Greece, Australia, and Canada"
+                aria-label="World map highlighting India, UAE, UK, USA, Norway, Greece, Australia, Canada, and Bahrain"
               >
                 <defs>
                   <pattern

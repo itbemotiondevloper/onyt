@@ -101,12 +101,12 @@ export default function AboutHero() {
           </p>
         </div>
 
-        
+
 
         {/* 4. Upper-Right Narrative: Paragraph + Signature Orange Bar */}
 
-        
-        
+
+
 
         {/* 5. Lower-Right Category Labels: Divider + Stacked Labels */}
         <div className="absolute right-[8.5%] bottom-[12.5%] z-30 flex flex-col items-start text-left">
@@ -116,6 +116,7 @@ export default function AboutHero() {
             <span>DIGITAL MARKETING</span>
             <span>WEBSITES &amp; APPS</span>
             <span>SCALING</span>
+            <span>CYBER SECURITY</span>
           </div>
         </div>
 

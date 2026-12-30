@@ -9,7 +9,7 @@ export default function Hero() {
           <div className="gl"></div>
           <div className="spot" id="sp"></div>
           <h1 className="sr">
-            onyt: Digital marketing, Branding, Web development, Scaling and Cyber security
+            onyt: Digital marketing, Branding, Web and app development, Scaling and Cyber security
           </h1>
           <div className="lbl tl">
             <span className="rec"></span>Growth studio · Est. 2020
@@ -22,7 +22,7 @@ export default function Hero() {
             <div className="rot" id="rot">
               <span>Digital Marketing</span>
               <span>Branding</span>
-              <span>Web Developing</span>
+              <span>Web &amp; App Development</span>
               <span>Scaling &amp; CRO</span>
               <span>Cyber Security</span>
             </div>
@@ -31,7 +31,7 @@ export default function Hero() {
             <ul className="idx idx-left" id="idx">
               <li>01 Digital marketing</li>
               <li>02 Branding</li>
-              <li>03 Web developing</li>
+              <li>03 Web &amp; app development</li>
               <li>
                 04 Scaling{' '}
                 <small style={{ display: 'block', fontSize: '10.5px', opacity: 0.65, letterSpacing: '0.02em' }}>

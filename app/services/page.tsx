@@ -5,8 +5,8 @@ import SolutionsHero from '@/components/services/SolutionsHero';
 // import SolutionsRail from '@/components/services/SolutionsRail';
 import ServicesShowcase from '@/components/services/ServicesShowcase';
 import ConnectedSolutions from '@/components/services/ConnectedSolutions';
-import ApproachTimeline from '@/components/services/ApproachTimeline';
-import WhyQuest from '@/components/services/WhyQuest';
+// import ApproachTimeline from '@/components/services/ApproachTimeline';
+// import WhyQuest from '@/components/services/WhyQuest';
 import CaseStudiesShowcase from '@/components/services/CaseStudiesShowcase';
 import FinalCTA from '@/components/services/FinalCTA';
 import Footer from '@/components/Footer';
@@ -36,11 +36,11 @@ export default function ServicesPage() {
         {/* 02 — Connected ecosystem */}
         <ConnectedSolutions />
 
-        {/* 03 — Our approach */}
-        <ApproachTimeline />
+        {/* 03 — Our approach (Hidden) */}
+        {/* <ApproachTimeline /> */}
 
-        {/* 04 — Why onyt */}
-        <WhyQuest />
+        {/* 04 — Why onyt (Hidden) */}
+        {/* <WhyQuest /> */}
 
         {/* 05 — Case studies */}
         <CaseStudiesShowcase />

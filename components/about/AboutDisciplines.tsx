@@ -18,40 +18,64 @@ interface Discipline {
 
 const DISCIPLINES: Discipline[] = [
   {
-    id: 'performance-marketing',
+    id: 'branding',
     num: '01',
-    line1: 'PERFORMANCE',
-    line2: 'MARKETING',
-    title: 'PERFORMANCE MARKETING',
-    desc: 'Turn attention into measurable growth with data-driven, creative campaigns that deliver real business impact.',
-    link: '/services/performance-marketing',
-    startAngle: -95,
-    endAngle: 25,
-    midAngle: -35,
-  },
-  {
-    id: 'brand-identity',
-    num: '02',
     line1: 'BRAND',
     line2: 'IDENTITY',
-    title: 'BRAND IDENTITY',
-    desc: 'Build distinctive brand systems and memorable experiences that create long-term value.',
-    link: '/services',
-    startAngle: 25,
-    endAngle: 145,
-    midAngle: 85,
+    title: 'BRANDING',
+    desc: 'We create identities people remember and keep them consistent on screen, in print and on the street.',
+    link: '/services/brand-identity',
+    startAngle: -90,
+    endAngle: -18,
+    midAngle: -54,
   },
   {
-    id: 'digital-engineering',
-    num: '03',
+    id: 'digital-marketing',
+    num: '02',
     line1: 'DIGITAL',
-    line2: 'ENGINEERING',
-    title: 'DIGITAL ENGINEERING',
-    desc: 'Create scalable, high-performance digital experiences engineered for modern businesses.',
-    link: '/services/custom-technology-development',
-    startAngle: 145,
-    endAngle: 265,
-    midAngle: 205,
+    line2: 'MARKETING',
+    title: 'DIGITAL MARKETING',
+    desc: 'We help you show up where your audience is searching and scrolling, with campaigns built around real business goals.',
+    link: '/services/performance-marketing',
+    startAngle: -18,
+    endAngle: 54,
+    midAngle: 18,
+  },
+  {
+    id: 'web-app-development',
+    num: '03',
+    line1: 'WEB & APP',
+    line2: 'DEVELOPMENT',
+    title: 'WEB & APP DEVELOPMENT',
+    desc: 'We design and develop fast, easy to use websites and apps that turn visitors into customers.',
+    link: '/services/website-development',
+    startAngle: 54,
+    endAngle: 126,
+    midAngle: 90,
+  },
+  {
+    id: 'scaling-cro',
+    num: '04',
+    line1: 'SCALING',
+    line2: '& CRO',
+    title: 'SCALING & CRO',
+    desc: 'We find where customers drop off, test what works and improve every step so your business can grow smarter.',
+    link: '/services/scaling-cro',
+    startAngle: 126,
+    endAngle: 198,
+    midAngle: 162,
+  },
+  {
+    id: 'cyber-security',
+    num: '05',
+    line1: 'CYBER',
+    line2: 'SECURITY',
+    title: 'CYBER SECURITY',
+    desc: 'We find weak spots and help secure your website, data and systems before problems reach your business.',
+    link: '/services/cyber-security',
+    startAngle: 198,
+    endAngle: 270,
+    midAngle: 234,
   },
 ];
 
@@ -128,8 +152,8 @@ export default function AboutDisciplines() {
 
     if (scrollTriggerRef.current) {
       const st = scrollTriggerRef.current;
-      // Map index (0, 1, 2) smoothly into the pinned scroll duration
-      const scrollFraction = index === 0 ? 0.05 : index === 1 ? 0.48 : 0.92;
+      // Map index (0..4) smoothly into the pinned scroll duration
+      const scrollFraction = Math.min(0.95, Math.max(0.04, (index + 0.35) / DISCIPLINES.length));
       const targetScroll = st.start + scrollFraction * (st.end - st.start);
       if (typeof window !== 'undefined') {
         window.scrollTo({
@@ -251,10 +275,10 @@ export default function AboutDisciplines() {
               anticipatePin: 1,
               onUpdate: (self) => {
                 const p = self.progress;
-                let nextIndex = 0;
-                if (p >= 0.64) nextIndex = 2;
-                else if (p >= 0.32) nextIndex = 1;
-                else nextIndex = 0;
+                const nextIndex = Math.min(
+                  DISCIPLINES.length - 1,
+                  Math.max(0, Math.floor(p * DISCIPLINES.length))
+                );
 
                 if (nextIndex !== activeSectorRef.current) {
                   activeSectorRef.current = nextIndex;
@@ -295,40 +319,40 @@ export default function AboutDisciplines() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full bg-[var(--bg)] border-b border-[var(--ln)] overflow-hidden"
-      aria-label="Section 04: Our Disciplines — Three Disciplines, One Momentum"
+      className="relative w-full bg-[var(--bg)] border-b border-[var(--ln)] overflow-hidden !py-0"
+      aria-label="Section 04: Our Disciplines — Five Strengths, One Sharp Team"
     >
       {/* Viewport Stage: Pinned on Desktop (100svh), Fluid on Mobile */}
       <div
         ref={stageRef}
-        className="relative w-full min-h-[100svh] lg:h-[100svh] lg:max-h-[1080px] flex items-center justify-center px-6 sm:px-10 lg:px-12 xl:px-16 py-16 lg:py-0"
+        className="relative w-full min-h-[100svh] lg:h-[100svh] lg:max-h-[1080px] flex items-center lg:items-start justify-center px-6 sm:px-10 lg:px-12 xl:px-16 py-16 lg:!pt-20 xl:!pt-24 lg:!pb-8"
       >
-        <div className="w-full max-w-[1640px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-4 xl:gap-8 items-center lg:-translate-y-14 xl:-translate-y-20">
+        <div className="w-full max-w-[1640px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-4 xl:gap-8 items-center">
           {/* =========================================================================
               LEFT REGION: Editorial Introduction and Selector (lg:col-span-4 xl:col-span-4)
               ========================================================================= */}
           <div className="lg:col-span-4 xl:col-span-4 flex flex-col justify-center select-none z-20">
-            {/* Dominant Display Heading (Scaled Up) */}
+            {/* Dominant Display Heading */}
             <h2
               ref={headingRef}
-              className="font-display font-bold text-5xl sm:text-6xl xl:text-[4.6rem] 2xl:text-[5.2rem] text-[var(--fg)] uppercase leading-[0.93] tracking-[-0.035em] mb-6"
+              className="font-display font-bold text-4xl sm:text-5xl xl:text-[3.7rem] 2xl:text-[4.2rem] text-[var(--fg)] uppercase leading-[0.94] tracking-[-0.035em] mb-4"
             >
-              FOUR
+              FIVE
               <br />
               STRENGTHS.
               <br />
               <span className="text-[#FF4D00] italic">ONE SHARP TEAM.</span>
             </h2>
 
-            {/* Supporting Copy (Scaled Up) */}
+            {/* Supporting Copy */}
             <p
               ref={supportRef}
-              className="font-body text-[15px] sm:text-base text-[var(--mut)] leading-relaxed max-w-[420px] mb-5"
+              className="font-body text-[14.5px] sm:text-[15px] text-[var(--mut)] leading-relaxed max-w-[400px] mb-3"
             >
-              Branding, digital marketing, websites and apps, and scaling: everything your brand needs to stand out and sell.
+              Branding, digital marketing, websites &amp; apps, scaling &amp; CRO, and cyber security: everything your brand needs to stand out, sell, and stay protected.
             </p>
 
-            <div className="mb-8">
+            <div className="mb-5">
               <Link
                 href="/services"
                 className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--ac)] hover:text-[var(--fg)] transition-colors"
@@ -337,12 +361,12 @@ export default function AboutDisciplines() {
               </Link>
             </div>
 
-            {/* Interactive Numbered Selector (Scaled Up) */}
+            {/* Interactive Numbered Selector */}
             <div
               ref={selectorRef}
               role="tablist"
               aria-label="Discipline Selector"
-              className="flex flex-col space-y-4 sm:space-y-5 max-w-[380px]"
+              className="flex flex-col gap-0.5 max-w-[380px]"
             >
               {DISCIPLINES.map((item, idx) => {
                 const isActive = activeSector === idx;
@@ -356,16 +380,16 @@ export default function AboutDisciplines() {
                     tabIndex={isActive ? 0 : -1}
                     onClick={() => handleSelectDiscipline(idx)}
                     onKeyDown={(e) => handleKeyDown(e, idx)}
-                    className="group flex items-center gap-4 text-left py-2 focus:outline-none transition-all duration-300"
+                    className="group flex items-center gap-3 text-left py-0.5 focus:outline-none transition-all duration-300"
                   >
                     {/* Concentric Double-Ring / Hollow Circle Indicator */}
-                    <div className="relative flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center">
+                    <div className="relative flex-shrink-0 w-4 h-4 rounded-full flex items-center justify-center">
                       {isActive ? (
-                        <div className="w-5 h-5 rounded-full border border-[#FF4D00] flex items-center justify-center shadow-[0_0_10px_rgba(255,77,0,0.5)]">
-                          <div className="w-2 h-2 rounded-full bg-[#FF4D00]" />
+                        <div className="w-4 h-4 rounded-full border border-[#FF4D00] flex items-center justify-center shadow-[0_0_10px_rgba(255,77,0,0.5)]">
+                          <div className="w-1.5 h-1.5 rounded-full bg-[#FF4D00]" />
                         </div>
                       ) : (
-                        <div className="w-5 h-5 rounded-full border border-[var(--ln)] group-hover:border-[var(--fg)]/60 transition-colors" />
+                        <div className="w-4 h-4 rounded-full border border-[var(--ln)] group-hover:border-[var(--fg)]/60 transition-colors" />
                       )}
                     </div>
 
@@ -466,12 +490,12 @@ export default function AboutDisciplines() {
                   strokeWidth="1"
                 />
 
-                {/* 2. Three 120-Degree Annular Sector Paths */}
+                {/* 2. Five 72-Degree Annular Sector Paths */}
                 {DISCIPLINES.map((item, idx) => {
                   const isActive = activeSector === idx;
                   const isHovered = hoveredSector === idx;
                   const sectorPath = getSectorPath(250, 250, 42, 210, item.startAngle, item.endAngle);
-                  const textCoord = getPolarCoord(250, 250, 138, item.midAngle);
+                  const textCoord = getPolarCoord(250, 250, 140, item.midAngle);
 
                   return (
                     <g key={item.id} className="transition-all duration-500">
@@ -522,9 +546,9 @@ export default function AboutDisciplines() {
                         {/* Title Line 1 */}
                         <tspan
                           x={textCoord.x}
-                          dy="18"
+                          dy="16"
                           fill={isActive ? '#fff' : 'var(--fg)'}
-                          className="font-display font-bold uppercase italic text-[14px] sm:text-[15.5px] tracking-tight"
+                          className="font-display font-bold uppercase italic text-[11.5px] sm:text-[12.5px] tracking-tight"
                         >
                           {item.line1}
                         </tspan>
@@ -532,9 +556,9 @@ export default function AboutDisciplines() {
                         {/* Title Line 2 */}
                         <tspan
                           x={textCoord.x}
-                          dy="17"
+                          dy="15"
                           fill={isActive ? '#fff' : 'var(--fg)'}
-                          className="font-display font-bold uppercase italic text-[14px] sm:text-[15.5px] tracking-tight"
+                          className="font-display font-bold uppercase italic text-[11.5px] sm:text-[12.5px] tracking-tight"
                         >
                           {item.line2}
                         </tspan>
@@ -544,7 +568,7 @@ export default function AboutDisciplines() {
                 })}
 
                 {/* 3. Subtle Internal Sector Divider Lines */}
-                {[-95, 25, 145].map((angle, idx) => {
+                {[-90, -18, 54, 126, 198].map((angle, idx) => {
                   const ptIn = getPolarCoord(250, 250, 42, angle);
                   const ptOut = getPolarCoord(250, 250, 210, angle);
                   return (
@@ -563,7 +587,7 @@ export default function AboutDisciplines() {
                 {/* 4. Kinetic Orbital Wire Arc & Radiant Orange Apex Node */}
                 <g
                   style={{
-                    transform: `rotate(${activeSector * 120}deg)`,
+                    transform: `rotate(${activeSector * 72}deg)`,
                     transformOrigin: '250px 250px',
                     transition: 'transform 0.65s cubic-bezier(0.16, 1, 0.3, 1)',
                   }}
@@ -571,10 +595,10 @@ export default function AboutDisciplines() {
                 >
                   {/* Subtle Curved Wire Arc slightly outside the active sector */}
                   <path
-                    d={`M ${getPolarCoord(250, 250, 226, -95).x} ${
-                      getPolarCoord(250, 250, 226, -95).y
-                    } A 226 226 0 0 1 ${getPolarCoord(250, 250, 226, -62.5).x} ${
-                      getPolarCoord(250, 250, 226, -62.5).y
+                    d={`M ${getPolarCoord(250, 250, 226, -90).x} ${
+                      getPolarCoord(250, 250, 226, -90).y
+                    } A 226 226 0 0 1 ${getPolarCoord(250, 250, 226, -54).x} ${
+                      getPolarCoord(250, 250, 226, -54).y
                     }`}
                     fill="none"
                     stroke="#FF6002"
@@ -585,8 +609,8 @@ export default function AboutDisciplines() {
 
                   {/* Orange Glowing Apex Node Dot */}
                   <g
-                    transform={`translate(${getPolarCoord(250, 250, 226, -62.5).x}, ${
-                      getPolarCoord(250, 250, 226, -62.5).y
+                    transform={`translate(${getPolarCoord(250, 250, 226, -54).x}, ${
+                      getPolarCoord(250, 250, 226, -54).y
                     })`}
                   >
                     <circle cx="0" cy="0" r="4.5" fill="#FF4D00" filter="url(#apexNodeGlow)" />

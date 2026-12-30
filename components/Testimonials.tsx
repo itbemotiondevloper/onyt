@@ -139,20 +139,20 @@ export default function Testimonials() {
 
       <div className="ts-bar rv">
         <div className="ts-bar-cell">
-          <b>₹1,500 Cr+</b>
-          <span>Revenue Generated</span>
+          <b>1500 Cr+</b>
+          <span>Revenue generated</span>
         </div>
         <div className="ts-bar-cell">
-          <b>4.5 / 5</b>
+          <b>4.4 / 5</b>
           <span>Reviews on Internshala</span>
         </div>
         <div className="ts-bar-cell">
           <b>25+</b>
-          <span>Combined Team Members</span>
+          <span>Combined team</span>
         </div>
         <div className="ts-bar-cell">
           <b>300+</b>
-          <span>Brand Flagships Worked On</span>
+          <span>Brand flagships worked on</span>
         </div>
       </div>
     </section>

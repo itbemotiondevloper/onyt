@@ -91,7 +91,7 @@ export default function IndustryHero() {
 
       {/* HERO 3-COLUMN STUDIO GRID */}
       <div className="ind-hero-grid">
-        
+
         {/* COLUMN 1: 4-Line Editorial Headline */}
         <div>
           <div className="rv">
@@ -120,7 +120,7 @@ export default function IndustryHero() {
           {/* KPI 1 */}
           <div className="ind-hero-kpi-cell">
             <div data-n="16" className="ind-hero-kpi-num">
-              16
+              20+
             </div>
             <div className="ind-hero-kpi-lbl">
               Industries

@@ -73,7 +73,7 @@ export function initMotion(): () => void {
   var mq = document.getElementById('mq');
   if (mq && !mq.dataset.ready) {
     mq.dataset.ready = '1';
-    var it = ['Digital Marketing', 'Branding', 'Web Development', 'Scaling & CRO', 'Cyber Security'], h = '';
+    var it = ['Digital Marketing', 'Branding', 'Web & App Development', 'Scaling & CRO', 'Cyber Security'], h = '';
     for (var i = 0; i < 4; i++) it.forEach(function(t) { h += '<span>' + t + '</span><b>✦</b>'; });
     mq.innerHTML = h;
   }
@@ -153,11 +153,6 @@ export function initMotion(): () => void {
       c.style.transform = 'translate3d(' + e.clientX + 'px,' + e.clientY + 'px,0) translate(-50%,-50%)';
     };
     addEventListener('mousemove', onMouseMove, { passive: true });
-
-    document.querySelectorAll('a,button,.sc,.pj,.svc-panel').forEach(function(e) {
-      e.addEventListener('mouseenter', function() { c.style.width = c.style.height = '50px'; });
-      e.addEventListener('mouseleave', function() { c.style.width = c.style.height = '12px'; });
-    });
   }
 
   // Animated headings (preserving inline accent spans)
