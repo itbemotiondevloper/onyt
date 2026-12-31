@@ -289,6 +289,7 @@ export default function AboutDisciplines() {
           });
 
           scrollTriggerRef.current = pinTl.scrollTrigger;
+          ScrollTrigger.refresh();
         }
       }, sectionRef);
     };

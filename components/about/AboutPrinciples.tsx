@@ -120,25 +120,7 @@ export default function AboutPrinciples() {
           0.08
         );
 
-        // -----------------------------------------------------------------
-        // 3. Left Side Stays Fixed in Viewport ("Remains as it is as screen goes down")
-        // Pins the left inner content at top: 130px throughout the entire section scroll
-        // -----------------------------------------------------------------
-        if (isDesktop && leftInnerRef.current && leftColRef.current) {
-          ScrollTrigger.create({
-            trigger: sectionRef.current,
-            start: 'top 120px',
-            end: () => {
-              const secH = sectionRef.current?.offsetHeight || 1200;
-              const innerH = leftInnerRef.current?.offsetHeight || 300;
-              return `+=${secH - innerH - 180}`;
-            },
-            pin: leftInnerRef.current,
-            pinSpacing: false,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          });
-        }
+        // Left column uses CSS sticky (lg:sticky lg:top-[120px]) to stay fixed cleanly without pin-overlap artifacts
 
         // -----------------------------------------------------------------
         // 4. Right Side Rows: Snappy Scroll Reveal
@@ -241,11 +223,11 @@ export default function AboutPrinciples() {
               ========================================================================= */}
           <div
             ref={leftColRef}
-            className="lg:col-span-5 select-none z-20 relative min-h-[220px]"
+            className="lg:col-span-5 select-none z-20 relative lg:sticky lg:top-[120px]"
           >
             <div
               ref={leftInnerRef}
-              className="w-full will-change-transform"
+              className="w-full"
             >
               {/* Main Section Heading inside Vertical Text Mask */}
               <div className="overflow-hidden mb-5">
