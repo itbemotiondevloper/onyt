@@ -24,6 +24,14 @@ export default function AboutStory() {
   // Lower Editorial Band
   const lowerDividerRef = useRef<HTMLDivElement>(null);
   const lowerBandRef = useRef<HTMLDivElement>(null);
+  const mobileStoryRef = useRef<HTMLDivElement>(null);
+  const mobileIdeasRef = useRef<HTMLDivElement>(null);
+  const mobilePlane1Ref = useRef<HTMLDivElement>(null);
+  const mobilePlane2Ref = useRef<HTMLDivElement>(null);
+  const mobileOrbitPathRef = useRef<SVGPathElement>(null);
+  const mobileOrbitNodeRef = useRef<SVGGElement>(null);
+  const mobileMoveRef = useRef<HTMLDivElement>(null);
+  const mobileCreedRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let ctx: any = null;
@@ -173,23 +181,72 @@ export default function AboutStory() {
             { y: 0, opacity: 1, duration: 0.25, ease: 'power2.out' },
             0.8
           );
-        } else {
-          // Mobile & Tablet fallback: crisp scroll entrance without full-page pinning
-          gsap.fromTo(
-            [ideasTextRef.current, areNothingRef.current, plane1Ref.current, plane2Ref.current, untilTheyRef.current, moveTextRef.current, lowerBandRef.current],
-            { opacity: 0, y: 30 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.8,
-              stagger: 0.12,
-              ease: 'power2.out',
-              scrollTrigger: {
-                trigger: sectionRef.current,
-                start: 'top 80%',
-                toggleActions: 'play none none reverse',
-              },
-            }
+        } else if (stageRef.current && mobileStoryRef.current) {
+          // Mobile & Tablet: pinned 4-stage scrubbed kinetic timeline
+          const mobTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top top',
+              end: '+=85%',
+              pin: stageRef.current,
+              scrub: 0.5,
+              anticipatePin: 1,
+            },
+          });
+
+          if (mobileOrbitPathRef.current) {
+            const mLen = mobileOrbitPathRef.current.getTotalLength();
+            gsap.set(mobileOrbitPathRef.current, {
+              strokeDasharray: mLen,
+              strokeDashoffset: mLen,
+            });
+          }
+
+          gsap.set(mobilePlane1Ref.current, { x: -45, y: -20, opacity: 0, scale: 0.9 });
+          gsap.set(mobilePlane2Ref.current, { x: 45, y: 20, opacity: 0, scale: 0.9 });
+          gsap.set(mobileOrbitNodeRef.current, { scale: 0, opacity: 0 });
+          gsap.set(mobileMoveRef.current, { x: 50, opacity: 0 });
+          gsap.set(mobileCreedRef.current, { y: 20, opacity: 0 });
+
+          mobTl.fromTo(
+            mobileIdeasRef.current,
+            { x: -24, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.2, ease: 'power2.out' },
+            0.0
+          );
+          mobTl.to(
+            mobilePlane1Ref.current,
+            { x: 0, y: 0, opacity: 1, scale: 1, duration: 0.3, ease: 'power2.out' },
+            0.15
+          );
+          mobTl.to(
+            mobilePlane2Ref.current,
+            { x: 0, y: 0, opacity: 1, scale: 1, duration: 0.3, ease: 'power2.out' },
+            0.2
+          );
+          if (mobileOrbitPathRef.current) {
+            mobTl.to(
+              mobileOrbitPathRef.current,
+              { strokeDashoffset: 0, duration: 0.35, ease: 'power1.inOut' },
+              0.22
+            );
+          }
+          if (mobileOrbitNodeRef.current) {
+            mobTl.to(
+              mobileOrbitNodeRef.current,
+              { scale: 1, opacity: 1, duration: 0.18, ease: 'back.out(2)' },
+              0.52
+            );
+          }
+          mobTl.to(
+            mobileMoveRef.current,
+            { x: 0, opacity: 1, duration: 0.28, ease: 'power3.out' },
+            0.55
+          );
+          mobTl.to(
+            mobileCreedRef.current,
+            { y: 0, opacity: 1, duration: 0.25, ease: 'power2.out' },
+            0.75
           );
         }
       }, sectionRef);
@@ -212,7 +269,7 @@ export default function AboutStory() {
       {/* Pinned Desktop Viewport Stage */}
       <div
         ref={stageRef}
-        className="relative w-full h-[100svh] min-h-[600px] max-h-[1080px] flex flex-col justify-between overflow-hidden px-6 sm:px-10 lg:px-16"
+        className="relative w-full lg:h-[100svh] lg:min-h-[600px] lg:max-h-[1080px] flex flex-col justify-between lg:overflow-hidden px-6 sm:px-10 lg:px-16"
       >
         {/* =========================================================================
             DESKTOP 1:1 REPRODUCTION CANVAS (lg: 1024px+)
@@ -388,52 +445,89 @@ export default function AboutStory() {
         {/* =========================================================================
             MOBILE & TABLET CANVAS (< 1024px): Vertical Editorial Adaptation
             ========================================================================= */}
-        <div className="block lg:hidden w-full h-full overflow-y-auto py-12 flex flex-col justify-between">
+        <div ref={mobileStoryRef} className="flex lg:hidden w-full h-[100svh] pt-20 pb-6 flex-col justify-between gap-2">
           {/* Stage 1: IDEAS ARE NOTHING */}
-          <div className="mb-6">
-            <h2 className="font-display font-bold text-5xl sm:text-7xl text-[var(--fg)] uppercase italic leading-none tracking-tight">
+          <div ref={mobileIdeasRef}>
+            <h2 className="font-display font-bold text-4xl sm:text-6xl text-[var(--fg)] uppercase italic leading-none tracking-tight">
               IDEAS
             </h2>
-            <div className="flex items-center gap-2 mt-2 font-mono text-xs uppercase tracking-widest text-[var(--mut)]">
+            <div className="flex items-center gap-2 mt-1.5 font-mono text-[11px] uppercase tracking-widest text-[var(--mut)]">
               <span>ARE NOTHING</span>
               <span className="w-6 h-[1px] bg-white/20" />
             </div>
           </div>
 
-          {/* Stage 2: Central Tactile Paper Plane Imagery */}
-          <div className="relative w-full aspect-[4/3] my-4 rounded border border-[var(--ln)] bg-[var(--cd)] overflow-hidden shadow-2xl">
-            <Image
-              src="/onyt_origin_design_and_image_references/00_approved_origin_design_reference.png"
-              alt="Creative strategy paper notes and onyt kinetic symbol"
-              fill
-              sizes="100vw"
-              className="object-cover contrast-110"
-            />
+          {/* Stage 2: Central Tactile Paper Planes + Orbital Ring */}
+          <div className="relative w-full h-[185px] sm:h-[260px] flex items-center justify-center">
+            <svg
+              viewBox="0 0 400 260"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="absolute inset-0 w-full h-full pointer-events-none"
+            >
+              <defs>
+                <linearGradient id="originOrbitGradMobile" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#FF4D00" stopOpacity="0.2" />
+                  <stop offset="50%" stopColor="#FF6002" stopOpacity="0.9" />
+                  <stop offset="100%" stopColor="#FF4D00" stopOpacity="0.4" />
+                </linearGradient>
+              </defs>
+              <path
+                ref={mobileOrbitPathRef}
+                d="M 40 200 C 10 170 40 90 155 45 C 260 5 355 25 370 75 C 385 130 300 205 185 225 C 105 240 60 225 40 200"
+                stroke="url(#originOrbitGradMobile)"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                fill="none"
+              />
+              <g ref={mobileOrbitNodeRef}>
+                <circle cx="370" cy="75" r="4.5" fill="#FF4D00" />
+                <circle cx="370" cy="75" r="1.75" fill="#FFFFFF" />
+              </g>
+            </svg>
+            <div ref={mobilePlane1Ref} className="relative w-[48%] h-[88%] -mr-4 -translate-y-2 drop-shadow-[0_16px_32px_rgba(0,0,0,0.75)] z-10">
+              <Image
+                src="/onyt_origin_design_and_image_references/plane_1_transparent.png"
+                alt="Creative strategy paper notes"
+                fill
+                sizes="50vw"
+                className="object-contain"
+              />
+            </div>
+            <div ref={mobilePlane2Ref} className="relative w-[48%] h-[88%] -ml-4 translate-y-3 drop-shadow-[0_16px_32px_rgba(0,0,0,0.75)] z-20">
+              <Image
+                src="/onyt_origin_design_and_image_references/plane_2_transparent.png"
+                alt="Paper and onyt kinetic symbol"
+                fill
+                sizes="50vw"
+                className="object-contain"
+              />
+            </div>
           </div>
 
           {/* Stage 3: UNTIL THEY MOVE. */}
-          <div className="my-6 text-right">
-            <div className="font-mono text-xs uppercase tracking-widest text-[var(--mut)] mb-1">
+          <div ref={mobileMoveRef} className="text-right">
+            <div className="font-mono text-[11px] uppercase tracking-widest text-[var(--mut)] mb-0.5">
               UNTIL THEY
             </div>
-            <h2 className="font-display font-bold text-5xl sm:text-7xl text-[#FF4D00] uppercase italic leading-none tracking-tight">
+            <h2 className="font-display font-bold text-4xl sm:text-6xl text-[#FF4D00] uppercase italic leading-none tracking-tight">
               MOVE.
             </h2>
           </div>
 
           {/* Stage 4: Lower Creed and Conviction */}
-          <div className="pt-6 border-t border-[var(--ln)] space-y-4">
+          <div ref={mobileCreedRef} className="pt-3 border-t border-[var(--ln)] flex flex-col gap-2">
             <div>
               <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--mut)] block mb-1">
                 THE WAY WE THINK //
               </span>
-              <p className="font-body text-sm text-[var(--mut)] leading-relaxed">
+              <p className="font-body text-xs sm:text-sm text-[var(--mut)] leading-relaxed">
                 Pretty isn&apos;t enough. A great logo means little if nobody sees it. A busy campaign means little if it doesn&apos;t sell. We connect creativity with business sense, so every idea has a reason behind it and a goal in front of it.
               </p>
             </div>
 
-            <div className="pt-4 border-t border-[var(--ln)]">
-              <p className="font-body text-sm italic text-[var(--fg)] leading-relaxed">
+            <div className="pt-2.5 border-t border-[var(--ln)]">
+              <p className="font-body text-xs sm:text-sm italic text-[var(--fg)] leading-relaxed">
                 “A brand today has to look good, show up online and turn attention into sales. onyt brings them together, with one team that takes responsibility for it.”
               </p>
               <div className="mt-1 font-mono text-[10px] text-[#FF4D00] uppercase tracking-widest">

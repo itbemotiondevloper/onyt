@@ -112,8 +112,8 @@ export default function SolutionsHero() {
           .fromTo(visualWrapperRef.current, { opacity: 0, scale: 0.96, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 1.1, ease: 'power4.out' }, 0.4)
           .fromTo(sideTextRef.current, { opacity: 0 }, { opacity: 1, duration: 0.8 }, 1.0);
 
-        // Smooth Parallax on Scroll (No sticky pinning to avoid whitespace voids)
-        if (window.innerWidth >= 1024 && heroRef.current) {
+        // Smooth Parallax on Scroll (Desktop & Mobile)
+        if (heroRef.current) {
           const scrollTl = gsap.timeline({
             scrollTrigger: {
               trigger: heroRef.current,
@@ -149,7 +149,7 @@ export default function SolutionsHero() {
     <section
       ref={heroRef}
       id="hero"
-      className="relative w-full bg-[var(--bg)] text-[var(--fg)] border-b border-[var(--ln)] overflow-hidden pt-28 sm:pt-32 md:pt-36 pb-16 md:pb-24"
+      className="relative w-full min-h-[100svh] flex items-center bg-[var(--bg)] text-[var(--fg)] border-b border-[var(--ln)] overflow-hidden pt-20 pb-8 sm:pt-28 sm:pb-14 lg:pt-32 lg:pb-20"
       aria-label="Ideas to Impact"
     >
       {/* Right-edge vertical indicator */}
@@ -177,10 +177,10 @@ export default function SolutionsHero() {
       </div>
 
       <div className="max-w-[1440px] mx-auto w-full px-6 sm:px-10 lg:px-16">
-        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
 
           {/* ── LEFT COLUMN (Typography) ── */}
-          <div className="lg:col-span-6 flex flex-col gap-6 z-20">
+          <div className="lg:col-span-6 flex flex-col gap-4 sm:gap-6 z-20">
             {/* Headline */}
             <h1
               className="font-bold text-[var(--fg)] leading-[0.92] tracking-[-0.04em]"
@@ -190,7 +190,7 @@ export default function SolutionsHero() {
                 <span
                   ref={line1Ref}
                   className="block opacity-0"
-                  style={{ fontSize: 'clamp(54px, 7.5vw, 120px)' }}
+                  style={{ fontSize: 'clamp(42px, 7.5vw, 120px)' }}
                 >
                   Ideas to
                 </span>
@@ -199,7 +199,7 @@ export default function SolutionsHero() {
                 <span
                   ref={line2Ref}
                   className="block opacity-0 text-[var(--ac)]"
-                  style={{ fontSize: 'clamp(58px, 8vw, 130px)' }}
+                  style={{ fontSize: 'clamp(46px, 8vw, 130px)' }}
                 >
                   Impact.
                 </span>

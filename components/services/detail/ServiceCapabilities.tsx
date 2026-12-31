@@ -10,7 +10,7 @@ export default function ServiceCapabilities({ data }: { data: ServiceDetailData 
       id="build"
       className="relative w-full py-24 sm:py-28 lg:py-32 px-6 sm:px-10 lg:px-16 border-b border-white/[0.08] bg-[#070605]"
     >
-      <div className="max-w-[1440px] mx-auto space-y-14">
+      <div className="max-w-[1440px] mx-auto flex flex-col gap-10 lg:gap-14">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/10 pb-8">
           <h2
@@ -27,14 +27,14 @@ export default function ServiceCapabilities({ data }: { data: ServiceDetailData 
           </p>
         </div>
 
-        {/* Stacked Sticky Cards (Each subsequent card stacks smoothly over the previous one) */}
-        <div className="space-y-8 lg:space-y-12">
+        {/* Stacked Sticky Cards (Desktop & Mobile) */}
+        <div className="flex flex-col gap-6 sm:gap-8 lg:gap-12">
           {data.builds.map((b, idx) => (
             <div
               key={b.num}
-              className="lg:sticky rounded-3xl border border-[#FF4D00]/35 bg-[#0c0a08] shadow-[0_-18px_50px_rgba(0,0,0,0.85)] p-7 sm:p-10 lg:p-12 space-y-8"
+              className="sticky rounded-3xl border border-[#FF4D00]/35 bg-[#0c0a08] shadow-[0_-18px_50px_rgba(0,0,0,0.85)] p-5 sm:p-10 lg:p-12 flex flex-col gap-5 sm:gap-8"
               style={{
-                top: `${96 + idx * 24}px`,
+                top: `${76 + idx * 14}px`,
                 zIndex: 10 + idx,
               }}
             >
@@ -67,12 +67,12 @@ export default function ServiceCapabilities({ data }: { data: ServiceDetailData 
               </div>
 
               {/* 2-Column Split: Left Watermark + Summary | Right Grid-Backed Checklist */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-                <div className="lg:col-span-6 relative flex flex-col justify-between space-y-6">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 items-stretch">
+                <div className="lg:col-span-6 relative flex flex-col justify-between gap-4 sm:gap-6">
                   {/* Giant Outlined Watermark Numeral */}
                   <span
                     aria-hidden="true"
-                    className="font-display text-7xl sm:text-8xl font-extrabold leading-none select-none pointer-events-none"
+                    className="font-display text-5xl sm:text-7xl lg:text-8xl font-extrabold leading-none select-none pointer-events-none"
                     style={{
                       fontFamily: 'var(--d)',
                       color: 'transparent',

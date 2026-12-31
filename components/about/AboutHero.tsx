@@ -77,7 +77,7 @@ export default function AboutHero() {
   return (
     <header
       ref={sectionRef}
-      className="relative w-full h-[100svh] min-h-[640px] max-h-[1080px] overflow-hidden bg-[var(--bg)] border-b border-[var(--ln)]"
+      className="relative w-full lg:h-[100svh] lg:min-h-[640px] lg:max-h-[1080px] lg:overflow-hidden bg-[var(--bg)] border-b border-[var(--ln)]"
       aria-label="About onyt Hero"
     >
       {/* =========================================================================
@@ -212,10 +212,10 @@ export default function AboutHero() {
       {/* =========================================================================
           MOBILE & TABLET CANVAS (< 1024px): Seamless Adaptive Flow
           ========================================================================= */}
-      <div className="block lg:hidden w-full h-full overflow-y-auto px-6 py-20 flex flex-col justify-between">
+      <div className="flex lg:hidden w-full min-h-[100svh] px-5 pt-20 pb-8 flex-col justify-between gap-4">
         {/* Headline */}
-        <div className="mb-8">
-          <h1 className="font-display font-bold text-[var(--fg)] text-3xl sm:text-5xl uppercase leading-[0.95] tracking-tight mb-2">
+        <div>
+          <h1 className="font-display font-bold text-[var(--fg)] text-3xl sm:text-5xl uppercase leading-[0.95] tracking-tight mb-1.5">
             <span>SIX YEARS IN.</span>
             <br />
             <span>SHARPER THAN</span>
@@ -227,7 +227,7 @@ export default function AboutHero() {
         </div>
 
         {/* 4-Panel Collage Adaptive Layout */}
-        <div className="relative w-full aspect-[16/10] my-4 rounded overflow-hidden">
+        <div className="relative w-full aspect-[16/9] my-1 rounded overflow-hidden">
           <div className="grid grid-cols-12 gap-2 h-full">
             <div className="col-span-4 relative h-full rounded border border-[var(--ln)] overflow-hidden">
               <Image
@@ -267,7 +267,7 @@ export default function AboutHero() {
         </div>
 
         {/* Supporting Copy */}
-        <div className="mt-6 pt-4 border-t border-[var(--ln)] space-y-3">
+        <div className="pt-4 border-t border-[var(--ln)] flex flex-col gap-3">
           <p className="font-body text-sm text-[var(--mut)] leading-relaxed">
             onyt is a creative and digital agency that builds brands, gets them noticed and helps them grow. We bring strategy, design, marketing and technology together, so every part of your brand works in the same direction.
           </p>

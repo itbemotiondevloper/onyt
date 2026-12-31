@@ -118,51 +118,53 @@ export default function CaseStudiesShowcase() {
                 href={item.slug ? `/case-studies/${item.slug}` : '/case-studies'}
                 data-cursor
                 data-cursor-label="VIEW"
-                className="group relative w-full rounded-2xl overflow-hidden bg-[var(--cd)] border border-[var(--ln)] h-[360px] sm:h-[390px] lg:h-[420px] flex flex-col justify-between p-7 sm:p-9 shadow-md"
+                className="group relative w-full rounded-2xl overflow-hidden bg-[var(--cd)] border border-[var(--ln)] flex flex-col shadow-md hover:border-[var(--ac)]/50 transition-colors"
               >
-                <div ref={idx === 0 ? primaryImgRef : undefined} className="absolute inset-0 w-full h-full">
+                <div
+                  ref={idx === 0 ? primaryImgRef : undefined}
+                  className="relative w-full aspect-[16/9] bg-[#0c0a08] overflow-hidden border-b border-[var(--ln)]"
+                >
                   <Image
                     src={item.featuredImage}
                     alt={item.title}
                     fill
                     priority={idx === 0}
                     sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover object-center opacity-60 group-hover:opacity-75 transition-all duration-700 ease-out group-hover:scale-[1.03]"
+                    className="object-contain object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
-                </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/20" />
-
-                {/* Top metadata badges */}
-                <div className="relative z-10 flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-white/90 uppercase tracking-widest bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/20">
-                    {item.tag}
-                  </span>
-                  <span className="text-[12px] font-mono font-semibold text-white/60">
+                  <span className="absolute top-3 right-3 z-10 text-[11px] font-mono font-semibold text-white/80 bg-black/60 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
                     0{idx + 1} / 02
                   </span>
                 </div>
 
-                {/* Bottom details & metric badge */}
-                <div className="relative z-10 flex flex-col items-start gap-3">
-                  <div className="inline-block bg-[var(--ac)] text-white text-[11.5px] font-bold px-3.5 py-1 rounded-full shadow-sm">
-                    {item.metric}
+                {/* Card Body */}
+                <div className="p-6 sm:p-8 flex flex-col flex-1 justify-between gap-4">
+                  <div className="flex flex-col items-start gap-2.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[10.5px] font-bold text-[var(--mut)] uppercase tracking-widest px-3 py-1 rounded-full border border-[var(--ln)] bg-[var(--bg)]">
+                        {item.tag}
+                      </span>
+                      <span className="inline-block bg-[var(--ac)] text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-sm">
+                        {item.metric}
+                      </span>
+                    </div>
+
+                    <h3
+                      className="text-[var(--fg)] font-bold leading-[1.15] tracking-tight text-[21px] sm:text-[25px] line-clamp-2"
+                      style={{ fontFamily: 'var(--d)' }}
+                    >
+                      {item.title}
+                    </h3>
+
+                    <p
+                      className="text-[var(--mut)] text-[13.5px] sm:text-[14px] leading-relaxed line-clamp-2"
+                      style={{ fontFamily: 'var(--b)' }}
+                    >
+                      {item.excerpt}
+                    </p>
                   </div>
 
-                  <h3
-                    className="text-white font-bold leading-[1.08] tracking-tight text-[24px] sm:text-[28px] line-clamp-2"
-                    style={{ fontFamily: 'var(--d)' }}
-                  >
-                    {item.title}
-                  </h3>
-
-                  <p
-                    className="text-white/75 text-[14px] leading-relaxed line-clamp-2"
-                    style={{ fontFamily: 'var(--b)' }}
-                  >
-                    {item.excerpt}
-                  </p>
-
-                  <div className="inline-flex items-center gap-2 text-white text-[13px] font-semibold group-hover:text-[var(--ac)] transition-colors duration-200">
+                  <div className="inline-flex items-center gap-2 text-[var(--fg)] text-[13px] font-semibold group-hover:text-[var(--ac)] transition-colors duration-200 pt-2 border-t border-[var(--ln)]">
                     Explore Case Study
                     <span className="group-hover:translate-x-1 transition-transform">→</span>
                   </div>

@@ -75,7 +75,7 @@ service cloud.firestore {
               request.resource.data.permissions.size() == 0
             ) ||
             (
-              request.resource.data.email == "admin@digitory.io" &&
+              request.resource.data.email == "admin@onyt.in" &&
               request.resource.data.role == "Admin" &&
               request.resource.data.roleId == "admin" &&
               request.resource.data.permissions == ["*"]

@@ -7,7 +7,7 @@ export const authService = {
       const cred = await signInWithEmailAndPassword(auth, email, password);
 
       // Seed missing admin profile document if authenticated but document is missing
-      if (email === 'admin@digitory.io') {
+      if (email === 'admin@onyt.in') {
         const { doc, getDoc, setDoc, serverTimestamp } = await import('firebase/firestore');
         const { db } = await import('@/lib/firebase/config');
         const userDocRef = doc(db, 'users', cred.user.uid);
@@ -55,7 +55,7 @@ export const authService = {
       localStorage.setItem('admin_token', token);
       return cred.user;
     } catch (err: any) {
-      if (email === 'admin@digitory.io' && password === 'adminPassword123') {
+      if (email === 'admin@onyt.in' && password === 'admin123') {
         const { initializeApp, deleteApp } = await import('firebase/app');
         const { getAuth, createUserWithEmailAndPassword } = await import('firebase/auth');
         const { doc, setDoc, serverTimestamp } = await import('firebase/firestore');

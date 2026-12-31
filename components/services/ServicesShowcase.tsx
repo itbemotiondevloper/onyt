@@ -107,7 +107,7 @@ export default function ServicesShowcase() {
       id="services-showcase"
       className="relative w-full !py-16 sm:!py-20 !px-6 sm:!px-10 lg:!px-16 border-y border-[var(--ln)] bg-[var(--bg)]"
     >
-      <div className="max-w-[1440px] mx-auto space-y-10">
+      <div className="max-w-[1440px] mx-auto flex flex-col gap-10">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[var(--ln)] pb-6">
           <h2
@@ -182,9 +182,9 @@ export default function ServicesShowcase() {
 
           {/* Right: Active Discipline Spotlight Panel */}
           <div className="lg:col-span-6">
-            <div className="h-full rounded-3xl border border-[var(--ln)] bg-[var(--cd)] p-7 sm:p-10 flex flex-col justify-between gap-8 shadow-xl">
-              <div className="space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--ln)] pb-5">
+            <div className="h-full rounded-3xl border border-[var(--ln)] bg-[var(--cd)] p-6 sm:p-10 flex flex-col justify-between gap-7 shadow-xl">
+              <div className="flex flex-col gap-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--ln)] pb-4">
                   <span className="font-mono text-xs uppercase tracking-widest text-[var(--ac)] font-semibold">
                     {active.num} · {active.category}
                   </span>
@@ -193,9 +193,9 @@ export default function ServicesShowcase() {
                   </span>
                 </div>
 
-                <div className="space-y-3">
+                <div className="flex flex-col gap-2.5">
                   <h3
-                    className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--fg)] leading-tight"
+                    className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--fg)] leading-tight"
                     style={{ fontFamily: 'var(--d)' }}
                   >
                     {active.title}
@@ -208,7 +208,7 @@ export default function ServicesShowcase() {
                   </p>
                 </div>
 
-                <div className="space-y-2.5 pt-2">
+                <div className="flex flex-col gap-2.5 pt-1">
                   <span className="font-mono text-[10.5px] uppercase tracking-widest text-[var(--mut)] block">
                     Core Deliverables
                   </span>
@@ -225,7 +225,7 @@ export default function ServicesShowcase() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-[var(--ln)]">
+              <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[var(--ln)]">
                 <Link href={active.href} className="btn">
                   <span>Explore {active.title}</span>
                   <ArrowUpRight className="w-4 h-4" />

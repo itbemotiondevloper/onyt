@@ -32,10 +32,10 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen w-full flex flex-col items-center justify-center p-4 bg-zinc-50 dark:bg-[#09090b] text-zinc-900 dark:text-white transition-colors duration-200">
-      <div className="bg-white dark:bg-[#121214] p-8 sm:p-10 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xl w-full max-w-md">
+    <div className="min-h-screen w-full flex flex-col items-center justify-center p-4 sm:p-6 bg-zinc-50 dark:bg-[#09090b] text-zinc-900 dark:text-white transition-colors duration-200">
+      <div className="bg-white dark:bg-[#121214] p-8 sm:p-10 rounded-3xl border border-zinc-200 dark:border-zinc-800 shadow-xl w-full max-w-md flex flex-col gap-6">
         {/* Logo */}
-        <div className="flex items-center justify-center mb-6">
+        <div className="flex items-center justify-center">
           <Image
             src="/logo.png"
             alt="onyt Logo"
@@ -46,11 +46,13 @@ export default function AdminLogin() {
           />
         </div>
 
-        <h2 className="text-2xl font-extrabold mb-1.5 text-center text-zinc-900 dark:text-white tracking-tight">Welcome back</h2>
-        <p className="text-sm text-zinc-500 dark:text-zinc-400 text-center mb-6 font-medium">Sign in to your admin panel</p>
+        <div className="flex flex-col gap-1.5 text-center">
+          <h2 className="text-2xl font-extrabold text-zinc-900 dark:text-white tracking-tight">Welcome back</h2>
+          <p className="text-sm text-zinc-500 dark:text-zinc-400 font-medium">Sign in to your admin panel</p>
+        </div>
 
         {error && (
-          <div className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 text-red-600 dark:text-red-400 p-3.5 rounded-xl mb-5 text-sm font-semibold flex items-center gap-2.5">
+          <div className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 text-red-600 dark:text-red-400 p-3.5 rounded-xl text-sm font-semibold flex items-center gap-2.5">
             <svg className="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
             </svg>
@@ -58,27 +60,27 @@ export default function AdminLogin() {
           </div>
         )}
 
-        <form onSubmit={handleLogin} className="space-y-4">
-          <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 mb-1.5">Email</label>
+        <form onSubmit={handleLogin} className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">Email</label>
             <input
               type="email"
               value={email}
               onChange={e => setEmail(e.target.value)}
               disabled={loading}
-              className="w-full px-4 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed transition-all font-medium text-sm"
+              className="w-full px-4 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#FF4D00] focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed transition-all font-medium text-sm"
               required
-              placeholder="admin@digitory.io"
+              placeholder="admin@onyt.in"
             />
           </div>
-          <div>
-            <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 mb-1.5">Password</label>
+          <div className="flex flex-col gap-1.5">
+            <label className="block text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">Password</label>
             <input
               type="password"
               value={password}
               onChange={e => setPassword(e.target.value)}
               disabled={loading}
-              className="w-full px-4 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed transition-all font-medium text-sm"
+              className="w-full px-4 py-3 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-white placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#FF4D00] focus:border-transparent disabled:opacity-50 disabled:cursor-not-allowed transition-all font-medium text-sm"
               required
               placeholder="••••••••"
             />
@@ -86,7 +88,7 @@ export default function AdminLogin() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full mt-5 bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-bold py-3.5 rounded-xl hover:bg-zinc-800 dark:hover:bg-zinc-100 transition-all duration-200 disabled:opacity-80 disabled:cursor-not-allowed flex items-center justify-center gap-2.5 shadow-md hover:-translate-y-0.5 active:translate-y-0 text-sm cursor-pointer"
+            className="w-full !mt-2 bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-bold py-3.5 rounded-xl hover:bg-zinc-800 dark:hover:bg-zinc-100 transition-all duration-200 disabled:opacity-80 disabled:cursor-not-allowed flex items-center justify-center gap-2.5 shadow-md hover:-translate-y-0.5 active:translate-y-0 text-sm cursor-pointer"
           >
             {loading ? (
               <>

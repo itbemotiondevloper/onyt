@@ -130,13 +130,13 @@ export default function ContactPage() {
 
       <main className="flex-1 w-full bg-[var(--bg)] text-[var(--fg)]">
         {/* ══ 01. MINIMAL STUDIO HERO ══ */}
-        <section className="relative w-full min-h-[68vh] flex flex-col justify-between !px-6 sm:!px-10 lg:!px-16 !pt-28 sm:!pt-32 !pb-14 sm:!pb-16 border-b border-[var(--ln)] overflow-hidden">
+        <section className="relative w-full lg:min-h-[68vh] flex flex-col justify-start lg:justify-between !px-5 sm:!px-10 lg:!px-16 !pt-24 sm:!pt-28 lg:!pt-32 !pb-10 sm:!pb-14 lg:!pb-16 border-b border-[var(--ln)] overflow-hidden">
           <div
             aria-hidden="true"
             className="absolute -top-24 right-[10%] w-[460px] h-[360px] bg-[var(--ac)]/[0.07] blur-[150px] rounded-full pointer-events-none"
           />
 
-          <div className="max-w-[1440px] w-full mx-auto relative z-10 flex-1 flex flex-col justify-between gap-14">
+          <div className="max-w-[1440px] w-full mx-auto relative z-10 flex-1 flex flex-col justify-start lg:justify-between gap-8 sm:gap-12 lg:gap-14">
             {/* Top Row */}
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--mut)]">

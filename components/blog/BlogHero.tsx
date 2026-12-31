@@ -42,14 +42,14 @@ export default function BlogHero({
   };
 
   return (
-    <section className="relative w-full min-h-[100svh] flex flex-col justify-between !px-6 sm:!px-10 lg:!px-16 !pt-28 sm:!pt-32 !pb-8 border-b border-[var(--ln)] overflow-hidden bg-[var(--bg)]">
+    <section className="relative w-full min-h-[100svh] flex flex-col justify-between !px-5 sm:!px-10 lg:!px-16 !pt-20 sm:!pt-28 lg:!pt-32 !pb-6 sm:!pb-8 border-b border-[var(--ln)] overflow-hidden bg-[var(--bg)]">
       {/* Subtle Ambient Radial Glow */}
       <div
         aria-hidden="true"
         className="absolute top-1/4 right-[8%] w-[560px] h-[420px] bg-[var(--ac)]/[0.09] blur-[160px] rounded-full pointer-events-none"
       />
 
-      <div className="max-w-[1440px] w-full mx-auto relative z-10 flex-1 flex flex-col justify-between gap-10">
+      <div className="max-w-[1440px] w-full mx-auto relative z-10 flex-1 flex flex-col justify-between gap-5 sm:gap-10">
         {/* Top Bar: Breadcrumb + Studio Tag */}
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div

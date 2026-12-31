@@ -262,14 +262,14 @@ export default function AboutDisciplines() {
         );
 
         // -----------------------------------------------------------------
-        // 2. Desktop Pinned Scroll-Driven Discipline Progression
+        // 2. Pinned Scroll-Driven Discipline Progression (Desktop & Mobile)
         // -----------------------------------------------------------------
-        if (isDesktop && stageRef.current) {
+        if (stageRef.current) {
           const pinTl = gsap.timeline({
             scrollTrigger: {
               trigger: sectionRef.current,
               start: 'top top',
-              end: '+=190%',
+              end: isDesktop ? '+=190%' : '+=140%',
               pin: stageRef.current,
               scrub: 0.65,
               anticipatePin: 1,
@@ -322,12 +322,12 @@ export default function AboutDisciplines() {
       className="relative w-full bg-[var(--bg)] border-b border-[var(--ln)] overflow-hidden !py-0"
       aria-label="Section 04: Our Disciplines — Five Strengths, One Sharp Team"
     >
-      {/* Viewport Stage: Pinned on Desktop (100svh), Fluid on Mobile */}
+      {/* Viewport Stage: Pinned on Desktop & Mobile (100svh) */}
       <div
         ref={stageRef}
-        className="relative w-full min-h-[100svh] lg:h-[100svh] lg:max-h-[1080px] flex items-center lg:items-start justify-center px-6 sm:px-10 lg:px-12 xl:px-16 py-16 lg:!pt-20 xl:!pt-24 lg:!pb-8"
+        className="relative w-full h-[100svh] lg:max-h-[1080px] flex items-center lg:items-start justify-center px-5 sm:px-10 lg:px-12 xl:px-16 pt-20 pb-6 lg:!pt-20 xl:!pt-24 lg:!pb-8"
       >
-        <div className="w-full max-w-[1640px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-4 xl:gap-8 items-center">
+        <div className="w-full max-w-[1640px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-4 xl:gap-8 items-center">
           {/* =========================================================================
               LEFT REGION: Editorial Introduction and Selector (lg:col-span-4 xl:col-span-4)
               ========================================================================= */}
@@ -335,7 +335,7 @@ export default function AboutDisciplines() {
             {/* Dominant Display Heading */}
             <h2
               ref={headingRef}
-              className="font-display font-bold text-4xl sm:text-5xl xl:text-[3.7rem] 2xl:text-[4.2rem] text-[var(--fg)] uppercase leading-[0.94] tracking-[-0.035em] mb-4"
+              className="font-display font-bold text-2xl sm:text-4xl xl:text-[3.7rem] 2xl:text-[4.2rem] text-[var(--fg)] uppercase leading-[0.94] tracking-[-0.035em] mb-1.5 lg:mb-4"
             >
               FIVE
               <br />
@@ -347,12 +347,12 @@ export default function AboutDisciplines() {
             {/* Supporting Copy */}
             <p
               ref={supportRef}
-              className="font-body text-[14.5px] sm:text-[15px] text-[var(--mut)] leading-relaxed max-w-[400px] mb-3"
+              className="hidden lg:block font-body text-[14.5px] sm:text-[15px] text-[var(--mut)] leading-relaxed max-w-[400px] mb-3"
             >
               Branding, digital marketing, websites &amp; apps, scaling &amp; CRO, and cyber security: everything your brand needs to stand out, sell, and stay protected.
             </p>
 
-            <div className="mb-5">
+            <div className="mb-1 lg:mb-5">
               <Link
                 href="/services"
                 className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--ac)] hover:text-[var(--fg)] transition-colors"
@@ -366,7 +366,7 @@ export default function AboutDisciplines() {
               ref={selectorRef}
               role="tablist"
               aria-label="Discipline Selector"
-              className="flex flex-col gap-0.5 max-w-[380px]"
+              className="hidden lg:flex flex-col gap-0.5 max-w-[380px]"
             >
               {DISCIPLINES.map((item, idx) => {
                 const isActive = activeSector === idx;
@@ -421,9 +421,9 @@ export default function AboutDisciplines() {
               ========================================================================= */}
           <div
             ref={wheelContainerRef}
-            className="lg:col-span-5 xl:col-span-5 flex items-center justify-center relative select-none py-6 lg:py-0 lg:translate-x-8 xl:translate-x-14"
+            className="lg:col-span-5 xl:col-span-5 flex items-center justify-center relative select-none py-1 lg:py-0 lg:translate-x-8 xl:translate-x-14"
           >
-            <div className="relative w-[380px] h-[380px] sm:w-[460px] sm:h-[460px] xl:w-[530px] xl:h-[530px] 2xl:w-[580px] 2xl:h-[580px] flex items-center justify-center">
+            <div className="relative w-[260px] h-[260px] sm:w-[340px] sm:h-[340px] lg:w-[460px] lg:h-[460px] xl:w-[530px] xl:h-[530px] 2xl:w-[580px] 2xl:h-[580px] flex items-center justify-center">
               {/* Outer Ambient Radial Glow */}
               <div
                 className="absolute inset-0 rounded-full pointer-events-none transition-all duration-700"

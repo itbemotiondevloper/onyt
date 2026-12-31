@@ -66,8 +66,8 @@ export default function AboutPage() {
 
         {/* 09 / 12 — OUR WORK (Hidden) */}
         {/* <AboutWorkProof /> */}
-        {/* 11 / 12 — MEET THE onyt CREW */}
-        <AboutTeam />
+        {/* 11 / 12 — MEET THE onyt CREW (Hidden) */}
+        {/* <AboutTeam /> */}
         {/* <AboutCrew /> */}
 
         {/* 10 / 12 — FAQ (INDUSTRY PAGE FAQ & TESTIMONIAL) */}
