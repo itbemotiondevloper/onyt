@@ -86,6 +86,8 @@ export default function AboutStory() {
               pin: stageRef.current,
               scrub: 0.5,
               anticipatePin: 1,
+              refreshPriority: 10,
+              invalidateOnRefresh: true,
             },
           });
 
@@ -191,6 +193,8 @@ export default function AboutStory() {
               pin: stageRef.current,
               scrub: 0.5,
               anticipatePin: 1,
+              refreshPriority: 10,
+              invalidateOnRefresh: true,
             },
           });
 
@@ -249,6 +253,7 @@ export default function AboutStory() {
             0.75
           );
         }
+        ScrollTrigger.refresh();
       }, sectionRef);
     };
 
@@ -269,7 +274,7 @@ export default function AboutStory() {
       {/* Pinned Desktop Viewport Stage */}
       <div
         ref={stageRef}
-        className="relative w-full lg:h-[100svh] lg:min-h-[600px] lg:max-h-[1080px] flex flex-col justify-between lg:overflow-hidden px-6 sm:px-10 lg:px-16"
+        className="relative w-full bg-[var(--bg)] lg:h-[100svh] lg:min-h-[600px] lg:max-h-[1080px] flex flex-col justify-between lg:overflow-hidden px-6 sm:px-10 lg:px-16"
       >
         {/* =========================================================================
             DESKTOP 1:1 REPRODUCTION CANVAS (lg: 1024px+)

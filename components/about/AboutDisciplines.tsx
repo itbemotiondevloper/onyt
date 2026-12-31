@@ -273,6 +273,8 @@ export default function AboutDisciplines() {
               pin: stageRef.current,
               scrub: 0.65,
               anticipatePin: 1,
+              refreshPriority: 5,
+              invalidateOnRefresh: true,
               onUpdate: (self) => {
                 const p = self.progress;
                 const nextIndex = Math.min(
@@ -326,7 +328,7 @@ export default function AboutDisciplines() {
       {/* Viewport Stage: Pinned on Desktop & Mobile (100svh) */}
       <div
         ref={stageRef}
-        className="relative w-full h-[100svh] lg:max-h-[1080px] flex items-center lg:items-start justify-center px-5 sm:px-10 lg:px-12 xl:px-16 pt-20 pb-6 lg:!pt-20 xl:!pt-24 lg:!pb-8"
+        className="relative w-full bg-[var(--bg)] h-[100svh] lg:max-h-[1080px] flex items-center lg:items-start justify-center px-5 sm:px-10 lg:px-12 xl:px-16 pt-20 pb-6 lg:!pt-20 xl:!pt-24 lg:!pb-8"
       >
         <div className="w-full max-w-[1640px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-6 lg:gap-4 xl:gap-8 items-center">
           {/* =========================================================================
