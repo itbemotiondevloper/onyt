@@ -78,18 +78,18 @@ export default function LatestStories({
               href={`/case-studies/${story.slug}`}
               className="group rounded-2xl border border-[var(--ln)] bg-[var(--cd)] hover:border-[var(--ac)]/65 overflow-hidden flex flex-col sm:flex-row transition-all duration-300"
             >
-              <div className="relative sm:w-[44%] aspect-[16/10] sm:aspect-auto sm:min-h-[220px] bg-[var(--bg)] overflow-hidden border-b sm:border-b-0 sm:border-r border-[var(--ln)] shrink-0">
+              <div className="relative w-full sm:w-[46%] aspect-[16/9] sm:aspect-auto sm:min-h-[210px] bg-[#070605] overflow-hidden border-b sm:border-b-0 sm:border-r border-[var(--ln)] shrink-0">
                 <Image
                   src={story.image}
                   alt={story.title}
                   fill
                   sizes="(max-width: 640px) 100vw, 24vw"
-                  className="object-cover object-top group-hover:scale-[1.04] transition-transform duration-500"
+                  className="object-contain object-center group-hover:scale-[1.03] transition-transform duration-500"
                 />
               </div>
 
               <div className="p-6 flex-1 flex flex-col justify-between gap-4">
-                <div className="space-y-2.5">
+                <div className="flex flex-col gap-2.5">
                   <div className="flex items-center justify-between gap-2 font-mono text-[10.5px] uppercase tracking-widest">
                     <span className="text-[var(--ac)] font-semibold">{story.category}</span>
                     <span className="text-[var(--mut)]">

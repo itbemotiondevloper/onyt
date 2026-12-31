@@ -1,12 +1,26 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { IndustryDetailData } from './industryDetailData';
 
 export default function IndDetailHero({ data }: { data: IndustryDetailData }) {
   const sectionRef = useRef<HTMLElement>(null);
+  const [activeStep, setActiveStep] = useState(4);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    setActiveStep(4);
+  }, [data.slug]);
+
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      setActiveStep((prev) => (prev + 1) % 5);
+    }, 2800);
+    return () => clearInterval(timer);
+  }, [isPaused]);
 
   useEffect(() => {
     let ctx: any;
@@ -93,9 +107,11 @@ export default function IndDetailHero({ data }: { data: IndustryDetailData }) {
             </div>
           </div>
 
-          {/* Right FIG. 01 Stepped Growth Chart SVG Card */}
+          {/* Right Interactive FIG. 01 Stepped Growth Chart SVG Card */}
           <div className="lg:col-span-6 ind-hero-stagger">
             <div
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
               className="relative rounded-3xl border border-white/15 bg-[#0c0a08] p-5 sm:p-7 shadow-[0_25px_70px_rgba(0,0,0,0.85)] overflow-hidden"
               style={{
                 backgroundImage:
@@ -110,67 +126,161 @@ export default function IndDetailHero({ data }: { data: IndustryDetailData }) {
                 </span>
                 <span className="inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-widest text-[#FF4D00] px-3 py-1 rounded-full border border-[#FF4D00]/30 bg-[#FF4D00]/10">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D00] animate-ping" />
-                  {data.pipelineLabel}
+                  STAGE 0{activeStep + 1} · {data.pipelineNodes[activeStep] || data.pipelineLabel}
                 </span>
               </div>
 
-              {/* Stepped Growth Chart SVG */}
-              <svg viewBox="0 0 464 275" className="w-full h-auto select-none" fill="none">
+              {/* Interactive Stepped Growth Chart SVG */}
+              <svg viewBox="0 0 464 275" className="w-full h-auto select-none overflow-visible" fill="none">
                 <defs>
                   <linearGradient id="steppedLineGrad" x1="0%" y1="100%" x2="100%" y2="0%">
                     <stop offset="0%" stopColor="#FF4D00" stopOpacity="0.4" />
                     <stop offset="100%" stopColor="#FF8540" stopOpacity="1" />
                   </linearGradient>
                   <linearGradient id="barColGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#FF4D00" stopOpacity="0.22" />
+                    <stop offset="0%" stopColor="#FF4D00" stopOpacity="0.16" />
                     <stop offset="100%" stopColor="#FF4D00" stopOpacity="0.02" />
+                  </linearGradient>
+                  <linearGradient id="barColActiveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="#FF4D00" stopOpacity="0.48" />
+                    <stop offset="100%" stopColor="#FF4D00" stopOpacity="0.06" />
                   </linearGradient>
                 </defs>
 
-                {/* Subtle Vertical Bar Columns behind each node */}
-                {nodes.map((n, i) => (
-                  <rect
-                    key={i}
-                    x={n.x - 18}
-                    y={n.y}
-                    width="36"
-                    height={265 - n.y}
-                    rx="6"
-                    fill="url(#barColGrad)"
-                    stroke="rgba(255,77,0,0.16)"
-                    strokeWidth="1"
-                  />
-                ))}
-
-                {/* Connecting Trajectory Curve */}
+                {/* Base Dashed Trajectory Line */}
                 <path
                   d={`M ${nodes.map((n) => `${n.x} ${n.y}`).join(' L ')}`}
-                  stroke="url(#steppedLineGrad)"
-                  strokeWidth="2.5"
+                  stroke="rgba(255,77,0,0.28)"
+                  strokeWidth="2"
                   strokeDasharray="5 4"
                 />
 
-                {/* 5 Glowing Concentric Target Nodes */}
-                {nodes.map((n, i) => (
-                  <g key={i} className="ind-chart-node" style={{ transformOrigin: `${n.x}px ${n.y}px` }}>
-                    <circle cx={n.x} cy={n.y} r="16" fill="rgba(255,77,0,0.14)" />
-                    <circle cx={n.x} cy={n.y} r="9" fill="#0c0a08" stroke="#FF4D00" strokeWidth="2" />
-                    <circle cx={n.x} cy={n.y} r="3.5" fill="#F2EDE6" />
-                  </g>
-                ))}
+                {/* Active Highlighted Trajectory up to Active Step */}
+                {activeStep > 0 && (
+                  <path
+                    d={`M ${nodes.slice(0, activeStep + 1).map((n) => `${n.x} ${n.y}`).join(' L ')}`}
+                    stroke="url(#steppedLineGrad)"
+                    strokeWidth="2.8"
+                    strokeLinecap="round"
+                  />
+                )}
+
+                {/* Animated Data Pulse along Active Trajectory */}
+                {activeStep > 0 && (
+                  <circle r="3" fill="#FFFFFF">
+                    <animateMotion
+                      dur="1.6s"
+                      repeatCount="indefinite"
+                      path={`M ${nodes.slice(0, activeStep + 1).map((n) => `${n.x} ${n.y}`).join(' L ')}`}
+                    />
+                  </circle>
+                )}
+
+                {/* Interactive Vertical Bar Columns & Target Nodes */}
+                {nodes.map((n, i) => {
+                  const isActive = i === activeStep;
+                  const isReached = i <= activeStep;
+                  return (
+                    <g
+                      key={i}
+                      onMouseEnter={() => setActiveStep(i)}
+                      onClick={() => setActiveStep(i)}
+                      className="cursor-pointer"
+                    >
+                      <rect
+                        x={n.x - 19}
+                        y={n.y}
+                        width="38"
+                        height={265 - n.y}
+                        rx="6"
+                        fill={isActive ? 'url(#barColActiveGrad)' : 'url(#barColGrad)'}
+                        stroke={isActive ? '#FF4D00' : isReached ? 'rgba(255,77,0,0.28)' : 'rgba(255,255,255,0.08)'}
+                        strokeWidth={isActive ? '1.5' : '1'}
+                        className="transition-all duration-300"
+                      />
+
+                      <g className="ind-chart-node" style={{ transformOrigin: `${n.x}px ${n.y}px` }}>
+                        <circle
+                          cx={n.x}
+                          cy={n.y}
+                          r={isActive ? '22' : '15'}
+                          fill={isActive ? 'rgba(255,77,0,0.22)' : 'rgba(255,77,0,0.1)'}
+                          className="transition-all duration-300"
+                        />
+                        <circle
+                          cx={n.x}
+                          cy={n.y}
+                          r={isActive ? '10' : '8.5'}
+                          fill="#0c0a08"
+                          stroke={isReached ? '#FF4D00' : 'rgba(255,255,255,0.35)'}
+                          strokeWidth={isActive ? '2.5' : '1.8'}
+                          className="transition-all duration-300"
+                        />
+                        <circle
+                          cx={n.x}
+                          cy={n.y}
+                          r={isActive ? '4.2' : '3'}
+                          fill={isActive ? '#FFFFFF' : '#F2EDE6'}
+                          className="transition-all duration-300"
+                        />
+                      </g>
+
+                      {/* Floating Stage Tag above Active Node */}
+                      {isActive && (
+                        <g transform={`translate(${Math.min(Math.max(n.x, 54), 410)}, ${Math.max(24, n.y - 30)})`}>
+                          <rect
+                            x="-46"
+                            y="-12"
+                            width="92"
+                            height="22"
+                            rx="11"
+                            fill="#16110e"
+                            stroke="#FF4D00"
+                            strokeWidth="1"
+                          />
+                          <text
+                            x="0"
+                            y="3"
+                            textAnchor="middle"
+                            fill="#F2EDE6"
+                            fontSize="9.5"
+                            fontFamily="monospace"
+                            fontWeight="600"
+                          >
+                            {`0${i + 1} · ${(data.pipelineNodes[i] || '').slice(0, 10)}`}
+                          </text>
+                        </g>
+                      )}
+                    </g>
+                  );
+                })}
               </svg>
 
-              {/* 5 Pill Labels along bottom */}
+              {/* 5 Interactive Stage Pill Selectors along bottom */}
               <div className="grid grid-cols-5 gap-1.5 pt-3 border-t border-white/10">
-                {data.pipelineNodes.map((node) => (
-                  <div
-                    key={node}
-                    className="flex items-center justify-center gap-1.5 py-1.5 px-1 rounded-full bg-white/[0.03] border border-white/10 font-mono text-[9.5px] sm:text-[10px] text-white/80 truncate"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF4D00] flex-shrink-0" />
-                    <span className="truncate">{node}</span>
-                  </div>
-                ))}
+                {data.pipelineNodes.map((node, idx) => {
+                  const isActive = idx === activeStep;
+                  return (
+                    <button
+                      key={node}
+                      type="button"
+                      onMouseEnter={() => setActiveStep(idx)}
+                      onClick={() => setActiveStep(idx)}
+                      className={`flex items-center justify-center gap-1.5 py-1.5 px-1 rounded-full border font-mono text-[9.5px] sm:text-[10px] truncate transition-all cursor-pointer ${
+                        isActive
+                          ? 'bg-[#FF4D00]/15 border-[#FF4D00] text-white font-semibold shadow-[0_0_12px_rgba(255,77,0,0.25)]'
+                          : 'bg-white/[0.03] border-white/10 text-white/65 hover:border-[#FF4D00]/50 hover:text-white'
+                      }`}
+                    >
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full flex-shrink-0 transition-transform ${
+                          isActive ? 'bg-[#FF4D00] scale-125' : 'bg-[#FF4D00]/60'
+                        }`}
+                      />
+                      <span className="truncate">{node}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>

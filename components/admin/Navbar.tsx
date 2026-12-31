@@ -35,22 +35,10 @@ const links: ILink[] = [
     permission: "manage_blogs",
   },
   {
-    label: "Forms",
-    Icon: MessageSquare,
-    permission: "manage_leads",
-    subItems: [
-      {
-        label: "Scan Requests",
-        href: "/admin/leads",
-        Icon: Inbox,
-        permission: "manage_leads",
-      },
-      {
-        label: "Contact Messages",
-        href: "/admin/contacts",
-        Icon: MessageSquare,
-        permission: "manage_contacts",
-      },],
+    label: "Enquiries",
+    href: "/admin/contacts",
+    Icon: Inbox,
+    permission: "manage_contacts",
   },
   {
     label: "Terms & Policies",

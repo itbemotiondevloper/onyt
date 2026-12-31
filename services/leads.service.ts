@@ -33,6 +33,8 @@ export const leadsService = {
     services?: string[] | string;
     message: string;
     businessName?: string;
+    companyBrief?: string;
+    source?: string;
     category?: string;
     purpose?: string;
   }) {
@@ -44,6 +46,8 @@ export const leadsService = {
       services: payload.services || [],
       message: payload.message,
       businessName: payload.businessName || '',
+      companyBrief: payload.companyBrief || '',
+      source: payload.source || 'Website Form',
       category: payload.category || '',
       purpose: payload.purpose || '',
       status: 'New',
@@ -103,7 +107,7 @@ export const leadsService = {
       const ref = collection(db, 'contactMessages');
       const q = query(ref, orderBy('createdAt', 'desc'));
       const timeoutPromise = new Promise<never>((_, reject) =>
-        setTimeout(() => reject(new Error('Contact messages fetch timeout')), 2500)
+        setTimeout(() => reject(new Error('Contact messages fetch timeout')), 5000)
       );
       const snap = await Promise.race([getDocs(q), timeoutPromise]);
       return snap.docs.map(mapLeadDoc);

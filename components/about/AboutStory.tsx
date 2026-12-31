@@ -52,13 +52,31 @@ export default function AboutStory() {
           // =========================================================================
           // DESKTOP: 4-STAGE PINNED SCROLL-DRIVEN NARRATIVE TIMELINE
           // =========================================================================
+          // Entrance as section enters viewport from the video section (prevents blank gap)
+          gsap.fromTo(
+            [ideasTextRef.current, areNothingRef.current],
+            { x: -35, opacity: 0 },
+            {
+              x: 0,
+              opacity: 1,
+              duration: 0.65,
+              stagger: 0.08,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: sectionRef.current,
+                start: 'top 72%',
+                toggleActions: 'play none none reverse',
+              },
+            }
+          );
+
           const tl = gsap.timeline({
             scrollTrigger: {
               trigger: sectionRef.current,
               start: 'top top',
-              end: '+=160%',
+              end: '+=95%',
               pin: stageRef.current,
-              scrub: 0.6,
+              scrub: 0.5,
               anticipatePin: 1,
             },
           });
@@ -72,16 +90,14 @@ export default function AboutStory() {
             });
           }
 
-          // Initial States
-          gsap.set(ideasTextRef.current, { x: -60, opacity: 0 });
-          gsap.set(areNothingRef.current, { y: 20, opacity: 0 });
-          gsap.set(plane1Ref.current, { x: -80, y: -40, opacity: 0, scale: 0.92 });
-          gsap.set(plane2Ref.current, { x: 80, y: 40, opacity: 0, scale: 0.92 });
+          // Initial States for pinned kinetic sequence
+          gsap.set(plane1Ref.current, { x: -70, y: -35, opacity: 0, scale: 0.92 });
+          gsap.set(plane2Ref.current, { x: 70, y: 35, opacity: 0, scale: 0.92 });
           gsap.set(untilTheyRef.current, { y: 20, opacity: 0 });
-          gsap.set(moveTextRef.current, { x: 100, opacity: 0 });
+          gsap.set(moveTextRef.current, { x: 90, opacity: 0 });
           gsap.set(orbitNodeRef.current, { scale: 0, opacity: 0 });
           gsap.set(lowerDividerRef.current, { scaleX: 0, transformOrigin: 'left center' });
-          gsap.set(lowerBandRef.current, { y: 30, opacity: 0 });
+          gsap.set(lowerBandRef.current, { y: 28, opacity: 0 });
 
           // ----------------------------------------------------
           // STAGE 01: The Idea (0.0 -> 0.25)

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import { IndustryDetailData } from './industryDetailData';
 
@@ -9,80 +10,105 @@ export default function IndDetailFinalCTA({ data }: { data: IndustryDetailData }
   return (
     <section
       id="next"
-      className="relative w-full py-20 sm:py-24 px-6 sm:px-10 lg:px-16 bg-[#070605]"
+      className="relative w-full !py-16 sm:!py-20 !px-6 sm:!px-10 lg:!px-16 bg-[#070605] border-t border-white/[0.08] overflow-hidden"
+      aria-label="Let's Talk"
     >
-      <div className="max-w-[1440px] mx-auto space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-6">
-          <h2
-            className="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#F2EDE6] uppercase leading-none"
-            style={{ fontFamily: 'var(--d)' }}
-          >
-            Keep <span className="text-[#FF4D00]">exploring.</span>
-          </h2>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FF4D00] hover:bg-[#FF6002] text-white font-mono text-xs uppercase tracking-wider font-bold transition-all shadow-[0_0_24px_rgba(255,77,0,0.35)]"
-          >
-            <span>Discuss your project</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </Link>
+      <div className="max-w-[1440px] w-full !mx-auto flex flex-col gap-12 sm:gap-14">
+        {/* 2-Column Split Matching Services Page FinalCTA */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+          {/* LEFT: Bold Display Headline + CTA */}
+          <div className="lg:col-span-6 flex flex-col items-start gap-6">
+            <h2
+              className="font-bold text-[#F2EDE6] leading-[0.92] tracking-[-0.04em]"
+              style={{
+                fontSize: 'clamp(44px, 5.2vw, 84px)',
+                fontFamily: 'var(--d)',
+              }}
+            >
+              Not Sure
+              <br />
+              <span className="text-[#FF4D00]">Where to Start?</span>
+            </h2>
+
+            <p
+              className="text-base text-white/65 leading-relaxed max-w-md"
+              style={{ fontFamily: 'var(--b)' }}
+            >
+              Tell us what your business is trying to achieve. We&apos;ll help you spot the highest-leverage opportunity and build the right system.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                href="/contact"
+                data-contact-popup="true"
+                className="inline-flex items-center gap-2.5 bg-[#FF4D00] hover:bg-[#FF6002] text-white text-[13.5px] font-semibold rounded-full px-8 py-4 transition-all duration-200 shadow-md shadow-[#FF4D00]/25 group"
+                style={{ fontFamily: 'var(--b)' }}
+              >
+                <span>Let&apos;s Talk About Your Business</span>
+                <span className="group-hover:translate-x-1 transition-transform duration-200">→</span>
+              </Link>
+              <Link
+                href="/industries"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/15 hover:border-[#FF4D00]/60 text-[#F2EDE6] text-[13px] font-medium transition-colors"
+                style={{ fontFamily: 'var(--b)' }}
+              >
+                <span>All Industries</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* RIGHT: Clear Direction Visual */}
+          <div className="lg:col-span-6 relative">
+            <div className="relative rounded-2xl overflow-hidden aspect-[16/10] w-full bg-[#0c0a08] shadow-xl border border-white/12">
+              <Image
+                src="/cta-clear-direction.jpg"
+                alt="Clear Direction — From fragmented ideas to structured growth systems"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover object-center"
+              />
+              <div className="absolute inset-0 bg-gradient-to-tr from-black/45 via-transparent to-transparent" />
+
+              <div className="absolute top-5 right-5 bg-[#0c0a08]/95 backdrop-blur-md px-4 py-3 rounded-xl shadow-lg border border-white/15 max-w-[205px]">
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="w-2 h-2 rounded-full bg-[#FF4D00]" />
+                  <span className="text-[10px] font-bold text-[#F2EDE6] uppercase tracking-wider">
+                    CLEAR DIRECTION
+                  </span>
+                </div>
+                <p
+                  className="text-white/65 text-[11px] leading-tight"
+                  style={{ fontFamily: 'var(--b)' }}
+                >
+                  From fragmented ideas to structured growth systems.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Full-Width Next Industry Banner Card with Giant Watermark + Custom SVG Illustration */}
+        {/* Minimal Next Industry Strip */}
         <Link
           href={data.nextIndustry.href}
-          className="group relative rounded-3xl border border-white/15 bg-[#0c0a08] hover:border-[#FF4D00]/60 transition-all duration-300 p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center overflow-hidden"
+          className="group pt-6 border-t border-white/10 flex items-center justify-between gap-4 hover:border-[#FF4D00]/50 transition-colors"
         >
-          {/* Giant Outlined Watermark on Left */}
-          <span
-            aria-hidden="true"
-            className="hidden lg:block absolute left-8 top-1/2 -translate-y-1/2 font-display text-[11rem] font-extrabold leading-none select-none pointer-events-none"
-            style={{
-              fontFamily: 'var(--d)',
-              color: 'transparent',
-              WebkitTextStroke: '1px rgba(255,77,0,0.18)',
-            }}
-          >
-            →
-          </span>
-
-          <div className="lg:col-span-7 lg:pl-28 relative z-10 space-y-3">
-            <span className="font-mono text-xs uppercase tracking-widest text-[#FF4D00] font-semibold block">
-              NEXT INDUSTRY ~&gt;
+          <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 min-w-0">
+            <span className="font-mono text-[11px] uppercase tracking-widest text-[#FF4D00] shrink-0">
+              Next Industry ~&gt;
             </span>
-            <h3
-              className="font-display text-3xl sm:text-5xl font-bold text-[#F2EDE6] uppercase tracking-tight group-hover:text-white transition-colors"
+            <span
+              className="text-xl sm:text-2xl font-bold text-[#F2EDE6] group-hover:text-[#FF4D00] transition-colors truncate"
               style={{ fontFamily: 'var(--d)' }}
             >
               {data.nextIndustry.title}
-            </h3>
-            <p className="font-body text-base text-white/65" style={{ fontFamily: 'var(--b)' }}>
-              {data.nextIndustry.subtitle}
-            </p>
+            </span>
+            <span className="text-xs sm:text-sm text-white/50 truncate hidden md:inline" style={{ fontFamily: 'var(--b)' }}>
+              — {data.nextIndustry.subtitle}
+            </span>
           </div>
-
-          {/* Right Custom SVG Illustration */}
-          <div className="lg:col-span-5 relative z-10 flex items-center justify-end">
-            <svg viewBox="0 0 320 130" className="w-full max-w-[320px] h-auto" fill="none">
-              <rect x="10" y="14" width="300" height="102" rx="16" fill="#120e0c" stroke="rgba(255,255,255,0.1)" />
-              <path d="M 42 90 Q 110 35, 175 68 T 278 36" stroke="#FF4D00" strokeWidth="2.5" strokeLinecap="round" />
-              <circle cx="42" cy="90" r="5" fill="#FF4D00" />
-              <circle cx="175" cy="68" r="5" fill="#FF4D00" />
-              <circle cx="278" cy="36" r="8" fill="rgba(255,77,0,0.22)" />
-              <circle cx="278" cy="36" r="4" fill="#F2EDE6" />
-              {[0, 1, 2, 3, 4].map((b) => (
-                <rect
-                  key={b}
-                  x={210 + b * 14}
-                  y={96 - (b % 3) * 10}
-                  width="8"
-                  height={14 + (b % 3) * 10}
-                  rx="2"
-                  fill={b === 4 ? '#FF4D00' : 'rgba(255,255,255,0.18)'}
-                />
-              ))}
-            </svg>
-          </div>
+          <span className="w-10 h-10 rounded-full border border-white/15 group-hover:border-[#FF4D00] group-hover:bg-[#FF4D00] text-[#F2EDE6] flex items-center justify-center shrink-0 transition-all">
+            <ArrowUpRight className="w-4 h-4" />
+          </span>
         </Link>
       </div>
     </section>

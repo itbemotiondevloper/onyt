@@ -1,5 +1,5 @@
-import AdminDashboardView from '@/components/admin/dashboard/AdminDashboardView';
+import { redirect } from 'next/navigation';
 
 export default function LeadsPage() {
-  return <AdminDashboardView activeTabProp="leads" />;
+  redirect('/admin/contacts');
 }

@@ -1,8 +1,66 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+
+interface HeroNode {
+  id: string;
+  label: string;
+  metric: string;
+  highlight: string;
+  kpi: string;
+  curve: string;
+  area: string;
+  bars: number[];
+  wireY: number;
+}
+
+const HERO_NODES: HeroNode[] = [
+  {
+    id: 'strategy',
+    label: 'STRATEGY',
+    metric: 'Search Visibility',
+    highlight: 'Top 1% Rank',
+    kpi: '3.2x Pipeline',
+    curve: 'M 8 122 Q 92 116, 172 16',
+    area: 'M 8 122 Q 92 116, 172 16 L 172 132 L 8 132 Z',
+    bars: [16, 22, 28, 36, 44, 56, 68, 78, 90, 100],
+    wireY: 38,
+  },
+  {
+    id: 'brand',
+    label: 'BRAND',
+    metric: 'Brand Recall',
+    highlight: '94% Lift',
+    kpi: '+180% Direct',
+    curve: 'M 8 118 C 60 112, 106 58, 172 22',
+    area: 'M 8 118 C 60 112, 106 58, 172 22 L 172 132 L 8 132 Z',
+    bars: [24, 34, 42, 52, 64, 70, 78, 86, 94, 98],
+    wireY: 88,
+  },
+  {
+    id: 'engineering',
+    label: 'ENGINEERING',
+    metric: 'Core Web Vitals',
+    highlight: '99+ Score',
+    kpi: '0.4s LCP',
+    curve: 'M 8 124 C 76 120, 118 42, 172 14',
+    area: 'M 8 124 C 76 120, 118 42, 172 14 L 172 132 L 8 132 Z',
+    bars: [28, 40, 50, 64, 74, 84, 90, 94, 98, 100],
+    wireY: 138,
+  },
+  {
+    id: 'performance',
+    label: 'PERFORMANCE',
+    metric: 'Paid & CRO',
+    highlight: '22x Peak ROAS',
+    kpi: '-27% CPL',
+    curve: 'M 8 125 Q 112 118, 172 15',
+    area: 'M 8 125 Q 112 118, 172 15 L 172 132 L 8 132 Z',
+    bars: [14, 20, 32, 46, 60, 74, 84, 90, 96, 100],
+    wireY: 188,
+  },
+];
 
 export default function SolutionsHero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -17,6 +75,20 @@ export default function SolutionsHero() {
   const layerSeoRef = useRef<HTMLDivElement>(null);
   const layerCodeRef = useRef<HTMLDivElement>(null);
   const sideTextRef = useRef<HTMLDivElement>(null);
+
+  const [activeNodeIdx, setActiveNodeIdx] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  // Auto-cycle interactive nodes unless user is hovering/interacting
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      setActiveNodeIdx((prev) => (prev + 1) % HERO_NODES.length);
+    }, 3200);
+    return () => clearInterval(timer);
+  }, [isPaused]);
+
+  const activeNode = HERO_NODES[activeNodeIdx];
 
   // Mount intro animation + subtle Parallax
   useEffect(() => {
@@ -242,27 +314,214 @@ export default function SolutionsHero() {
                   <div className="w-12" />
                 </div>
 
-                {/* Visual container */}
-                <div className="relative w-full h-[calc(100%-37px)] bg-[var(--bg)]">
-                  <Image
-                    src="/services-hero-onyt.jpg"
-                    alt="onyt Digital Studio — Strategy, Brand, Engineering & Growth"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover object-center"
+                {/* Interactive SVG & Live Growth Ecosystem */}
+                <div
+                  className="relative w-full h-[calc(100%-37px)] bg-[var(--bg)] p-4 sm:p-5 flex items-center justify-between gap-2 select-none overflow-hidden"
+                  onMouseEnter={() => setIsPaused(true)}
+                  onMouseLeave={() => setIsPaused(false)}
+                >
+                  {/* Subtle Engineering Blueprint Grid */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 opacity-20 pointer-events-none"
+                    style={{
+                      backgroundImage:
+                        'linear-gradient(to right, var(--ln) 1px, transparent 1px), linear-gradient(to bottom, var(--ln) 1px, transparent 1px)',
+                      backgroundSize: '26px 26px',
+                    }}
                   />
+
+                  {/* Left Column: 4 Interactive Capability Nodes */}
+                  <div className="relative z-10 w-[44%] flex flex-col gap-2.5">
+                    {HERO_NODES.map((node, idx) => {
+                      const isActive = idx === activeNodeIdx;
+                      return (
+                        <button
+                          key={node.id}
+                          type="button"
+                          onMouseEnter={() => setActiveNodeIdx(idx)}
+                          onClick={() => setActiveNodeIdx(idx)}
+                          className={`group relative flex items-center justify-between px-3 py-2.5 rounded-lg border text-left transition-all duration-300 cursor-pointer ${
+                            isActive
+                              ? 'bg-[var(--cd)] border-[var(--ac)] shadow-[0_0_18px_rgba(255,77,0,0.22)]'
+                              : 'bg-[var(--cd)]/70 border-[var(--ln)] hover:border-[var(--ac)]/50'
+                          }`}
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            {/* Crisp SVG Icon */}
+                            <svg
+                              viewBox="0 0 24 24"
+                              className={`w-4 h-4 shrink-0 transition-colors ${
+                                isActive ? 'text-[var(--ac)]' : 'text-[var(--fg)]/75'
+                              }`}
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.6"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
+                              {idx === 0 && (
+                                <>
+                                  <path d="M12 3L4 19h16L12 3z" />
+                                  <path d="M12 9v10M8 14l4-3 4 3" />
+                                </>
+                              )}
+                              {idx === 1 && (
+                                <>
+                                  <path d="M5 5l14 14M19 5L5 19" />
+                                  <rect x="9" y="9" width="6" height="6" rx="1" />
+                                </>
+                              )}
+                              {idx === 2 && (
+                                <>
+                                  <polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5 12 3" />
+                                  <circle cx="12" cy="12" r="2.5" />
+                                </>
+                              )}
+                              {idx === 3 && (
+                                <>
+                                  <path d="M4 18L10 12L14 15L20 6" />
+                                  <path d="M16 6h4v4" />
+                                </>
+                              )}
+                            </svg>
+                            <span
+                              className={`font-mono text-[10px] sm:text-[11px] font-semibold tracking-wider truncate transition-colors ${
+                                isActive ? 'text-[var(--fg)]' : 'text-[var(--mut)] group-hover:text-[var(--fg)]'
+                              }`}
+                            >
+                              {node.label}
+                            </span>
+                          </div>
+
+                          {/* Terminal Dot */}
+                          <span
+                            className={`w-2 h-2 rounded-full shrink-0 transition-all duration-300 ${
+                              isActive
+                                ? 'bg-[var(--ac)] shadow-[0_0_8px_#FF4D00] scale-110'
+                                : 'bg-[var(--ac)]/40'
+                            }`}
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Center SVG Wire Routing Hub */}
+                  <div className="relative z-10 w-[12%] h-[226px] flex items-center justify-center pointer-events-none">
+                    <svg viewBox="0 0 60 226" className="w-full h-full overflow-visible">
+                      {HERO_NODES.map((node, idx) => {
+                        const isActive = idx === activeNodeIdx;
+                        const pathD = `M 0 ${node.wireY} C 26 ${node.wireY}, 20 113, 34 113`;
+                        return (
+                          <g key={node.id}>
+                            <path
+                              d={pathD}
+                              fill="none"
+                              stroke={isActive ? '#FF4D00' : 'var(--ln)'}
+                              strokeWidth={isActive ? '1.8' : '1'}
+                              className="transition-all duration-300"
+                            />
+                            {isActive && (
+                              <circle r="2.5" fill="#FF4D00">
+                                <animateMotion dur="1.1s" repeatCount="indefinite" path={pathD} />
+                              </circle>
+                            )}
+                          </g>
+                        );
+                      })}
+                      {/* Hub to Chart Output Line */}
+                      <path
+                        d="M 34 113 L 60 113"
+                        fill="none"
+                        stroke="#FF4D00"
+                        strokeWidth="1.8"
+                      />
+                      {/* Central Hub Node */}
+                      <circle cx="34" cy="113" r="8" fill="var(--cd)" stroke="var(--ln)" strokeWidth="1" />
+                      <circle cx="34" cy="113" r="3.5" fill="#FF4D00" />
+                    </svg>
+                  </div>
+
+                  {/* Right Column: Live Interactive Growth Chart */}
+                  <div className="relative z-10 w-[44%] h-[226px] rounded-xl border border-[var(--ln)] bg-[var(--cd)]/90 p-3 flex flex-col justify-between overflow-hidden">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[9.5px] uppercase tracking-wider text-[var(--mut)] truncate">
+                        {activeNode.label}
+                      </span>
+                      <span className="font-mono text-[10px] font-bold text-[var(--ac)]">
+                        {activeNode.kpi}
+                      </span>
+                    </div>
+
+                    {/* SVG Growth Curve */}
+                    <svg viewBox="0 0 180 135" className="w-full flex-1 overflow-visible">
+                      <defs>
+                        <linearGradient id="heroChartArea" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#FF4D00" stopOpacity="0.32" />
+                          <stop offset="100%" stopColor="#FF4D00" stopOpacity="0" />
+                        </linearGradient>
+                      </defs>
+                      {/* Subtle Y-axis ticks */}
+                      {[25, 55, 85, 115].map((y) => (
+                        <line
+                          key={y}
+                          x1="6"
+                          y1={y}
+                          x2="174"
+                          y2={y}
+                          stroke="var(--ln)"
+                          strokeWidth="0.6"
+                          strokeDasharray="2 3"
+                        />
+                      ))}
+                      <path
+                        d={activeNode.area}
+                        fill="url(#heroChartArea)"
+                        className="transition-all duration-500"
+                      />
+                      <path
+                        d={activeNode.curve}
+                        fill="none"
+                        stroke="#FF4D00"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        className="transition-all duration-500"
+                      />
+                      <circle
+                        cx="172"
+                        cy={activeNodeIdx === 0 ? 16 : activeNodeIdx === 1 ? 22 : activeNodeIdx === 2 ? 14 : 15}
+                        r="3.2"
+                        fill="#FF4D00"
+                      />
+                    </svg>
+
+                    {/* Bottom Mini Bars */}
+                    <div className="h-7 w-full flex items-end gap-1 pt-1">
+                      {activeNode.bars.map((val, idx) => (
+                        <div
+                          key={idx}
+                          className="flex-1 rounded-t-[2px] transition-all duration-500"
+                          style={{
+                            height: `${val}%`,
+                            background: idx >= 7 ? 'var(--ac)' : 'var(--ln)',
+                            opacity: idx >= 7 ? 0.95 : 0.65,
+                          }}
+                        />
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              {/* Floating SEO pill (front right overlay) */}
+              {/* Floating Live Metric Pill (front right overlay) */}
               <div
                 ref={layerSeoRef}
-                className="absolute -bottom-3 right-6 z-30 bg-[var(--cd)]/95 backdrop-blur-md px-4 py-2.5 rounded-full shadow-xl border border-[var(--ln)] flex items-center gap-3"
+                className="absolute -bottom-3 right-6 z-30 bg-[var(--cd)]/95 backdrop-blur-md px-4 py-2.5 rounded-full shadow-xl border border-[var(--ln)] flex items-center gap-3 transition-all duration-300"
               >
                 <span className="w-2 h-2 rounded-full bg-[var(--ac)] animate-pulse" />
                 <span className="text-[11px] font-semibold text-[var(--fg)]">
-                  Search Visibility: <span className="text-[var(--ac)]">Top 1% Rank</span>
+                  {activeNode.metric}: <span className="text-[var(--ac)]">{activeNode.highlight}</span>
                 </span>
               </div>
 

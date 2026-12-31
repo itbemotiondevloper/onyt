@@ -41,7 +41,7 @@ export const ARTICLES_DATA: Record<string, ArticleData> = {
     title: 'Hornback — Scaling e-bike sales through performance marketing.',
     date: 'Case Study 01',
     category: 'Performance Marketing',
-    image: '/svc-performance.jpg',
+    image: '/Hornback case study cover-3.png',
     readTime: '3 min read',
     author: DEFAULT_AUTHOR,
     introText:
@@ -89,7 +89,7 @@ export const ARTICLES_DATA: Record<string, ArticleData> = {
     title: 'Nexus | 360° Brand Marketing — One brand campaign, from social media to hoardings.',
     date: 'Case Study 02',
     category: 'Brand Marketing',
-    image: '/brand.jpg',
+    image: '/Nexus case study cover-2.png',
     readTime: '3 min read',
     author: DEFAULT_AUTHOR,
     introText:
@@ -134,7 +134,7 @@ export const ARTICLES_DATA: Record<string, ArticleData> = {
     title: 'Raisin | Social Media & Content Creation — Bringing everyday comfort and festive style to social.',
     date: 'Case Study 03',
     category: 'Social Media & Content',
-    image: '/svc-content.jpg',
+    image: '/Raisin case study cover.png',
     readTime: '3 min read',
     author: DEFAULT_AUTHOR,
     introText:
@@ -178,7 +178,7 @@ export const ARTICLES_DATA: Record<string, ArticleData> = {
     title: 'Aqentiss | Website Performance & Lead Generation — Turning website visits into business leads.',
     date: 'Case Study 04',
     category: 'Website & CRO',
-    image: '/svc-web.jpg',
+    image: '/Aqentiss_cover.png',
     readTime: '3 min read',
     author: DEFAULT_AUTHOR,
     introText:
@@ -223,7 +223,7 @@ export const ARTICLES_DATA: Record<string, ArticleData> = {
     title: 'WanderTrust | Social Media Growth — Turning travel content into an engaged community.',
     date: 'Case Study 05',
     category: 'Social Media & Content',
-    image: '/story.jpg',
+    image: '/WanderTrust case study cover.png',
     readTime: '3 min read',
     author: DEFAULT_AUTHOR,
     introText:
@@ -270,7 +270,7 @@ export const ARTICLES_DATA: Record<string, ArticleData> = {
     title: 'Desire Beverages | Brand & Social Media Growth — Building a multi-city café brand through integrated marketing.',
     date: 'Case Study 06',
     category: 'Brand Marketing',
-    image: '/abouthero.jpeg',
+    image: '/Desire_cover.png',
     readTime: '3 min read',
     author: DEFAULT_AUTHOR,
     introText:
@@ -317,7 +317,7 @@ export const ARTICLES_DATA: Record<string, ArticleData> = {
     title: 'PetKonnect | Performance Marketing & Social Media Growth — Driving e-commerce revenue and building brand credibility.',
     date: 'Case Study 07',
     category: 'Performance Marketing',
-    image: '/cs-photo.jpg',
+    image: '/PetKonnect-case-study-cover.png',
     readTime: '3 min read',
     author: DEFAULT_AUTHOR,
     introText:
@@ -365,7 +365,7 @@ export const ARTICLES_DATA: Record<string, ArticleData> = {
     title: 'Parvati Ethnics | International Growth & Performance Marketing — Taking an Indian ethnic wear brand to global markets.',
     date: 'Case Study 08',
     category: 'Performance Marketing',
-    image: '/svc-dev.jpg',
+    image: '/Parvati case study cover.png',
     readTime: '3 min read',
     author: DEFAULT_AUTHOR,
     introText:
@@ -414,7 +414,7 @@ export const ARTICLES_DATA: Record<string, ArticleData> = {
     title: 'TakeBoost | Conversion Rate Optimisation — Turning more visitors into buyers.',
     date: 'Case Study 09',
     category: 'Website & CRO',
-    image: '/svc-seo.jpg',
+    image: '/TakeBoost-case-study-cover.png',
     readTime: '3 min read',
     author: DEFAULT_AUTHOR,
     introText:
@@ -452,5 +452,94 @@ export const ARTICLES_DATA: Record<string, ArticleData> = {
       },
     ],
     similarSlugs: ['aqentiss-website-performance-cro', 'hornback', 'petkonnect-performance-social-growth'],
+  },
+
+  'vedik-resort-social-media-lead-generation': {
+    slug: 'vedik-resort-social-media-lead-generation',
+    title: 'Vedik Resort | Social Media & Lead Generation — Where dream weddings find their venue.',
+    date: 'Case Study 10',
+    category: 'Social Media & Content',
+    image: '/Vedik Resort case study cover.png',
+    readTime: '3 min read',
+    author: DEFAULT_AUTHOR,
+    introText:
+      'Vedik Resort, a luxury wedding venue, partnered with onyt to stand out in the wedding season. Through shoots, content creation and social media, we showcased the venue and turned attention into enquiries.',
+    secondaryIntro: 'From first scroll to venue enquiry, we brought the wedding dream into view.',
+    tableOfContents: [
+      { id: 'overview', title: 'Wedding Season Showcase' },
+      { id: 'highlights', title: 'Project Highlights' },
+      { id: 'outcome', title: 'Lead Generation Impact' },
+    ],
+    sections: [
+      {
+        id: 'overview',
+        heading: 'Wedding Season Showcase',
+        paragraphs: [
+          'Through curated venue shoots, wedding-season storytelling, and consistent social media management, we turned visual appeal into high-intent venue enquiries.',
+        ],
+      },
+      {
+        id: 'highlights',
+        heading: 'Project Highlights',
+        paragraphs: ['Key deliverables and lead generation results:'],
+        bulletPoints: [
+          'Venue shoots',
+          'Content creation',
+          'Social media management',
+          'Wedding season focused storytelling',
+          '3,200 wedding enquiries at just ₹12 each',
+        ],
+      },
+      {
+        id: 'outcome',
+        heading: 'Lead Generation Impact',
+        paragraphs: ['From first scroll to venue enquiry, we brought the wedding dream into view.'],
+      },
+    ],
+    similarSlugs: ['raisin-social-media-content', 'wandertrust-social-media-growth', 'desire-beverages-brand-social-growth'],
+  },
+
+  'my-hues-performance-marketing': {
+    slug: 'my-hues-performance-marketing',
+    title: 'My Hues | Performance Marketing — Beauty that shines, ads that sell.',
+    date: 'Case Study 11',
+    category: 'Performance Marketing',
+    image: '/My_Hues_cover.png',
+    readTime: '3 min read',
+    author: DEFAULT_AUTHOR,
+    introText:
+      'My Hues, a cosmetic brand, partnered with onyt to grow sales through paid advertising. In just one month, a focused performance marketing campaign turned a modest budget into strong revenue.',
+    secondaryIntro: "Small budget, big returns: that's performance marketing done right.",
+    tableOfContents: [
+      { id: 'overview', title: 'Paid Advertising Strategy' },
+      { id: 'highlights', title: 'Project Highlights' },
+      { id: 'outcome', title: 'ROAS & Revenue' },
+    ],
+    sections: [
+      {
+        id: 'overview',
+        heading: 'Paid Advertising Strategy',
+        paragraphs: [
+          'With tight audience targeting and high-converting cosmetic ad creatives, we maximised every rupee of ad spend within the very first month.',
+        ],
+      },
+      {
+        id: 'highlights',
+        heading: 'Project Highlights',
+        paragraphs: ['Verified 1-month campaign performance:'],
+        bulletPoints: [
+          '688% ROAS in just 1 month',
+          '₹40.6K in sales generated',
+          '₹5.9K total ad spend',
+          'Nearly 7x return on every rupee',
+        ],
+      },
+      {
+        id: 'outcome',
+        heading: 'ROAS & Revenue',
+        paragraphs: ["Small budget, big returns: that's performance marketing done right."],
+      },
+    ],
+    similarSlugs: ['hornback', 'petkonnect-performance-social-growth', 'parvati-ethnics-international-growth'],
   },
 };

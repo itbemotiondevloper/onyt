@@ -63,7 +63,7 @@ export default function ContinuousKineticLine() {
       if (!gsap || !ScrollTrigger) return;
       try {
         gsap.registerPlugin(ScrollTrigger);
-      } catch {}
+      } catch { }
 
       if (!isMounted) return;
 
@@ -302,7 +302,7 @@ export default function ContinuousKineticLine() {
           try {
             const p = pathEl.getPointAtLength(dVal);
             samples.push({ dist: dVal, x: p.x, y: p.y });
-          } catch {}
+          } catch { }
         }
 
         // Find exact distance for each waypoint
@@ -351,17 +351,34 @@ export default function ContinuousKineticLine() {
         const vh = window.innerHeight;
 
         const scrollMilestones: number[] = [];
+        const processStartIdx = s1WaypointIdx >= 1 ? s1WaypointIdx - 1 : s1WaypointIdx;
+        const processBaseY =
+          s1WaypointIdx >= 0 ? waypoints[s1WaypointIdx].y : 0;
+
         for (let i = 0; i < waypoints.length; i++) {
           if (i === 0) {
             scrollMilestones.push(0);
-          } else if (i === waypoints.length - 1) {
-            scrollMilestones.push(maxScroll);
+          } else if (
+            s1WaypointIdx >= 0 &&
+            i >= processStartIdx &&
+            i <= s3WaypointIdx
+          ) {
+            // Sweep smoothly through lead-in -> 01 -> 02 -> 03 as the section moves from 84% to 48% down the viewport
+            const t =
+              (i - processStartIdx) /
+              Math.max(1, s3WaypointIdx - processStartIdx);
+            const offsetFactor = 0.84 - t * 0.36;
+            const idealScroll = mainTop + processBaseY - vh * offsetFactor;
+            const clamped = Math.max(
+              scrollMilestones[i - 1] + 20,
+              Math.min(maxScroll, idealScroll)
+            );
+            scrollMilestones.push(clamped);
           } else {
-            // Point i activates when it reaches 68% down the viewport so the line leads naturally without lagging
             const idealScroll = mainTop + waypoints[i].y - vh * 0.68;
             const clamped = Math.max(
               scrollMilestones[i - 1] + 25,
-              Math.min(maxScroll - 15 * (waypoints.length - 1 - i), idealScroll)
+              Math.min(maxScroll, idealScroll)
             );
             scrollMilestones.push(clamped);
           }
@@ -430,7 +447,7 @@ export default function ContinuousKineticLine() {
           try {
             const pt = pathEl.getPointAtLength(Math.max(0.1, clampedDist));
             nodeEl.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
-          } catch {}
+          } catch { }
         }
 
         // F. Stage Indicator Highlights Synchronization (Understand -> Strategy -> Scale)
@@ -449,9 +466,9 @@ export default function ContinuousKineticLine() {
         updatePathGeometry();
 
         stInstance = ScrollTrigger.create({
-          trigger: mainEl,
-          start: 'top top',
-          end: 'bottom bottom',
+          trigger: document.documentElement,
+          start: 0,
+          end: 'max',
           scrub: 0.6, // Silky-smooth fluid physics scrubbing on scroll and reverse
           onUpdate: (self) => {
             const currentDist = getDistanceForScroll(self.scroll());
@@ -472,7 +489,7 @@ export default function ContinuousKineticLine() {
           updatePathGeometry();
           try {
             ScrollTrigger?.refresh?.();
-          } catch {}
+          } catch { }
           const dist = getDistanceForScroll(window.scrollY);
           renderFrameAtDist(dist);
         }, 120);
@@ -497,7 +514,7 @@ export default function ContinuousKineticLine() {
       try {
         if (ctx) ctx.revert();
         if (stInstance) stInstance.kill();
-      } catch {}
+      } catch { }
     };
   }, []);
 

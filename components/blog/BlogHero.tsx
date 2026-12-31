@@ -13,9 +13,9 @@ interface BlogHeroProps {
 
 const STUDIO_PROOF = [
   { value: '₹1,500Cr+', label: 'Client Revenue' },
-  { value: '300+', label: 'Brand Launches' },
+  { value: '300+', label: 'Clients' },
   { value: '22x', label: 'Peak ROAS' },
-  { value: '9+', label: 'Global Markets' },
+  { value: '10+', label: 'Global Markets' },
 ];
 
 const CASE_STUDY_CATEGORIES = [
@@ -52,24 +52,30 @@ export default function BlogHero({
       <div className="max-w-[1440px] w-full mx-auto relative z-10 flex-1 flex flex-col justify-between gap-10">
         {/* Top Bar: Breadcrumb + Studio Tag */}
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--mut)]">
+          <div
+            className="flex items-center gap-2 text-xs uppercase tracking-widest text-[var(--mut)]"
+            style={{ fontFamily: 'var(--b)' }}
+          >
             <Link href="/" className="hover:text-[var(--fg)] transition-colors">
-              HOME
+              Home
             </Link>
             <span className="text-[var(--ac)]">~&gt;</span>
-            <span className="text-[var(--fg)] font-semibold">CASE STUDIES</span>
+            <span className="text-[var(--fg)] font-semibold">Case Studies</span>
           </div>
 
-          <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-[var(--mut)]">
+          <div
+            className="inline-flex items-center gap-2 text-[11px] uppercase tracking-widest text-[var(--mut)]"
+            style={{ fontFamily: 'var(--b)' }}
+          >
             <span className="w-2 h-2 rounded-full bg-[var(--ac)] animate-pulse" />
-            <span>VERIFIED CLIENT OUTCOMES</span>
+            <span>Verified Client Outcomes</span>
           </div>
         </div>
 
         {/* Centerpiece: Oversized Headline + Subcopy + 2x2 Proof Grid */}
         <div className="my-auto flex flex-col gap-10 lg:gap-12">
           <h1
-            className="text-5xl sm:text-7xl lg:text-[6.2vw] xl:text-[6.8rem] font-extrabold tracking-[-0.04em] text-[var(--fg)] uppercase leading-[0.88]"
+            className="text-5xl sm:text-7xl lg:text-[6.2vw] xl:text-[6.8rem] font-extrabold tracking-[-0.035em] text-[var(--fg)] leading-[0.94]"
             style={{ fontFamily: 'var(--d)' }}
           >
             Real brands.
@@ -114,7 +120,10 @@ export default function BlogHero({
                   >
                     {stat.value}
                   </span>
-                  <span className="font-mono text-[10.5px] uppercase tracking-wider text-[var(--mut)]">
+                  <span
+                    className="text-xs font-medium tracking-wide text-[var(--mut)]"
+                    style={{ fontFamily: 'var(--b)' }}
+                  >
                     {stat.label}
                   </span>
                 </div>
@@ -134,11 +143,12 @@ export default function BlogHero({
                   type="button"
                   onClick={() => handleCategoryClick(cat)}
                   aria-pressed={isAct}
-                  className={`px-3.5 py-1.5 rounded-full font-mono text-[11px] uppercase tracking-wider border transition-colors cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
                     isAct
                       ? 'bg-[var(--ac)] text-white border-[var(--ac)] font-semibold'
                       : 'bg-transparent text-[var(--mut)] border-[var(--ln)] hover:border-[var(--ac)]/60 hover:text-[var(--fg)]'
                   }`}
+                  style={{ fontFamily: 'var(--b)' }}
                 >
                   {cat}
                 </button>
@@ -154,6 +164,7 @@ export default function BlogHero({
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
                 placeholder="Search case studies..."
+                style={{ fontFamily: 'var(--b)' }}
                 className="w-full pl-10 pr-4 py-2 rounded-full border border-[var(--ln)] bg-[var(--cd)] text-sm text-[var(--fg)] placeholder:text-[var(--mut)] focus:outline-none focus:border-[var(--ac)] transition-colors"
               />
             </div>

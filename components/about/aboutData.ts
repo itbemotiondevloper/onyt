@@ -193,7 +193,7 @@ export const ABOUT_PAGE_DATA: AboutData = {
     title: 'Built to bring it all together',
     subtitle: 'A brand today has to look good, show up online and turn attention into sales. Handling these in separate places slows everything down.',
     duration: '01:48',
-    videoSrc: '/mobile.mp4',
+    videoSrc: '/logomotion-pulse-1920x1080-2.mp4',
   },
   story: {
     tag: '03 / 12 — OUR ORIGIN',

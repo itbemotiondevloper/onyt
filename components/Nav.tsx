@@ -132,20 +132,7 @@ export default function Nav() {
         </div>
 
         <div className="nr">
-          <button
-            id="tog"
-            className="tog"
-            aria-label="Toggle theme"
-            type="button"
-            onClick={toggleTheme}
-            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-          >
-            {(!mounted || theme === 'dark') ? (
-              <Sun size={18} strokeWidth={2.2} />
-            ) : (
-              <Moon size={18} strokeWidth={2.2} />
-            )}
-          </button>
+
 
           <Link className="btn nbt" href="/contact" data-contact-popup="true">
             Let’s talk ↗

@@ -174,20 +174,24 @@ export default function AboutPresence() {
                 {HIGHLIGHT_COUNTRIES.map((country) => {
                   const isSelected = activeCountry.code === country.code;
                   return (
-                    <path
-                      key={country.code}
-                      d={country.d}
-                      fill="url(#worldDotActive)"
-                      stroke={isSelected || country.isHome ? '#FF4D00' : 'rgba(255, 77, 0, 0.72)'}
-                      strokeWidth={isSelected || country.isHome ? '1.35' : '0.85'}
-                      strokeLinejoin="round"
-                      className="cursor-pointer transition-all duration-300"
-                      style={{
-                        opacity: isSelected ? 1 : 0.85,
-                      }}
-                      onMouseEnter={() => setActiveCode(country.code)}
-                      onClick={() => setActiveCode(country.code)}
-                    />
+                    <React.Fragment key={country.code}>
+                      {country.isHome && (
+                        <path d={country.d} fill="var(--bg)" />
+                      )}
+                      <path
+                        d={country.d}
+                        fill="url(#worldDotActive)"
+                        stroke={isSelected || country.isHome ? '#FF4D00' : 'rgba(255, 77, 0, 0.72)'}
+                        strokeWidth={isSelected || country.isHome ? '1.35' : '0.85'}
+                        strokeLinejoin="round"
+                        className="cursor-pointer transition-all duration-300"
+                        style={{
+                          opacity: isSelected ? 1 : 0.85,
+                        }}
+                        onMouseEnter={() => setActiveCode(country.code)}
+                        onClick={() => setActiveCode(country.code)}
+                      />
+                    </React.Fragment>
                   );
                 })}
 

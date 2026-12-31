@@ -55,6 +55,7 @@ export default function Footer() {
             <h4>Connect</h4>
             <a href="mailto:hello@onyt.in">hello@onyt.in</a>
             <a href="tel:+919033921032">+91 90339 21032</a>
+            <a href="tel:+917778888017">+91 77788 88017</a>
             <Link href="/contact" style={{ marginTop: '8px', color: 'var(--ac)' }}>
               Contact form ↗
             </Link>

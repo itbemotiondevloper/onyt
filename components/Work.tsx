@@ -8,7 +8,7 @@ const STORIES = [
     name: 'Hornback',
     meta: 'Performance Marketing · 22x ROAS · ₹18L Revenue',
     desc: 'Scaling e-bike sales from ₹6.5L to ₹18L while increasing ROAS from 6.5x to 22x in six months.',
-    img: '/svc-performance.jpg',
+    img: '/Hornback case study cover-3.png',
     art: 'a1',
   },
   {
@@ -17,7 +17,7 @@ const STORIES = [
     name: 'Nexus',
     meta: '360° Brand Marketing · Raveena Tandon Campaign',
     desc: 'One brand campaign from social media, shoots, and ads to hoardings and posters across touchpoints.',
-    img: '/brand.jpg',
+    img: '/Nexus case study cover-2.png',
     art: 'a2',
   },
   {
@@ -26,7 +26,7 @@ const STORIES = [
     name: 'Raisin',
     meta: 'Social Media & Content · Wedding & Festive Reels',
     desc: "Showcasing women's ethnic and fusion collections through curated shoots, planning, and creative reels.",
-    img: '/svc-content.jpg',
+    img: '/Raisin case study cover.png',
     art: 'a3',
   },
   {
@@ -35,7 +35,7 @@ const STORIES = [
     name: 'Aqentiss',
     meta: 'Website & CRO · +53% Traffic · +40% Leads',
     desc: 'UI revamp, web development, and 4 months of CRO turning website visits into 27% lower CPL leads.',
-    img: '/svc-web.jpg',
+    img: '/Aqentiss_cover.png',
     art: 'a4',
   },
   {
@@ -44,7 +44,7 @@ const STORIES = [
     name: 'WanderTrust',
     meta: 'Social Media Growth · 10M+ Views · 22K+ Followers',
     desc: 'Turning travel content into an engaged community with 1.5 years of organic growth & zero paid promos.',
-    img: '/story.jpg',
+    img: '/WanderTrust case study cover.png',
     art: 'a5',
   },
   {
@@ -53,7 +53,7 @@ const STORIES = [
     name: 'Desire Beverages',
     meta: 'Brand & Social Growth · 12+ Cafés · 4 Cities',
     desc: 'Building a multi-city café brand through 360° integrated online and offline marketing over 4.5+ years.',
-    img: '/abouthero.jpeg',
+    img: '/Desire_cover.png',
     art: 'a1',
   },
   {
@@ -62,7 +62,7 @@ const STORIES = [
     name: 'PetKonnect',
     meta: 'Performance & Social · ₹9.32L Revenue · 3.52x Peak ROAS',
     desc: 'Driving e-commerce revenue and growing a 24K+ Instagram pet-owner community in a competitive market.',
-    img: '/cs-photo.jpg',
+    img: '/PetKonnect-case-study-cover.png',
     art: 'a2',
   },
   {
@@ -71,7 +71,7 @@ const STORIES = [
     name: 'Parvati Ethnics',
     meta: 'International Growth · 11M+ Reach · 10+ Export Countries',
     desc: 'Taking an Indian ethnic wear brand global with 1,800+ qualified leads and expansion into USA & UK.',
-    img: '/svc-dev.jpg',
+    img: '/Parvati case study cover.png',
     art: 'a3',
   },
   {
@@ -80,8 +80,26 @@ const STORIES = [
     name: 'TakeBoost',
     meta: 'Conversion Rate Optimisation · +63% CVR · -26% Cart Drop',
     desc: '8 months of CRO, UX, and checkout funnel optimisation lifting checkout completion to 53%.',
-    img: '/svc-seo.jpg',
+    img: '/TakeBoost-case-study-cover.png',
     art: 'a4',
+  },
+  {
+    num: '10',
+    slug: 'vedik-resort-social-media-lead-generation',
+    name: 'Vedik Resort',
+    meta: 'Social Media & Lead Generation · 3,200 Enquiries · ₹12 CPL',
+    desc: 'Venue shoots, wedding-season storytelling, and social media generating 3,200 wedding enquiries at ₹12 each.',
+    img: '/Vedik Resort case study cover.png',
+    art: 'a5',
+  },
+  {
+    num: '11',
+    slug: 'my-hues-performance-marketing',
+    name: 'My Hues',
+    meta: 'Performance Marketing · 688% ROAS · ₹40.6K Sales',
+    desc: 'Focused 1-month paid advertising campaign turning ₹5.9K ad spend into ₹40.6K in sales (~7x return).',
+    img: '/My_Hues_cover.png',
+    art: 'a1',
   },
 ];
 

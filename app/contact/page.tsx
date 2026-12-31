@@ -89,20 +89,15 @@ export default function ContactPage() {
     setIsSubmitting(true);
     setSubmitStatus('idle');
     try {
-      const fullMessage = [
-        brandName.trim() ? `Brand Name: ${brandName.trim()}` : null,
-        `Company Brief: ${companyBrief.trim()}`,
-        `Project & Goals: ${message.trim()}`,
-      ]
-        .filter(Boolean)
-        .join('\n\n');
-
       await leadsService.submitContactMessage({
         name: name.trim(),
         phone: phone.trim() || 'Not provided',
         email: email.trim(),
+        businessName: brandName.trim(),
+        companyBrief: companyBrief.trim(),
         services: selectedServices.length > 0 ? selectedServices : ['General Inquiry'],
-        message: fullMessage,
+        message: message.trim(),
+        source: 'Contact Page',
       });
       setIsSubmitting(false);
       setSubmitStatus('success');
@@ -191,6 +186,15 @@ export default function ContactPage() {
                     <ArrowUpRight className="w-4 h-4" />
                   </a>
                 </div>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs text-[var(--mut)]">
+                  <a href="tel:+919033921032" className="hover:text-[var(--ac)] transition-colors">
+                    +91 90339 21032
+                  </a>
+                  <span aria-hidden="true">·</span>
+                  <a href="tel:+917778888017" className="hover:text-[var(--ac)] transition-colors">
+                    +91 77788 88017
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -215,10 +219,15 @@ export default function ContactPage() {
               </p>
             </div>
 
-            {/* Centered Compact Borderless Underline Form */}
-            <div className="w-full">
+            {/* Centered Studio Card Form */}
+            <div className="w-full rounded-3xl border border-[var(--ln)] bg-[var(--cd)] p-6 sm:p-8 lg:p-9 shadow-[0_24px_60px_rgba(0,0,0,0.22)] relative overflow-hidden">
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[var(--ac)]/70 to-transparent"
+              />
+
               {submitStatus === 'success' ? (
-                <div className="py-10 border-t border-[var(--ln)] flex flex-col items-center text-center gap-4">
+                <div className="py-10 flex flex-col items-center text-center gap-4">
                   <div className="w-11 h-11 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-500 flex items-center justify-center">
                     <Check className="w-5 h-5" />
                   </div>
@@ -239,8 +248,11 @@ export default function ContactPage() {
               ) : (
                 <form onSubmit={handleSubmit} className="flex flex-col gap-5">
                   {/* Discipline Selection */}
-                  <div className="flex flex-col items-center text-center gap-2.5">
-                    <span className="font-mono text-[10.5px] uppercase tracking-widest text-[var(--mut)] block">
+                  <div className="flex flex-col items-center text-center gap-2.5 pb-2 border-b border-[var(--ln)]">
+                    <span
+                      className="text-[11px] uppercase tracking-widest text-[var(--mut)] block"
+                      style={{ fontFamily: 'var(--b)' }}
+                    >
                       What are we building?
                     </span>
                     <div className="flex flex-wrap justify-center gap-2">
@@ -252,8 +264,8 @@ export default function ContactPage() {
                             key={service}
                             onClick={() => toggleService(service)}
                             className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer ${active
-                              ? 'bg-[var(--ac)] text-white border-[var(--ac)]'
-                              : 'bg-transparent text-[var(--fg)] border-[var(--ln)] hover:border-[var(--ac)]'
+                              ? 'bg-[var(--ac)] text-white border-[var(--ac)] shadow-[0_0_16px_rgba(255,77,0,0.3)]'
+                              : 'bg-[var(--bg)]/55 text-[var(--fg)] border-[var(--ln)] hover:border-[var(--ac)]/60'
                               }`}
                           >
                             {service}
@@ -263,8 +275,8 @@ export default function ContactPage() {
                     </div>
                   </div>
 
-                  {/* Underline Inputs: Row 1 (Name + Email) */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+                  {/* Inputs: Row 1 (Name + Email) */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <input
                       type="text"
                       required
@@ -274,7 +286,7 @@ export default function ContactPage() {
                         setName(e.target.value);
                       }}
                       placeholder="Your name *"
-                      className="w-full border-b border-[var(--ln)] bg-transparent py-2.5 text-sm sm:text-base text-[var(--fg)] placeholder:text-[var(--mut)]/35 focus:border-[var(--ac)] outline-none transition-colors"
+                      className="w-full rounded-xl border border-[var(--ln)] bg-[var(--bg)]/60 px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--mut)]/40 focus:border-[var(--ac)] outline-none transition-colors"
                     />
                     <input
                       type="email"
@@ -285,12 +297,12 @@ export default function ContactPage() {
                         setEmail(e.target.value);
                       }}
                       placeholder="Work email *"
-                      className="w-full border-b border-[var(--ln)] bg-transparent py-2.5 text-sm sm:text-base text-[var(--fg)] placeholder:text-[var(--mut)]/35 focus:border-[var(--ac)] outline-none transition-colors"
+                      className="w-full rounded-xl border border-[var(--ln)] bg-[var(--bg)]/60 px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--mut)]/40 focus:border-[var(--ac)] outline-none transition-colors"
                     />
                   </div>
 
-                  {/* Underline Inputs: Row 2 (Brand Name + Phone) */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+                  {/* Inputs: Row 2 (Brand Name + Phone) */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <input
                       type="text"
                       required
@@ -300,21 +312,21 @@ export default function ContactPage() {
                         setBrandName(e.target.value);
                       }}
                       placeholder="Brand name *"
-                      className="w-full border-b border-[var(--ln)] bg-transparent py-2.5 text-sm sm:text-base text-[var(--fg)] placeholder:text-[var(--mut)]/35 focus:border-[var(--ac)] outline-none transition-colors"
+                      className="w-full rounded-xl border border-[var(--ln)] bg-[var(--bg)]/60 px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--mut)]/40 focus:border-[var(--ac)] outline-none transition-colors"
                     />
                     <input
                       type="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="Phone or WhatsApp (Optional)"
-                      className="w-full border-b border-[var(--ln)] bg-transparent py-2.5 text-sm sm:text-base text-[var(--fg)] placeholder:text-[var(--mut)]/35 focus:border-[var(--ac)] outline-none transition-colors"
+                      className="w-full rounded-xl border border-[var(--ln)] bg-[var(--bg)]/60 px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--mut)]/40 focus:border-[var(--ac)] outline-none transition-colors"
                     />
                   </div>
 
                   {/* Company Brief (Mandatory) */}
                   <div>
                     <textarea
-                      rows={1}
+                      rows={2}
                       required
                       value={companyBrief}
                       onChange={(e) => {
@@ -322,14 +334,14 @@ export default function ContactPage() {
                         setCompanyBrief(e.target.value);
                       }}
                       placeholder="Company brief *"
-                      className="w-full border-b border-[var(--ln)] bg-transparent py-2.5 text-sm sm:text-base text-[var(--fg)] placeholder:text-[var(--mut)]/35 focus:border-[var(--ac)] outline-none transition-colors resize-none"
+                      className="w-full rounded-xl border border-[var(--ln)] bg-[var(--bg)]/60 px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--mut)]/40 focus:border-[var(--ac)] outline-none transition-colors resize-none"
                     />
                   </div>
 
                   {/* Project & Goals (No Timeline Word) */}
                   <div>
                     <textarea
-                      rows={1}
+                      rows={2}
                       required
                       value={message}
                       onChange={(e) => {
@@ -337,13 +349,22 @@ export default function ContactPage() {
                         setMessage(e.target.value);
                       }}
                       placeholder="Tell us about your project and goals *"
-                      className="w-full border-b border-[var(--ln)] bg-transparent py-2.5 text-sm sm:text-base text-[var(--fg)] placeholder:text-[var(--mut)]/35 focus:border-[var(--ac)] outline-none transition-colors resize-none"
+                      className="w-full rounded-xl border border-[var(--ln)] bg-[var(--bg)]/60 px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--mut)]/40 focus:border-[var(--ac)] outline-none transition-colors resize-none"
                     />
                   </div>
 
-                  {/* Consent + Submit */}
-                  <div className="flex flex-col gap-3.5 pt-1">
-                    <label className="flex items-start gap-3 cursor-pointer">
+                  {errorMsg && (
+                    <p className="text-xs font-mono text-[var(--ac)]">{errorMsg}</p>
+                  )}
+                  {submitStatus === 'error' && (
+                    <p className="text-xs font-mono text-rose-500">
+                      Something went wrong. Please try again or email hello@onyt.in.
+                    </p>
+                  )}
+
+                  {/* Consent + Compact Pill Submit */}
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-[var(--ln)]">
+                    <label className="flex items-start gap-2.5 cursor-pointer max-w-md">
                       <input
                         type="checkbox"
                         checked={consent}
@@ -351,9 +372,9 @@ export default function ContactPage() {
                           setErrorMsg('');
                           setConsent(e.target.checked);
                         }}
-                        className="mt-1 w-4 h-4 accent-[var(--ac)]"
+                        className="mt-0.5 w-4 h-4 accent-[var(--ac)] shrink-0"
                       />
-                      <span className="text-xs sm:text-sm text-[var(--mut)] leading-relaxed">
+                      <span className="text-xs text-[var(--mut)] leading-relaxed">
                         I agree to be contacted by onyt regarding this enquiry and acknowledge the{' '}
                         <Link
                           href="/privacy-policy"
@@ -365,19 +386,10 @@ export default function ContactPage() {
                       </span>
                     </label>
 
-                    {errorMsg && (
-                      <p className="text-xs font-mono text-[var(--ac)]">{errorMsg}</p>
-                    )}
-                    {submitStatus === 'error' && (
-                      <p className="text-xs font-mono text-rose-500">
-                        Something went wrong. Please try again or email hello@onyt.in.
-                      </p>
-                    )}
-
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="btn cursor-pointer"
+                      className="btn shrink-0 self-end sm:self-auto cursor-pointer"
                     >
                       <span>{isSubmitting ? 'Sending brief...' : 'Send project brief ↗'}</span>
                     </button>

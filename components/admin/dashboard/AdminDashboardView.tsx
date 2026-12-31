@@ -100,10 +100,12 @@ export default function AdminDashboardView({ activeTabProp }: { activeTabProp?: 
       <div className="flex items-end justify-between">
         <div>
           <h1 className="text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
-            Dashboard Overview
+            {activeTab === 'contacts' || activeTab === 'leads' ? 'Enquiries' : 'Dashboard Overview'}
           </h1>
           <p className="text-zinc-500 dark:text-zinc-400 mt-1">
-            Monitor your leads, content, and engagement metrics.
+            {activeTab === 'contacts' || activeTab === 'leads'
+              ? 'Track and manage project enquiries from your website forms.'
+              : 'Monitor your leads, content, and engagement metrics.'}
           </p>
         </div>
       </div>

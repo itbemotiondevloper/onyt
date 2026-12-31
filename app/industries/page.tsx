@@ -11,7 +11,7 @@ import IndustryGrid from '@/components/industries/IndustryGrid';
 import IndustryProcess from '@/components/industries/IndustryProcess';
 // import IndustryStats from '@/components/industries/IndustryStats';
 import IndustryCaseStudies from '@/components/industries/IndustryCaseStudies';
-import IndustryFAQSection from '@/components/industries/IndustryFAQSection';
+//import IndustryFAQSection from '@/components/industries/IndustryFAQSection';
 import IndustryFinalCTA from '@/components/industries/IndustryFinalCTA';
 import ContinuousKineticLine from '@/components/industries/ContinuousKineticLine';
 
@@ -48,8 +48,8 @@ export default function IndustriesPage() {
         {/* 6. FEATURED CASE STUDIES (Hidden) */}
         {/* <IndustryCaseStudies /> */}
 
-        {/* 7. FAQS & TESTIMONIAL */}
-        <IndustryFAQSection />
+        {/* 7. FAQS & TESTIMONIAL 
+        <IndustryFAQSection />*/}
 
         {/* 8. FINAL CTA BANNER (Hidden) */}
         {/* <IndustryFinalCTA /> */}

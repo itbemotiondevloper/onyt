@@ -25,7 +25,7 @@ const DEFAULT_CASES: CaseStudy[] = [
     metric: '22x ROAS Achieved',
     excerpt:
       'Strategic Meta performance campaigns for the Shark Tank India featured e-bike brand, cutting ad spend by 17%.',
-    featuredImage: '/svc-performance.jpg',
+    featuredImage: '/Hornback case study cover-3.png',
     tag: 'Performance Marketing',
   },
   {
@@ -36,7 +36,7 @@ const DEFAULT_CASES: CaseStudy[] = [
     metric: '+53% Traffic · +40% Leads',
     excerpt:
       'UI revamp, custom web development, and 4 months of CRO lifting engagement by 62% and lowering CPL by 27%.',
-    featuredImage: '/svc-web.jpg',
+    featuredImage: '/Aqentiss_cover.png',
     tag: 'Website & CRO',
   },
 ];
@@ -86,10 +86,10 @@ export default function CaseStudiesShowcase() {
       className="w-full bg-[var(--bg)] text-[var(--fg)] !py-12 sm:!py-16 lg:min-h-[100svh] lg:flex lg:flex-col lg:justify-center border-b border-[var(--ln)] overflow-hidden"
       aria-label="Case Studies"
     >
-      <div className="max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-16">
+      <div className="max-w-[1440px] w-full !mx-auto px-6 sm:px-10 lg:px-16 flex flex-col gap-8 sm:gap-10">
         
         {/* Header */}
-        <FadeReveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-10">
+        <FadeReveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <h2
             className="font-bold text-[var(--fg)] leading-[0.95] tracking-[-0.04em]"
             style={{
@@ -143,20 +143,20 @@ export default function CaseStudiesShowcase() {
                 </div>
 
                 {/* Bottom details & metric badge */}
-                <div className="relative z-10">
-                  <div className="inline-block bg-[var(--ac)] text-white text-[11.5px] font-bold px-3.5 py-1 rounded-full mb-3 shadow-sm">
+                <div className="relative z-10 flex flex-col items-start gap-3">
+                  <div className="inline-block bg-[var(--ac)] text-white text-[11.5px] font-bold px-3.5 py-1 rounded-full shadow-sm">
                     {item.metric}
                   </div>
 
                   <h3
-                    className="text-white font-bold leading-[1.08] tracking-tight mb-2.5 text-[24px] sm:text-[28px] line-clamp-2"
+                    className="text-white font-bold leading-[1.08] tracking-tight text-[24px] sm:text-[28px] line-clamp-2"
                     style={{ fontFamily: 'var(--d)' }}
                   >
                     {item.title}
                   </h3>
 
                   <p
-                    className="text-white/75 text-[14px] leading-relaxed mb-4 line-clamp-2"
+                    className="text-white/75 text-[14px] leading-relaxed line-clamp-2"
                     style={{ fontFamily: 'var(--b)' }}
                   >
                     {item.excerpt}

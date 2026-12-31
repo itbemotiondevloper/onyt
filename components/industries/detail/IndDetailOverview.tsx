@@ -98,7 +98,7 @@ export default function IndDetailOverview({ data }: { data: IndustryDetailData }
 
         {/* 3 Side-by-Side Scroll-Flip Perspective Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
-          {data.challenges.map((card, idx) => {
+          {data.challenges.slice(0, 3).map((card, idx) => {
             const isFlipped = !!flippedIndices[idx];
             return (
               <div

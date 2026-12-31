@@ -132,11 +132,11 @@ export default function ServicesShowcase() {
             {SERVICES_LIST.map((item, idx) => {
               const isAct = idx === activeIdx;
               return (
-                <button
+                <Link
                   key={item.num}
-                  type="button"
+                  href={item.href}
                   onMouseEnter={() => setActiveIdx(idx)}
-                  onClick={() => setActiveIdx(idx)}
+                  onFocus={() => setActiveIdx(idx)}
                   className={`group w-full py-5 px-2 sm:px-3 flex items-center justify-between gap-4 text-left transition-all cursor-pointer ${
                     isAct ? 'bg-[var(--fg)]/[0.02]' : 'hover:bg-[var(--fg)]/[0.015]'
                   }`}
@@ -175,7 +175,7 @@ export default function ServicesShowcase() {
                   >
                     <ArrowUpRight className="w-4 h-4" />
                   </span>
-                </button>
+                </Link>
               );
             })}
           </div>

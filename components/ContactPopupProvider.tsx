@@ -113,6 +113,7 @@ export default function ContactPopupProvider() {
         phone: form.phone.trim() || 'Not provided',
         services: form.services,
         message: form.message.trim(),
+        source: 'Popup Modal',
       });
       setSubmitting(false);
       setStatus('success');
@@ -167,18 +168,18 @@ export default function ContactPopupProvider() {
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <div className="pr-10">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+            <div className="pr-10 flex flex-col gap-1.5">
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight" style={{ fontFamily: 'var(--d)' }}>
                 Tell us about <span className="text-[#FF4D00]">your project.</span>
               </h2>
-              <p className="text-xs sm:text-sm text-white/60 mt-1">
+              <p className="text-xs sm:text-sm text-white/60">
                 A few lines is enough — we&apos;ll reply with honest next steps.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
+              <div className="flex flex-col gap-1.5">
                 <label className="text-xs font-semibold text-white/80">
                   Name <span className="text-[#FF4D00]">*</span>
                 </label>
@@ -192,7 +193,7 @@ export default function ContactPopupProvider() {
                 />
               </div>
 
-              <div className="space-y-1.5">
+              <div className="flex flex-col gap-1.5">
                 <label className="text-xs font-semibold text-white/80">
                   Email <span className="text-[#FF4D00]">*</span>
                 </label>
@@ -207,7 +208,7 @@ export default function ContactPopupProvider() {
               </div>
             </div>
 
-            <div className="space-y-1.5">
+            <div className="flex flex-col gap-1.5">
               <label className="text-xs font-semibold text-white/80">
                 Phone <span className="text-white/40">(optional)</span>
               </label>
@@ -215,12 +216,12 @@ export default function ContactPopupProvider() {
                 type="tel"
                 value={form.phone}
                 onChange={(e) => setForm((p) => ({ ...p, phone: e.target.value }))}
-                placeholder="+91 70225 11122"
+                placeholder="+91 00000 00000"
                 className="w-full rounded-xl border border-white/15 bg-[#070605] px-4 py-3 text-sm text-[#F2EDE6] placeholder:text-white/30 focus:border-[#FF4D00] outline-none"
               />
             </div>
 
-            <div className="space-y-2">
+            <div className="flex flex-col gap-2.5">
               <label className="text-xs font-semibold text-white/80 block">
                 What do you need help with? <span className="text-[#FF4D00]">*</span>
               </label>
@@ -232,11 +233,10 @@ export default function ContactPopupProvider() {
                       type="button"
                       key={svc}
                       onClick={() => toggleService(svc)}
-                      className={`px-3.5 py-2 rounded-xl text-xs font-medium border transition-all cursor-pointer ${
-                        active
+                      className={`px-3.5 py-2 rounded-xl text-xs font-medium border transition-all cursor-pointer ${active
                           ? 'bg-[#FF4D00] text-white border-[#FF4D00]'
                           : 'bg-[#070605] text-white/75 border-white/15 hover:border-[#FF4D00]/50'
-                      }`}
+                        }`}
                     >
                       {svc}
                     </button>
@@ -248,7 +248,7 @@ export default function ContactPopupProvider() {
               )}
             </div>
 
-            <div className="space-y-1.5">
+            <div className="flex flex-col gap-1.5">
               <label className="text-xs font-semibold text-white/80">
                 Project brief <span className="text-[#FF4D00]">*</span>
               </label>
@@ -266,14 +266,14 @@ export default function ContactPopupProvider() {
               <p className="text-xs text-rose-400">Something went wrong. Please try again or email hello@onyt.in.</p>
             )}
 
-            <div className="flex items-center justify-between gap-4 pt-2">
+            <div className="flex items-center justify-between gap-4 pt-3 border-t border-white/10">
               <span className="font-mono text-[11px] text-white/40 hidden sm:inline">
-                hello@onyt.in · +91 70225 11122
+                hello@onyt.in · +91 90339 21032 · +91 77788 88017
               </span>
               <button
                 type="submit"
                 disabled={submitting}
-                className="ml-auto inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#FF4D00] hover:bg-[#FF6002] text-white font-mono text-xs uppercase tracking-wider font-bold transition-all shadow-[0_0_24px_rgba(255,77,0,0.35)] cursor-pointer disabled:opacity-50"
+                className="!ml-auto inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#FF4D00] hover:bg-[#FF6002] text-white font-mono text-xs uppercase tracking-wider font-bold transition-all shadow-[0_0_24px_rgba(255,77,0,0.35)] cursor-pointer disabled:opacity-50"
               >
                 <span>{submitting ? 'Sending...' : 'Send message'}</span>
                 <ArrowRight className="w-4 h-4" />

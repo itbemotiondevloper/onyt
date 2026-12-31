@@ -13,6 +13,18 @@ interface Capability {
 const CAPABILITIES: Capability[] = [
   {
     num: '01',
+    title: 'Branding',
+    desc: 'Building distinctive brand identities that communicate value, create recognition, and establish a strong market presence.',
+    tags: [
+      'Brand strategy & positioning',
+      'Logo & visual identity',
+      'Packaging design',
+      'Brand Communication',
+    ],
+    href: '/services/brand-identity',
+  },
+  {
+    num: '02',
     title: 'Digital Marketing',
     desc: 'Data-driven marketing strategies that build visibility, attract the right audience, and drive measurable business growth.',
     tags: [
@@ -23,18 +35,6 @@ const CAPABILITIES: Capability[] = [
       'Email & CRM Marketing',
     ],
     href: '/services/performance-marketing',
-  },
-  {
-    num: '02',
-    title: 'Branding',
-    desc: 'Building distinctive brand identities that communicate value, create recognition, and establish a strong market presence.',
-    tags: [
-      'Brand strategy & positioning',
-      'Logo & visual identity',
-      'Packaging design',
-      'Brand Communication',
-    ],
-    href: '/services/brand-identity',
   },
   {
     num: '03',

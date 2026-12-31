@@ -59,17 +59,6 @@ const TESTIMONIALS: Testimonial[] = [
   },
   {
     num: '05',
-    company: 'Studio Client',
-    industry: 'Workflow & Delivery',
-    quote:
-      'Hardworking team with great experience and a professional workflow.',
-    author: 'Bhaumik Bhatt',
-    role: '5 ★ Google Review',
-    metricNum: '5.0 ★',
-    metricLabel: 'Verified Client',
-  },
-  {
-    num: '06',
     company: 'Social Partner',
     industry: 'Social & Product Growth',
     quote:
@@ -80,7 +69,7 @@ const TESTIMONIALS: Testimonial[] = [
     metricLabel: 'Highly Recommended',
   },
   {
-    num: '07',
+    num: '06',
     company: 'Growth Partner',
     industry: 'Brand & Results',
     quote:
@@ -137,7 +126,7 @@ export default function Testimonials() {
         </div>
       </div>
 
-      <div className="ts-bar rv">
+      {/* <div className="ts-bar rv">
         <div className="ts-bar-cell">
           <b>1500 Cr+</b>
           <span>Revenue generated</span>
@@ -154,7 +143,7 @@ export default function Testimonials() {
           <b>300+</b>
           <span>Brand flagships worked on</span>
         </div>
-      </div>
+      </div> */}
     </section>
   );
 }

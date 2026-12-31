@@ -193,7 +193,7 @@ export const INDUSTRIES_PAGE_DATA: IndustriesPageContent = {
         slug: "startups-saas",
         shortDesc: "Technical leadership, product engineering and flexible teams for founders building software products.",
         tags: ["Product Engineering", "Tech Leadership", "Scale"],
-        image: "/hero-device.jpg"
+        image: "/industries/startups-saas.jpg"
       },
       {
         id: "creators-media",
@@ -202,7 +202,7 @@ export const INDUSTRIES_PAGE_DATA: IndustriesPageContent = {
         slug: "creators-media",
         shortDesc: "Websites, portfolios, content platforms and audience tools for authors, filmmakers, publishers and media businesses.",
         tags: ["Portfolios", "Content Platforms", "Audience"],
-        image: "/svc-content.jpg"
+        image: "/industries/creators-media.jpg"
       },
       {
         id: "b2b-marketplaces-distribution",
@@ -229,7 +229,7 @@ export const INDUSTRIES_PAGE_DATA: IndustriesPageContent = {
         slug: "professional-services",
         shortDesc: "Client portals, document workflows and project tracking for accounting, legal, consulting and agency teams.",
         tags: ["Client Portals", "Workflows", "Tracking"],
-        image: "/services-hero-onyt.jpg"
+        image: "/industries/professional-services.jpg"
       },
       {
         id: "energy-solar",
@@ -238,7 +238,7 @@ export const INDUSTRIES_PAGE_DATA: IndustriesPageContent = {
         slug: "energy-solar",
         shortDesc: "Lead tracking, quotations, project management and customer visibility for solar and energy businesses.",
         tags: ["Lead Capture", "Quotations", "Operations"],
-        image: "/svc-performance.jpg"
+        image: "/industries/energy-solar.jpg"
       },
       {
         id: "manufacturing-industrial",
@@ -265,7 +265,7 @@ export const INDUSTRIES_PAGE_DATA: IndustriesPageContent = {
         slug: "retail-ecommerce",
         shortDesc: "Online stores, inventory sync and customer journeys for retailers, brands and wholesalers.",
         tags: ["Omnichannel", "Inventory Sync", "CRO"],
-        image: "/svc-dev.jpg"
+        image: "/industries/retail-ecommerce.jpg"
       },
       {
         id: "real-estate-construction",
@@ -301,7 +301,7 @@ export const INDUSTRIES_PAGE_DATA: IndustriesPageContent = {
         slug: "d2c-retail-brands",
         shortDesc: "Online stores, inventory sync and customer journeys for direct-to-consumer brands, retailers and wholesalers.",
         tags: ["Brand Story", "CRO", "Performance"],
-        image: "/brand.jpg"
+        image: "/industries/d2c-retail-brands.jpg"
       },
       {
         id: "logistics-transport",
@@ -310,7 +310,7 @@ export const INDUSTRIES_PAGE_DATA: IndustriesPageContent = {
         slug: "logistics-transport",
         shortDesc: "Shipment tracking, fleet and driver coordination and customer visibility for transporters and logistics businesses.",
         tags: ["Fleet Tracking", "Dispatch", "Visibility"],
-        image: "/data_driven.jpg"
+        image: "/industries/logistics-transport.jpg"
       },
       {
         id: "diamonds-jewellery",

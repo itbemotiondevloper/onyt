@@ -284,7 +284,7 @@ export function initMotion(): () => void {
     if (innerWidth > 900) {
       if (xw) {
         var bXw = xw.getBoundingClientRect();
-        var pXw = cl((innerHeight - bXw.top - innerHeight * 0.15) / (innerHeight * 0.9));
+        var pXw = cl((innerHeight - bXw.top - innerHeight * 0.08) / (innerHeight * 0.62));
         xw.style.transform = 'scale(' + (0.62 + 0.38 * pXw) + ')';
         xw.style.borderRadius = (40 - 14 * pXw) + 'px';
       }
@@ -390,21 +390,7 @@ export function initMotion(): () => void {
     }, { passive: true });
   }
 
-  // Contact form tags
-  document.querySelectorAll('#cc button').forEach(function(b) {
-    b.addEventListener('click', function() { b.classList.toggle('on'); });
-  });
-
-  var cf = document.getElementById('cf') as HTMLFormElement | null;
-  if (cf) {
-    cf.addEventListener('submit', function(e) {
-      e.preventDefault();
-      var okEl = document.getElementById('ok');
-      if (okEl) okEl.textContent = 'Thank you! We’ll reply within one working day.';
-      cf.reset();
-      document.querySelectorAll('#cc button').forEach(function(b) { b.classList.remove('on'); });
-    });
-  }
+  // Contact form tags (handled by React in Cta.tsx)
 
   // Cleanup handler when unmounting or re-initializing
   var cleanup = function() {

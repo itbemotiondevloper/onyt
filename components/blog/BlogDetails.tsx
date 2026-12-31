@@ -496,7 +496,7 @@ function BlogDetails({ blog }: { blog: any }) {
       </div>
 
       {/* Breadcrumb */}
-      <div className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--mut)] mb-8">
+      <div className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--mut)] !mt-3 !mb-8">
         <Link href="/" className="hover:text-[var(--fg)] transition-colors">HOME</Link>
         <span className="text-[var(--ac)]">~&gt;</span>
         <Link href="/case-studies" className="hover:text-[var(--fg)] transition-colors">CASE STUDIES</Link>
@@ -639,8 +639,8 @@ function BlogDetails({ blog }: { blog: any }) {
 
           {/* ══ FEATURED IMAGE ══ */}
           {blog.featuredImage && (
-            <div className="w-full aspect-[21/9] sm:aspect-[2/1] bg-[var(--cd)] rounded-[24px] overflow-hidden relative border border-[var(--ln)] shadow-md">
-              <Image src={blog.featuredImage} alt={blog.title} fill className="object-cover object-top" priority sizes="(max-width: 768px) 100vw, 1200px" />
+            <div className="w-full aspect-[16/9] bg-[#070605] rounded-[24px] overflow-hidden relative border border-[var(--ln)] shadow-md">
+              <Image src={blog.featuredImage} alt={blog.title} fill className="object-cover object-center" priority sizes="(max-width: 768px) 100vw, 1200px" />
             </div>
           )}
 

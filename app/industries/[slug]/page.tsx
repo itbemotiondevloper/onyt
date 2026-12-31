@@ -10,7 +10,7 @@ import { INDUSTRY_DETAILS_MAP } from '@/components/industries/detail/industryDet
 import IndDetailHero from '@/components/industries/detail/IndDetailHero';
 import IndDetailOverview from '@/components/industries/detail/IndDetailOverview';
 import IndDetailSolutions from '@/components/industries/detail/IndDetailSolutions';
-import IndDetailProcess from '@/components/industries/detail/IndDetailProcess';
+//import IndDetailProcess from '@/components/industries/detail/IndDetailProcess';
 import IndDetailCaseStudy from '@/components/industries/detail/IndDetailCaseStudy';
 import IndDetailWhyChoose from '@/components/industries/detail/IndDetailWhyChoose';
 import IndDetailFAQ from '@/components/industries/detail/IndDetailFAQ';
@@ -41,8 +41,8 @@ export default function DynamicIndustryDetailPage() {
       {/* 4. SOLUTIONS FOR THIS INDUSTRY */}
       <IndDetailSolutions data={data} />
 
-      {/* 5. PROCESS */}
-      <IndDetailProcess data={data} />
+      {/* 5. PROCESS 
+      <IndDetailProcess data={data} />*/}
 
       {/* 6. FEATURED CASE STUDY */}
       <IndDetailCaseStudy data={data} />
