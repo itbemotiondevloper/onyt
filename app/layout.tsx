@@ -9,12 +9,11 @@ export const metadata: Metadata = {
   description: 'onyt is a digital studio for performance marketing, branding, website and application development.',
   icons: {
     icon: [
-      { url: '/ONYT-06.png', type: 'image/png' },
-      { url: '/favicon.png', type: 'image/png' },
+      { url: '/onyt-square.png', type: 'image/png' },
       { url: '/favicon.ico' },
     ],
-    shortcut: '/ONYT-06.png',
-    apple: '/ONYT-06.png',
+    shortcut: '/onyt-square.png',
+    apple: '/onyt-square.png',
   },
 };
 

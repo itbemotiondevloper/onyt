@@ -97,8 +97,7 @@ export default function AboutHero() {
             </span>
           </div>
           <p className="font-body text-sm sm:text-base text-[var(--mut)] leading-relaxed max-w-md mt-6">
-            onyt is a creative and digital agency that builds brands, gets them noticed and helps them grow. We bring strategy, design, marketing and technology together, so every part of your brand works in the same direction.
-          </p>
+            Onyt is a 360° brand growth partner that builds brands, gets them noticed and helps them scale. We bring strategy, design, marketing and technology together, so every part of your brand works in the same direction.          </p>
         </div>
 
 

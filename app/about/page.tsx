@@ -11,7 +11,8 @@ import AboutStory from '@/components/about/AboutStory';
 import AboutDisciplines from '@/components/about/AboutDisciplines';
 import AboutPrinciples from '@/components/about/AboutPrinciples';
 // import AboutPeople from '@/components/about/AboutPeople';
-import AboutTeam from '@/components/about/AboutTeam';
+// import AboutTeam from '@/components/about/AboutTeam';
+import AboutCrew from '@/components/about/AboutCrew';
 import AboutPartners from '@/components/about/AboutPartners';
 import AboutPresence from '@/components/about/AboutPresence';
 // import AboutWorkProof from '@/components/about/AboutWorkProof';
@@ -65,8 +66,9 @@ export default function AboutPage() {
 
         {/* 09 / 12 — OUR WORK (Hidden) */}
         {/* <AboutWorkProof /> */}
-        {/* 11 / 12 — MEET THE onyt CREW */}
-        <AboutTeam />
+        {/* 11 / 12 — MEET THE onyt CREW (Old Hidden) */}
+        {/* <AboutTeam /> */}
+        <AboutCrew />
 
         {/* 10 / 12 — FAQ (INDUSTRY PAGE FAQ & TESTIMONIAL) */}
         <IndustryFAQSection />

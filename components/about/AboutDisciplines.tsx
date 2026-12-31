@@ -640,9 +640,9 @@ export default function AboutDisciplines() {
                     strokeWidth="1"
                   />
 
-                  {/* Straight Centered onyt Favicon Mark */}
+                  {/* Straight Centered onyt Mark */}
                   <image
-                    href="/ONYT-06.png"
+                    href="/onyt-square.png"
                     x="230"
                     y="230"
                     width="40"
