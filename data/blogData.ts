@@ -215,7 +215,7 @@ export const ARTICLES_DATA: Record<string, ArticleData> = {
         paragraphs: ['From a refreshed interface to more leads, we built a website that works harder for the business.'],
       },
     ],
-    similarSlugs: ['takeboost-conversion-rate-optimisation', 'hornback', 'nexus-360-brand-marketing'],
+    similarSlugs: ['my-hues-performance-marketing', 'hornback', 'nexus-360-brand-marketing'],
   },
 
   'wandertrust-social-media-growth': {
@@ -357,7 +357,7 @@ export const ARTICLES_DATA: Record<string, ArticleData> = {
         ],
       },
     ],
-    similarSlugs: ['hornback', 'takeboost-conversion-rate-optimisation', 'parvati-ethnics-international-growth'],
+    similarSlugs: ['hornback', 'my-hues-performance-marketing', 'parvati-ethnics-international-growth'],
   },
 
   'parvati-ethnics-international-growth': {
@@ -409,55 +409,10 @@ export const ARTICLES_DATA: Record<string, ArticleData> = {
     similarSlugs: ['hornback', 'raisin-social-media-content', 'petkonnect-performance-social-growth'],
   },
 
-  'takeboost-conversion-rate-optimisation': {
-    slug: 'takeboost-conversion-rate-optimisation',
-    title: 'TakeBoost | Conversion Rate Optimisation — Turning more visitors into buyers.',
-    date: 'Case Study 09',
-    category: 'Website & CRO',
-    image: '/TakeBoost-case-study-cover.png',
-    readTime: '3 min read',
-    author: DEFAULT_AUTHOR,
-    introText:
-      'TakeBoost, an immunity gummy vitamin brand, partnered with onyt to improve its online shopping experience. Through CRO, UX and purchase funnel optimisation, along with website development and improvements, we worked on making the journey from browsing to checkout smoother.',
-    secondaryIntro: 'From first visit to final checkout, we made every step count.',
-    tableOfContents: [
-      { id: 'overview', title: 'Funnel & Checkout Optimization' },
-      { id: 'highlights', title: 'Project Highlights' },
-      { id: 'outcome', title: 'Conversion Lift' },
-    ],
-    sections: [
-      {
-        id: 'overview',
-        heading: 'Funnel & Checkout Optimization',
-        paragraphs: [
-          'Over 8 months of focused CRO, UX refinement, and storefront engineering, we removed checkout friction and improved buyer confidence at every step.',
-        ],
-      },
-      {
-        id: 'highlights',
-        heading: 'Project Highlights',
-        paragraphs: ['Verified 8-month CRO outcomes:'],
-        bulletPoints: [
-          '63% improvement in conversion rate',
-          '67% checkout initiation rate',
-          '26% reduction in cart abandonment',
-          '53% checkout completion rate',
-          '8 months of CRO',
-        ],
-      },
-      {
-        id: 'outcome',
-        heading: 'Conversion Lift',
-        paragraphs: ['From first visit to final checkout, we made every step count.'],
-      },
-    ],
-    similarSlugs: ['aqentiss-website-performance-cro', 'hornback', 'petkonnect-performance-social-growth'],
-  },
-
   'vedik-resort-social-media-lead-generation': {
     slug: 'vedik-resort-social-media-lead-generation',
     title: 'Vedik Resort | Social Media & Lead Generation — Where dream weddings find their venue.',
-    date: 'Case Study 10',
+    date: 'Case Study 09',
     category: 'Social Media & Content',
     image: '/Vedik Resort case study cover.png',
     readTime: '3 min read',
@@ -502,7 +457,7 @@ export const ARTICLES_DATA: Record<string, ArticleData> = {
   'my-hues-performance-marketing': {
     slug: 'my-hues-performance-marketing',
     title: 'My Hues | Performance Marketing — Beauty that shines, ads that sell.',
-    date: 'Case Study 11',
+    date: 'Case Study 10',
     category: 'Performance Marketing',
     image: '/My_Hues_cover.png',
     readTime: '3 min read',

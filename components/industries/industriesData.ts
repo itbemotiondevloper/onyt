@@ -388,13 +388,13 @@ export const INDUSTRIES_PAGE_DATA: IndustriesPageContent = {
         variant: "shard"
       },
       {
-        id: "cs-takeboost",
+        id: "cs-aqentiss",
         number: "02",
-        industryTag: "Health & Wellness",
-        title: "TakeBoost",
-        summary: "8 months of conversion rate optimisation and checkout UX engineering lifting CVR by 63%.",
-        resultMetric: "+63% Conversion Rate",
-        link: "/case-studies/takeboost-conversion-rate-optimisation",
+        industryTag: "B2B Software",
+        title: "Aqentiss",
+        summary: "UI revamp, custom web development, and CRO lifting engagement by 62% and lowering CPL by 27%.",
+        resultMetric: "+40% Leads · +53% Traffic",
+        link: "/case-studies/aqentiss-website-performance-cro",
         variant: "arcs"
       }
     ]

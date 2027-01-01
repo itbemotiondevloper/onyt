@@ -76,15 +76,6 @@ const STORIES = [
   },
   {
     num: '09',
-    slug: 'takeboost-conversion-rate-optimisation',
-    name: 'TakeBoost',
-    meta: 'Conversion Rate Optimisation · +63% CVR · -26% Cart Drop',
-    desc: '8 months of CRO, UX, and checkout funnel optimisation lifting checkout completion to 53%.',
-    img: '/TakeBoost-case-study-cover.png',
-    art: 'a4',
-  },
-  {
-    num: '10',
     slug: 'vedik-resort-social-media-lead-generation',
     name: 'Vedik Resort',
     meta: 'Social Media & Lead Generation · 3,200 Enquiries · ₹12 CPL',
@@ -93,7 +84,7 @@ const STORIES = [
     art: 'a5',
   },
   {
-    num: '11',
+    num: '10',
     slug: 'my-hues-performance-marketing',
     name: 'My Hues',
     meta: 'Performance Marketing · 688% ROAS · ₹40.6K Sales',
