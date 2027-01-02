@@ -217,7 +217,7 @@ export default function SeoTools() {
           value={llmTxt}
           onChange={e => setLlmTxt(e.target.value)}
           className="w-full h-96 bg-zinc-900 dark:bg-black border border-zinc-800 rounded-2xl p-5 font-mono text-sm text-[#A78BFA] outline-none focus:border-[#7C3AED] focus:ring-1 focus:ring-[#7C3AED] resize-none mb-6 custom-scrollbar shadow-inner"
-          placeholder="# Quest For Tech / Digitory.io - LLM Information File"
+          placeholder="# onyt.in - LLM Information File"
         />
 
         <div className="flex items-center justify-between">

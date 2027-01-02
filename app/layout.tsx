@@ -21,6 +21,7 @@ const themeInit = `(function(){try{var t=localStorage.getItem('onyt-theme')||'da
 
 import SmoothScrollProvider from '@/components/services/SmoothScrollProvider';
 import ContactPopupProvider from '@/components/ContactPopupProvider';
+import GlobalSeoScripts from '@/components/GlobalSeoScripts';
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <SmoothScrollProvider>
             {children}
             <ContactPopupProvider />
+            <GlobalSeoScripts />
           </SmoothScrollProvider>
         </AuthProvider>
       </body>

@@ -2,8 +2,11 @@
 /* eslint-disable @next/next/no-img-element */
 import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { useSiteContent } from '@/hooks/useSiteContent';
 
 export default function Footer() {
+  const { data } = useSiteContent('global');
+  const f = data.footer;
   const fbigRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -48,14 +51,14 @@ export default function Footer() {
                 display: 'block',
               }}
             />
-            <p>Performance Marketing / Branding / Websites / Apps</p>
-            <p className="m">India · Working worldwide</p>
+            <p>{f.tagline}</p>
+            <p className="m">{f.location}</p>
           </div>
           <div>
             <h4>Connect</h4>
-            <a href="mailto:hello@onyt.in">hello@onyt.in</a>
-            <a href="tel:+919033921032">+91 90339 21032</a>
-            <a href="tel:+917778888017">+91 77788 88017</a>
+            <a href={`mailto:${f.email}`}>{f.email}</a>
+            <a href={`tel:${f.phone1.replace(/\s+/g, '')}`}>{f.phone1}</a>
+            <a href={`tel:${f.phone2.replace(/\s+/g, '')}`}>{f.phone2}</a>
             <Link href="/contact" style={{ marginTop: '8px', color: 'var(--ac)' }}>
               Contact form ↗
             </Link>
@@ -87,7 +90,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="fb2">
-          <span>© 2026 onyt. All rights reserved.</span>
+          <span>{f.copyright}</span>
           <div style={{ display: 'flex', alignItems: 'center', gap: '20px', flexWrap: 'wrap' }}>
             <Link href="/privacy-policy">Privacy Policy</Link>
             <Link href="/terms">Terms &amp; Conditions</Link>

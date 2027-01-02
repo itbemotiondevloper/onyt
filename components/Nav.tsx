@@ -4,7 +4,25 @@
 import React, { useEffect, useState, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Sun, Moon } from 'lucide-react';
+import { Sun, Moon, HomeIcon, Compass, LayoutGrid, Building2, Mail } from 'lucide-react';
+
+function MobileTabIcon({ href, active }: { href: string; active: boolean }) {
+  const sw = active ? 2.2 : 1.75;
+  const cls = 'w-[19px] h-[19px] shrink-0';
+  if (href === '/') return <HomeIcon size={19} strokeWidth={sw} className={cls} />;
+  if (href.startsWith('/about')) return <Compass size={19} strokeWidth={sw} className={cls} />;
+  if (href.startsWith('/services')) return <LayoutGrid size={19} strokeWidth={sw} className={cls} />;
+  if (href.startsWith('/industries')) return <Building2 size={19} strokeWidth={sw} className={cls} />;
+  return <Mail size={19} strokeWidth={sw} className={cls} />;
+}
+
+const MOBILE_TABS = [
+  { label: 'Home', href: '/', Icon: HomeIcon, match: (p: string) => p === '/' },
+  { label: 'About', href: '/about', Icon: Compass, match: (p: string) => p.startsWith('/about') },
+  { label: 'Services', href: '/services', match: (p: string) => p.startsWith('/services') },
+  { label: 'Industries', href: '/industries', match: (p: string) => p.startsWith('/industries') },
+  { label: 'Contact', href: '/contact', match: (p: string) => p.startsWith('/contact') },
+];
 
 const NAV_ITEMS = [
   { label: 'About', href: '/about', match: (p: string) => p.startsWith('/about') },
@@ -180,6 +198,25 @@ export default function Nav() {
           </button>
         </div>
       </div>
+      {/* Mobile Bottom Tab Bar (<= 900px) */}
+      <nav aria-label="Mobile" className="mobile-tab-bar">
+        <div className="mobile-tab-grid">
+          {MOBILE_TABS.map(({ label, href, Icon, match }) => {
+            const isActive = match(pathname);
+            return (
+              <Link
+                key={label}
+                href={href}
+                className={`mobile-tab-item ${isActive ? 'is-active' : ''}`}
+              >
+                {isActive && <span aria-hidden="true" className="mobile-tab-indicator" />}
+                <MobileTabIcon href={href} active={isActive} />
+                <span>{label}</span>
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
     </>
   );
 }

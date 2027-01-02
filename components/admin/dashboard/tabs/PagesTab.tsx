@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { pagesService } from '@/services/pages.service';
 import { ConfirmModalData } from '../ConfirmModal';
+import SiteContentEditor from './SiteContentEditor';
 
 interface PagesTabProps {
   showToast: (text: string, type?: 'success' | 'error' | 'info') => void;
@@ -10,6 +11,7 @@ interface PagesTabProps {
 }
 
 export default function PagesTab({ showToast, setConfirmModal }: PagesTabProps) {
+  const [subMode, setSubMode] = useState<'website' | 'policies'>('website');
   const [data, setData] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -94,7 +96,36 @@ export default function PagesTab({ showToast, setConfirmModal }: PagesTabProps) 
   };
 
   return (
-    <div className="bg-white dark:bg-[#121214] border border-zinc-200 dark:border-zinc-800/80 rounded-3xl shadow-sm overflow-hidden">
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center gap-2 border-b border-zinc-200 dark:border-zinc-800/80 pb-4">
+        <button
+          type="button"
+          onClick={() => setSubMode('website')}
+          className={`px-5 py-2.5 rounded-full text-sm font-bold transition-all cursor-pointer ${
+            subMode === 'website'
+              ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 shadow-sm'
+              : 'bg-zinc-100 dark:bg-[#1A1A1D] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+          }`}
+        >
+          Website Content (All Pages)
+        </button>
+        <button
+          type="button"
+          onClick={() => setSubMode('policies')}
+          className={`px-5 py-2.5 rounded-full text-sm font-bold transition-all cursor-pointer ${
+            subMode === 'policies'
+              ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 shadow-sm'
+              : 'bg-zinc-100 dark:bg-[#1A1A1D] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white'
+          }`}
+        >
+          Terms &amp; Policies
+        </button>
+      </div>
+
+      {subMode === 'website' ? (
+        <SiteContentEditor showToast={showToast} />
+      ) : (
+        <div className="bg-white dark:bg-[#121214] border border-zinc-200 dark:border-zinc-800/80 rounded-3xl shadow-sm overflow-hidden">
       {/* Header action */}
       <div className="p-5 border-b border-zinc-200 dark:border-zinc-800/80 flex items-center justify-between bg-zinc-50/50 dark:bg-black/20">
         <p className="text-xs text-zinc-500 dark:text-zinc-400 font-medium">
@@ -239,6 +270,8 @@ export default function PagesTab({ showToast, setConfirmModal }: PagesTabProps) 
               </div>
             </form>
           </div>
+        </div>
+      )}
         </div>
       )}
     </div>

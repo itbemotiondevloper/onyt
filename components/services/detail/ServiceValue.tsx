@@ -6,21 +6,48 @@ import { ServiceDetailData } from './serviceDetailData';
 export default function ServiceValue({ data }: { data: ServiceDetailData }) {
   const sectionRef = useRef<HTMLElement>(null);
   const introRef = useRef<HTMLParagraphElement>(null);
+  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
   const [revealProgress, setRevealProgress] = useState(0);
+  const [activeCardIdx, setActiveCardIdx] = useState(0);
 
   const words = data.overviewIntro.split(' ');
 
   useEffect(() => {
     const handleScroll = () => {
       if (!sectionRef.current) return;
-      const rect = sectionRef.current.getBoundingClientRect();
       const vh = window.innerHeight || 800;
-      const progress = Math.min(1, Math.max(0, (vh * 0.75 - rect.top) / (rect.height * 0.65)));
-      setRevealProgress(progress);
+
+      if (window.innerWidth < 1024 && introRef.current) {
+        const introRect = introRef.current.getBoundingClientRect();
+        const progress = Math.min(1, Math.max(0, (vh * 0.85 - introRect.top) / (vh * 0.48)));
+        setRevealProgress(progress);
+      } else {
+        const rect = sectionRef.current.getBoundingClientRect();
+        const progress = Math.min(1, Math.max(0, (vh * 0.75 - rect.top) / (rect.height * 0.65)));
+        setRevealProgress(progress);
+      }
+
+      // Highlight the problem card closest to viewport center
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      cardsRef.current.forEach((el, idx) => {
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const dist = Math.abs(r.top + r.height / 2 - vh * 0.5);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = idx;
+        }
+      });
+      setActiveCardIdx(bestIdx);
     };
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
 
   return (
@@ -80,30 +107,44 @@ export default function ServiceValue({ data }: { data: ServiceDetailData }) {
             <span className="text-[#FF4D00]">0{data.problems.length}</span>
           </div>
 
-          {data.problems.map((item) => (
-            <div
-              key={item.num}
-              className="p-6 sm:p-8 rounded-2xl border border-white/10 bg-[#0c0a08] hover:border-[#FF4D00]/45 transition-colors space-y-4"
-            >
-              <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-white/40">
-                <span>{item.num} · THE PROBLEM</span>
-                <span className="text-[#FF4D00]">OUR ANSWER</span>
+          {data.problems.map((item, idx) => {
+            const isCardActive = idx === activeCardIdx;
+            return (
+              <div
+                key={item.num}
+                ref={(el) => {
+                  cardsRef.current[idx] = el;
+                }}
+                className={`p-6 sm:p-8 rounded-2xl border bg-[#0c0a08] transition-all duration-300 space-y-4 ${
+                  isCardActive
+                    ? 'border-[#FF4D00]/50 shadow-[0_12px_36px_rgba(255,77,0,0.08)]'
+                    : 'border-white/10 hover:border-[#FF4D00]/45'
+                }`}
+              >
+                <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-white/40">
+                  <span>{item.num} · THE PROBLEM</span>
+                  <span className="text-[#FF4D00]">OUR ANSWER</span>
+                </div>
+
+                <p className="font-display text-lg sm:text-xl font-bold text-[#F2EDE6] leading-snug" style={{ fontFamily: 'var(--d)' }}>
+                  “{item.problem}”
+                </p>
+
+                {/* Hairline with onyt orange-to-transparent gradient segment */}
+                <div className="h-[1px] w-full bg-white/10 relative overflow-hidden">
+                  <div
+                    className={`absolute inset-y-0 left-0 bg-gradient-to-r from-[#FF4D00] to-[#FF8540] transition-all duration-500 ${
+                      isCardActive ? 'w-full' : 'w-1/3'
+                    }`}
+                  />
+                </div>
+
+                <p className="font-body text-sm sm:text-base text-white/75 leading-relaxed" style={{ fontFamily: 'var(--b)' }}>
+                  {item.answer}
+                </p>
               </div>
-
-              <p className="font-display text-lg sm:text-xl font-bold text-[#F2EDE6] leading-snug" style={{ fontFamily: 'var(--d)' }}>
-                “{item.problem}”
-              </p>
-
-              {/* Hairline with onyt orange-to-transparent gradient segment */}
-              <div className="h-[1px] w-full bg-white/10 relative overflow-hidden">
-                <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-[#FF4D00] to-[#FF8540]" />
-              </div>
-
-              <p className="font-body text-sm sm:text-base text-white/75 leading-relaxed" style={{ fontFamily: 'var(--b)' }}>
-                {item.answer}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

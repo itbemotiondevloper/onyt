@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
+import { useSiteContent } from '@/hooks/useSiteContent';
 
 interface PrincipleItem {
   num: string;
@@ -42,6 +43,9 @@ const PRINCIPLES: PrincipleItem[] = [
 ];
 
 export default function AboutPrinciples() {
+  const { data } = useSiteContent('about');
+  const pr = data.principles;
+  const principles = pr.items || PRINCIPLES;
   const sectionRef = useRef<HTMLElement>(null);
   const leftColRef = useRef<HTMLDivElement>(null);
   const leftInnerRef = useRef<HTMLDivElement>(null);
@@ -72,7 +76,7 @@ export default function AboutPrinciples() {
       if (!gsap || !ScrollTrigger) return;
       try {
         gsap.registerPlugin(ScrollTrigger);
-      } catch {}
+      } catch { }
 
       if (!isMounted || !sectionRef.current) return;
 
@@ -235,7 +239,7 @@ export default function AboutPrinciples() {
                   ref={headingTextRef}
                   className="font-display font-bold text-4xl sm:text-5xl lg:text-[3.2rem] xl:text-[3.8rem] text-[var(--fg)] tracking-[-0.035em] leading-[1.05]"
                 >
-                  What we <span className="text-[#FF4D00]">stand for.</span>
+                  {pr.headingPlain} <span className="text-[#FF4D00]">{pr.headingAccent}</span>
                 </h2>
               </div>
 
@@ -244,7 +248,7 @@ export default function AboutPrinciples() {
                 ref={introTextRef}
                 className="font-body text-base sm:text-[17px] text-[var(--mut)] max-w-sm leading-relaxed"
               >
-                Five years of experience as Astronuts, one team from first idea to final launch, and plans shaped around your business instead of a template.
+                {pr.intro}
               </p>
             </div>
           </div>
@@ -254,7 +258,7 @@ export default function AboutPrinciples() {
               Generous vertical height so each scroll reveals one row slowly
               ========================================================================= */}
           <div className="lg:col-span-7 flex flex-col w-full z-10">
-            {PRINCIPLES.map((item, idx) => (
+            {principles.map((item, idx) => (
               <div
                 key={item.num}
                 ref={(el) => {

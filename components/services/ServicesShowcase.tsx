@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { useSiteContent } from '@/hooks/useSiteContent';
 
 interface ServiceItem {
   num: string;
@@ -99,29 +100,31 @@ const SERVICES_LIST: ServiceItem[] = [
 ];
 
 export default function ServicesShowcase() {
+  const { data } = useSiteContent('services');
+  const sc = data.showcase;
   const [activeIdx, setActiveIdx] = useState(0);
   const active = SERVICES_LIST[activeIdx];
 
   return (
     <section
       id="services-showcase"
-      className="relative w-full !py-16 sm:!py-20 !px-6 sm:!px-10 lg:!px-16 border-y border-[var(--ln)] bg-[var(--bg)]"
+      className="relative w-full !py-10 sm:!py-20 !px-5 sm:!px-10 lg:!px-16 border-y border-[var(--ln)] bg-[var(--bg)]"
     >
-      <div className="max-w-[1440px] mx-auto flex flex-col gap-10">
+      <div className="max-w-[1440px] mx-auto flex flex-col gap-6 sm:gap-10">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[var(--ln)] pb-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 border-b border-[var(--ln)] pb-4 sm:pb-6">
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--fg)] leading-[0.98] max-w-2xl"
+            className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[var(--fg)] leading-[0.98] max-w-2xl"
             style={{ fontFamily: 'var(--d)' }}
           >
-            Everything your brand needs to{' '}
-            <span className="text-[var(--ac)]">get noticed and grow.</span>
+            {sc.headingPlain}{' '}
+            <span className="text-[var(--ac)]">{sc.headingAccent}</span>
           </h2>
           <p
             className="text-sm sm:text-base text-[var(--mut)] max-w-md leading-relaxed"
             style={{ fontFamily: 'var(--b)' }}
           >
-            From your first logo to your next thousand customers, onyt brings design, marketing and technology under one roof.
+            {sc.subtitle}
           </p>
         </div>
 
@@ -137,11 +140,11 @@ export default function ServicesShowcase() {
                   href={item.href}
                   onMouseEnter={() => setActiveIdx(idx)}
                   onFocus={() => setActiveIdx(idx)}
-                  className={`group w-full py-5 px-2 sm:px-3 flex items-center justify-between gap-4 text-left transition-all cursor-pointer ${
-                    isAct ? 'bg-[var(--fg)]/[0.02]' : 'hover:bg-[var(--fg)]/[0.015]'
+                  className={`group w-full py-3.5 sm:py-5 px-2 sm:px-3 flex items-center justify-between gap-4 text-left transition-all cursor-pointer ${
+                    isAct ? 'lg:bg-[var(--fg)]/[0.02]' : 'hover:bg-[var(--fg)]/[0.015]'
                   }`}
                 >
-                  <div className="flex items-center gap-4 sm:gap-5 min-w-0">
+                  <div className="flex items-center gap-3.5 sm:gap-5 min-w-0">
                     <span
                       className={`font-mono text-xs font-bold tracking-widest transition-colors ${
                         isAct ? 'text-[var(--ac)]' : 'text-[var(--mut)]'
@@ -151,10 +154,10 @@ export default function ServicesShowcase() {
                     </span>
                     <div className="min-w-0">
                       <h3
-                        className={`text-xl sm:text-2xl font-bold tracking-tight transition-all truncate ${
+                        className={`text-lg sm:text-2xl font-bold tracking-tight transition-all truncate ${
                           isAct
-                            ? 'text-[var(--fg)] translate-x-1'
-                            : 'text-[var(--mut)] group-hover:text-[var(--fg)]'
+                            ? 'text-[var(--fg)] lg:translate-x-1'
+                            : 'text-[var(--fg)]/85 lg:text-[var(--mut)] group-hover:text-[var(--fg)]'
                         }`}
                         style={{ fontFamily: 'var(--d)' }}
                       >
@@ -167,9 +170,9 @@ export default function ServicesShowcase() {
                   </div>
 
                   <span
-                    className={`w-9 h-9 rounded-full border flex items-center justify-center shrink-0 transition-all ${
+                    className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full border flex items-center justify-center shrink-0 transition-all ${
                       isAct
-                        ? 'border-[var(--ac)] bg-[var(--ac)] text-white'
+                        ? 'lg:border-[var(--ac)] lg:bg-[var(--ac)] lg:text-white border-[var(--ln)] text-[var(--fg)]'
                         : 'border-[var(--ln)] text-[var(--mut)] group-hover:border-[var(--ac)] group-hover:text-[var(--ac)]'
                     }`}
                   >
@@ -180,8 +183,8 @@ export default function ServicesShowcase() {
             })}
           </div>
 
-          {/* Right: Active Discipline Spotlight Panel */}
-          <div className="lg:col-span-6">
+          {/* Right: Active Discipline Spotlight Panel (Desktop only) */}
+          <div className="hidden lg:block lg:col-span-6">
             <div className="h-full rounded-3xl border border-[var(--ln)] bg-[var(--cd)] p-6 sm:p-10 flex flex-col justify-between gap-7 shadow-xl">
               <div className="flex flex-col gap-5">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--ln)] pb-4">

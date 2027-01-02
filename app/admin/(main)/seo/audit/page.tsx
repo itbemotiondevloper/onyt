@@ -56,7 +56,7 @@ export default function SpeedPerformanceAuditPage() {
     
     // In local development target is localhost, which Google API cannot access. We fallback to realistic simulated scores
     const targetUrl = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-      ? 'https://digitory.io' + (activePage.url || '')
+      ? 'https://onyt-site.onyt-dev.workers.dev' + (activePage.url || '')
       : window.location.origin + (activePage.url || '');
 
     try {

@@ -1,5 +1,8 @@
+'use client';
+
 /* eslint-disable @next/next/no-img-element */
 import Link from 'next/link';
+import { useSiteContent } from '@/hooks/useSiteContent';
 
 const STORIES = [
   {
@@ -95,6 +98,9 @@ const STORIES = [
 ];
 
 export default function Work() {
+  const { data } = useSiteContent('home');
+  const w = data.work;
+
   return (
     <>
       <section id="work" className="wp" style={{ padding: '0' }}>
@@ -102,15 +108,15 @@ export default function Work() {
           <div className="hd rv">
             <div>
               <h2>
-                Launches and <span style={{ color: 'var(--ac)' }}>growth stories.</span>
+                {w.headingPlain} <span style={{ color: 'var(--ac)' }}>{w.headingAccent}</span>
               </h2>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '14px' }}>
               <p>
-                Real client partnerships across 10+ countries worldwide.
+                {w.subtitle}
               </p>
               <Link href="/case-studies" className="btn">
-                See all ↗
+                {w.ctaLabel}
               </Link>
             </div>
           </div>

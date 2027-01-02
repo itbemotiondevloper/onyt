@@ -6,6 +6,7 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import Motion from '@/components/Motion';
 import { INDUSTRY_DETAILS_MAP } from '@/components/industries/detail/industryDetailData';
+import { useSiteContent } from '@/hooks/useSiteContent';
 
 import IndDetailHero from '@/components/industries/detail/IndDetailHero';
 import IndDetailOverview from '@/components/industries/detail/IndDetailOverview';
@@ -19,9 +20,13 @@ import IndDetailFinalCTA from '@/components/industries/detail/IndDetailFinalCTA'
 export default function DynamicIndustryDetailPage() {
   const params = useParams();
   const slug = (params?.slug as string) || 'manufacturing';
+  const { data: cmsIndustries } = useSiteContent('industryDetails');
 
-  // Fetch data or fallback to manufacturing
-  const data = INDUSTRY_DETAILS_MAP[slug.toLowerCase()] || INDUSTRY_DETAILS_MAP['manufacturing'];
+  // Fetch live CMS data or fallback to local default
+  const data =
+    (cmsIndustries as typeof INDUSTRY_DETAILS_MAP)?.[slug.toLowerCase()] ||
+    INDUSTRY_DETAILS_MAP[slug.toLowerCase()] ||
+    INDUSTRY_DETAILS_MAP['manufacturing'];
 
   return (
     <>

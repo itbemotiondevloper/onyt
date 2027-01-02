@@ -1,5 +1,8 @@
+'use client';
+
 /* eslint-disable @next/next/no-img-element */
 import React from 'react';
+import { useSiteContent } from '@/hooks/useSiteContent';
 
 interface Testimonial {
   num: string;
@@ -82,22 +85,25 @@ const TESTIMONIALS: Testimonial[] = [
 ];
 
 export default function Testimonials() {
+  const { data } = useSiteContent('home');
+  const items = data.testimonials.items || TESTIMONIALS;
+
   return (
     <section id="testimonials" className="ts-sec">
       <div className="hd rv">
         <div>
           <h2>What our <span style={{ color: 'var(--ac)' }}>partners say.</span></h2>
         </div>
-        <p>Verified reviews from founders, brands, and partners who build and scale with us.</p>
+        <p>{data.testimonials.subtitle}</p>
       </div>
 
       <div className="ts-marquee">
         <div className="ts-track">
-          {[...TESTIMONIALS, ...TESTIMONIALS].map((t, idx) => (
+          {[...items, ...items].map((t, idx) => (
             <div
               key={`${t.num}-${idx}`}
               className="ts-item"
-              aria-hidden={idx >= TESTIMONIALS.length}
+              aria-hidden={idx >= items.length}
             >
               <div className="ts-item-head">
                 <div className="ts-meta">

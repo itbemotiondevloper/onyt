@@ -221,7 +221,7 @@ export default function SeoEditorPage({ params }: { params: Promise<{ pageType: 
   const handleAutoGenerate = () => {
     setSeo((prev) => ({
       ...prev,
-      title: prev.title || `${pageName || 'Page'} | Digitory`,
+      title: prev.title || `${pageName || 'Page'} | onyt`,
       slug: prev.slug || pageName?.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '') || ''
     }));
   };
@@ -349,7 +349,7 @@ export default function SeoEditorPage({ params }: { params: Promise<{ pageType: 
                   value={seo.title}
                   onChange={e => setSeo({...seo, title: e.target.value})}
                   className="w-full bg-zinc-50 dark:bg-[#1A1A1D] border border-zinc-200 dark:border-zinc-800 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white transition-all text-zinc-900 dark:text-white text-sm"
-                  placeholder="E.g. Best Digital Services | Digitory"
+                  placeholder="E.g. Best Digital Services | onyt"
                 />
               </div>
 
@@ -392,7 +392,7 @@ export default function SeoEditorPage({ params }: { params: Promise<{ pageType: 
                     value={seo.canonicalUrl}
                     onChange={e => setSeo({...seo, canonicalUrl: e.target.value})}
                     className="w-full bg-zinc-50 dark:bg-[#1A1A1D] border border-zinc-200 dark:border-zinc-800 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-white transition-all text-zinc-900 dark:text-white text-sm"
-                    placeholder="https://digitory.io/..."
+                    placeholder="https://onyt.in/..."
                   />
                 </div>
                 <div>
@@ -631,11 +631,11 @@ export default function SeoEditorPage({ params }: { params: Promise<{ pageType: 
               <div className="bg-white dark:bg-zinc-900/90 p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-xs hover:shadow-md transition-shadow text-left">
                 <div className="flex items-center gap-3 mb-2">
                   <div className="w-8 h-8 bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded-full overflow-hidden flex items-center justify-center">
-                    <span className="text-xs font-black text-zinc-700 dark:text-zinc-200">DG</span>
+                    <span className="text-xs font-black text-zinc-700 dark:text-zinc-200">ON</span>
                   </div>
                   <div>
-                    <div className="text-sm text-zinc-900 dark:text-white font-medium">Digitory</div>
-                    <div className="text-[12px] text-zinc-500 dark:text-zinc-400 font-mono">https://digitory.io{pageUrl}</div>
+                    <div className="text-sm text-zinc-900 dark:text-white font-medium">onyt</div>
+                    <div className="text-[12px] text-zinc-500 dark:text-zinc-400 font-mono">https://onyt.in{pageUrl}</div>
                   </div>
                 </div>
                 <h3 className="text-blue-700 dark:text-blue-400 text-base font-semibold hover:underline cursor-pointer truncate">
@@ -659,7 +659,7 @@ export default function SeoEditorPage({ params }: { params: Promise<{ pageType: 
                   )}
                 </div>
                 <div className="p-4">
-                  <div className="text-zinc-400 dark:text-zinc-500 text-[10px] font-bold uppercase tracking-wider mb-1 font-mono">digitory.io</div>
+                  <div className="text-zinc-400 dark:text-zinc-500 text-[10px] font-bold uppercase tracking-wider mb-1 font-mono">onyt.in</div>
                   <div className="font-extrabold text-zinc-900 dark:text-white leading-snug truncate text-base">
                     {seo.twitterCard.title || seo.openGraph.title || seo.title || 'Social Title Example'}
                   </div>

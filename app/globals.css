@@ -1,5 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..500;1,9..40,400..500&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
+@layer theme, base, components, utilities;
+
 @theme {
   --font-d: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-b: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -60,15 +62,39 @@
   }
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0
-}
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0
+  }
 
-html {
-  scroll-padding-top: env(safe-area-inset-top, 0px);
-  overflow-x: clip;
-  max-width: 100%
+  html {
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+    overflow-x: clip;
+    max-width: 100%
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font: 400 16px/1.6 var(--b);
+    overflow-x: clip;
+    transition: background .5s, color .5s
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--d);
+    font-weight: 700;
+    letter-spacing: -.03em;
+    line-height: 1.05
+  }
 }
 
 html.lenis,
@@ -88,14 +114,6 @@ html.lenis body {
   overflow: hidden
 }
 
-body {
-  background: var(--bg);
-  color: var(--fg);
-  font: 400 16px/1.6 var(--b);
-  overflow-x: clip;
-  transition: background .5s, color .5s
-}
-
 body::before {
   content: "";
   position: fixed;
@@ -103,20 +121,6 @@ body::before {
   height: env(safe-area-inset-top, 0px);
   background: var(--bg);
   z-index: 49
-}
-
-a {
-  color: inherit;
-  text-decoration: none
-}
-
-h1,
-h2,
-h3 {
-  font-family: var(--d);
-  font-weight: 700;
-  letter-spacing: -.03em;
-  line-height: 1.05
 }
 
 .font-display {
@@ -1513,9 +1517,12 @@ footer {
     grid-template-columns: 1fr
   }
 
-  .sv,
+  .sv {
+    grid-template-columns: 1fr
+  }
+
   .ts {
-    grid-template-columns: 1fr 1fr
+    grid-template-columns: 1fr
   }
 
   .w1,
@@ -1928,33 +1935,30 @@ body.ld .ln+.ln span {
 
 @media (max-width:900px) {
   .ws {
-    height: auto;
-    position: relative;
+    height: 100svh;
+    position: sticky;
     top: 0;
-    overflow: visible;
-    padding: 0 0 40px
+    overflow: hidden;
+    padding: 72px 0 76px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
 
   .wt {
-    overflow-x: auto;
-    width: auto;
-    scroll-snap-type: x mandatory;
-    padding-bottom: 8px;
+    overflow: visible;
+    width: max-content;
+    padding-bottom: 0;
   }
 
   .hc {
     flex-basis: 84vw;
     height: auto;
-    min-height: 360px;
-    scroll-snap-align: start
+    min-height: 340px;
   }
 
   .hc img {
-    height: 210px;
-  }
-
-  .xw {
-    transform: none !important;
+    height: 200px;
   }
 }
 
@@ -2192,7 +2196,8 @@ body.ld .hlg {
 
 @media (max-width:900px) {
   .hb2 {
-    grid-template-columns: 1fr
+    grid-template-columns: 1fr;
+    padding-bottom: 82px;
   }
 
   .sc2 {
@@ -3861,15 +3866,21 @@ body.mo .mm a.mx {
   color: var(--ac)
 }
 
-@media (max-width:900px) {
+/* Mobile Bottom Tab Bar */
+.mobile-tab-bar {
+  display: none;
+}
 
+@media (max-width:900px) {
   .nv,
-  .nbt {
-    display: none
+  .bgb {
+    display: none !important;
   }
 
-  .bgb {
-    display: block
+  .nbt {
+    display: inline-flex !important;
+    padding: 8px 14px !important;
+    font-size: 11.5px !important;
   }
 
   .nb {
@@ -3878,6 +3889,70 @@ body.mo .mm a.mx {
 
   .fcols {
     grid-template-columns: 1fr 1fr
+  }
+
+  footer,
+  .ft {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .mobile-tab-bar {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 110;
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--ln);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .mobile-tab-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    height: 64px;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0 4px;
+  }
+
+  .mobile-tab-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--mut);
+    transition: color 0.2s ease;
+    text-decoration: none;
+  }
+
+  .mobile-tab-item.is-active {
+    color: var(--ac);
+    font-weight: 600;
+  }
+
+  .mobile-tab-item svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+    flex-shrink: 0;
+    stroke: currentColor;
+  }
+
+  .mobile-tab-indicator {
+    position: absolute;
+    top: 0;
+    width: 32px;
+    height: 2px;
+    border-radius: 9999px;
+    background: var(--ac);
   }
 }
 

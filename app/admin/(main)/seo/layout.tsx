@@ -10,6 +10,7 @@ export default function SeoLayout({ children }: { children: React.ReactNode }) {
   const tabs = [
     { name: 'Dashboard', path: '/admin/seo' },
     { name: 'Pages List', path: '/admin/seo/pages' },
+    { name: 'Schema Templates', path: '/admin/seo/templates' },
     { name: 'Redirects (301/302)', path: '/admin/seo/redirects' },
     { name: 'Speed & Performance Audit', path: '/admin/seo/audit' },
     { name: 'Analytics & Pixels', path: '/admin/seo/analytics' },
@@ -23,14 +24,14 @@ export default function SeoLayout({ children }: { children: React.ReactNode }) {
         <p className="text-zinc-500 dark:text-zinc-400">Manage your website's search engine presence, metadata, schemas, and redirects.</p>
       </div>
 
-      <div className="flex gap-2 border-b border-zinc-200 dark:border-zinc-800/80 pb-4 overflow-x-auto custom-scrollbar">
+      <div className="flex flex-wrap gap-2 border-b border-zinc-200 dark:border-zinc-800/80 pb-4">
         {tabs.map((tab) => {
           const isActive = pathname === tab.path || (tab.path !== '/admin/seo' && pathname.startsWith(tab.path));
           return (
             <Link
               key={tab.path}
               href={tab.path}
-              className={`px-5 py-2.5 rounded-full text-sm font-bold whitespace-nowrap transition-all duration-200 ${
+              className={`px-4 py-2 rounded-full text-[13px] font-bold whitespace-nowrap transition-all duration-200 ${
                 isActive 
                   ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-950 shadow-sm font-extrabold' 
                   : 'bg-zinc-100 dark:bg-[#1A1A1D] text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-[#252528] hover:text-zinc-900 dark:hover:text-white'

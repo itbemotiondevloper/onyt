@@ -32,7 +32,7 @@ export async function generateSeoMetadata(pageType: string, idOrSlug: string, fa
     const docRef = doc(db, 'seo', idOrSlug);
     // Strict timeout for SSR to ensure zero delay if Firestore connection is slow/offline
     const timeoutPromise = new Promise<never>((_, reject) =>
-      setTimeout(() => reject(new Error('SEO fetch timeout')), 800)
+      setTimeout(() => reject(new Error('SEO fetch timeout')), 4000)
     );
     const snap = await Promise.race([getDoc(docRef), timeoutPromise]);
     
@@ -95,7 +95,7 @@ export async function generateSeoMetadata(pageType: string, idOrSlug: string, fa
       title: customizeTitle(fallback.title)
     } as Metadata;
     // Cache the fallback briefly so subsequent requests don't retry immediately
-    seoCache.set(cacheKey, { data: res, expiresAt: Date.now() + 15000 });
+    seoCache.set(cacheKey, { data: res, expiresAt: Date.now() + 2000 });
     return res;
   }
 }

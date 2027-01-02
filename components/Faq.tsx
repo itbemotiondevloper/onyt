@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { useSiteContent } from '@/hooks/useSiteContent';
 
 interface FAQ {
   num: string;
@@ -43,6 +44,9 @@ const FAQS: FAQ[] = [
 ];
 
 export default function Faq() {
+  const { data } = useSiteContent('home');
+  const faqData = data.faq;
+  const faqs = faqData.items || FAQS;
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   const toggle = (idx: number) => {
@@ -54,9 +58,9 @@ export default function Faq() {
       <div className="faq-wrap">
         {/* Left Sticky Column */}
         <div className="faq-left rv">
-          <h2>Got questions? We have <span style={{ color: 'var(--ac)' }}>clear answers.</span></h2>
+          <h2>{faqData.headingPlain} <span style={{ color: 'var(--ac)' }}>{faqData.headingAccent}</span></h2>
           <p>
-            Transparent details on how we build, our sprint velocity, pricing models, and full IP ownership.
+            {faqData.subtitle}
           </p>
           <div className="faq-cta-box">
             <span className="faq-cta-label">Have a custom question?</span>
@@ -68,7 +72,7 @@ export default function Faq() {
 
         {/* Right Accordion List */}
         <div className="faq-accordion rv">
-          {FAQS.map((faq, idx) => {
+          {faqs.map((faq, idx) => {
             const isOpen = openIdx === idx;
             return (
               <div

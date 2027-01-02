@@ -3,8 +3,11 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { INDUSTRIES_PAGE_DATA } from './industriesData';
+import { useSiteContent } from '@/hooks/useSiteContent';
 
 export default function IndustryHero() {
+  const { data } = useSiteContent('industries');
+  const ih = data.hero;
   const { hero } = INDUSTRIES_PAGE_DATA;
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
@@ -96,10 +99,9 @@ export default function IndustryHero() {
         <div>
           <div className="rv">
             <h1 className="ind-hero-h1">
-              <span>Industry</span>
-              <span>expertise</span>
-              <span>that scales</span>
-              <span className="acc">brands.</span>
+              <span>{ih.headlineLine1}</span>
+              <span>{ih.headlineLine2}</span>
+              <span className="acc">{ih.headlineAccent}</span>
             </h1>
           </div>
         </div>
@@ -107,11 +109,11 @@ export default function IndustryHero() {
         {/* COLUMN 2: Center-Right Narrative & Explore Action */}
         <div className="ind-hero-mid rv">
           <p>
-            {hero.body}
+            {ih.description || hero.body}
           </p>
 
           <a href="#explorer" className="pill">
-            <span>Explore Industries ↘</span>
+            <span>{ih.ctaLabel}</span>
           </a>
         </div>
 

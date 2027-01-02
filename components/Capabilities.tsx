@@ -1,6 +1,9 @@
+'use client';
+
 /* eslint-disable @next/next/no-img-element */
 import React from 'react';
 import Link from 'next/link';
+import { useSiteContent } from '@/hooks/useSiteContent';
 
 interface Capability {
   num: string;
@@ -78,6 +81,10 @@ const CAPABILITIES: Capability[] = [
 ];
 
 export default function Capabilities() {
+  const { data } = useSiteContent('home');
+  const cap = data.capabilities;
+  const items = cap.items || CAPABILITIES;
+
   return (
     <section className="caps-sec" id="capabilities">
       <div className="rv" style={{ marginBottom: '32px' }}>
@@ -91,28 +98,28 @@ export default function Capabilities() {
             maxWidth: '920px',
           }}
         >
-          Engineered for <span style={{ color: 'var(--ac)' }}>compound growth</span> &amp; category leadership.
+          {cap.headingPlain} <span style={{ color: 'var(--ac)' }}>{cap.headingAccent}</span> {cap.headingSuffix}
         </h2>
       </div>
 
       <div className="caps-list">
-        {CAPABILITIES.map((cap) => (
+        {items.map((capItem) => (
           <Link
-            key={cap.num}
-            href={cap.href}
+            key={capItem.num}
+            href={capItem.href}
             className="caps-row"
-            aria-label={`${cap.title} services`}
+            aria-label={`${capItem.title} services`}
           >
             <div className="caps-row-left">
-              <span className="caps-num">{cap.num}</span>
+              <span className="caps-num">{capItem.num}</span>
               <div className="caps-info">
-                <h3>{cap.title}</h3>
-                <p>{cap.desc}</p>
+                <h3>{capItem.title}</h3>
+                <p>{capItem.desc}</p>
               </div>
             </div>
 
             <div className="caps-tags">
-              {cap.tags.map((tag, idx) => (
+              {capItem.tags.map((tag, idx) => (
                 <span key={idx} className="caps-pill">{tag}</span>
               ))}
             </div>
@@ -131,10 +138,10 @@ export default function Capabilities() {
         <div className="caps-strip-top">
           <div className="strip-live-badge">
             <span className="live-ping-dot"></span>
-            <span>Clientele ranging internationally</span>
+            <span>{cap.stripBadge}</span>
           </div>
           <div className="strip-status">
-            <span>India · UAE · UK · USA · Norway · Greece · Australia · Canada · Bahrain</span>
+            <span>{cap.stripCountries}</span>
           </div>
         </div>
 

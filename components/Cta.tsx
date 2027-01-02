@@ -4,10 +4,13 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { leadsService } from '@/services/leads.service';
+import { useSiteContent } from '@/hooks/useSiteContent';
 
 const CTA_TAGS = ['Performance', 'Branding', 'Website', 'App'];
 
 export default function Cta() {
+  const { data } = useSiteContent('home');
+  const c = data.cta;
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [email, setEmail] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -58,12 +61,12 @@ export default function Cta() {
       <div className="ctx-wrap">
         <div className="cx">
           <div className="rv">
-            <h2>Have a brand or product to grow? <span style={{ color: 'var(--ac)' }}>Let’s talk.</span></h2>
+            <h2>{c.headingPlain} <span style={{ color: 'var(--ac)' }}>{c.headingAccent}</span></h2>
             <div className="av">
-              <i></i>Now booking projects for Q1 2027
+              <i></i>{c.availability}
             </div>
           </div>
-          <a className="spin rv" href="mailto:hello@onyt.in" aria-label="Email onyt">
+          <a className="spin rv" href={`mailto:${c.email}`} aria-label="Email onyt">
             <svg viewBox="0 0 200 200">
               <defs>
                 <path id="cp" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
@@ -79,25 +82,25 @@ export default function Cta() {
         </div>
 
         <div className="cr rv">
-          <a className="cl2" href="mailto:hello@onyt.in">
+          <a className="cl2" href={`mailto:${c.email}`}>
             <small>Start a project</small>
-            <b style={{ fontFamily: 'var(--d)' }}>hello@onyt.in</b>
+            <b style={{ fontFamily: 'var(--d)' }}>{c.email}</b>
             <i>↗</i>
           </a>
           <div className="cl2">
             <small>Call us</small>
             <span style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 20px', alignItems: 'baseline', position: 'relative', zIndex: 1 }}>
-              <a href="tel:+919033921032" style={{ textDecoration: 'none', color: 'inherit' }}>
-                <b style={{ fontFamily: 'var(--d)' }}>+91 90339 21032</b>
+              <a href={`tel:${c.phone1.replace(/\s+/g, '')}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+                <b style={{ fontFamily: 'var(--d)' }}>{c.phone1}</b>
               </a>
               <span style={{ opacity: 0.45, fontWeight: 400 }}>/</span>
-              <a href="tel:+917778888017" style={{ textDecoration: 'none', color: 'inherit' }}>
-                <b style={{ fontFamily: 'var(--d)' }}>+91 77788 88017</b>
+              <a href={`tel:${c.phone2.replace(/\s+/g, '')}`} style={{ textDecoration: 'none', color: 'inherit' }}>
+                <b style={{ fontFamily: 'var(--d)' }}>{c.phone2}</b>
               </a>
             </span>
             <i>↗</i>
           </div>
-          <a className="cl2" href="https://instagram.com" target="_blank" rel="noopener noreferrer">
+          <a className="cl2" href={c.instagramUrl} target="_blank" rel="noopener noreferrer">
             <small>Follow us</small>
             <b style={{ fontFamily: 'var(--d)' }}>Instagram</b>
             <i>↗</i>
@@ -105,7 +108,7 @@ export default function Cta() {
         </div>
 
         <div className="fm rv">
-          <small>Or tell us what you need</small>
+          <small>{c.quickFormLabel}</small>
           <div className="fm-body">
             <form className="cf2" id="cf" onSubmit={handleSubmit}>
               <div className="cc" id="cc">
@@ -139,7 +142,7 @@ export default function Cta() {
             </form>
             <div className="fm-alt">
               <Link href="/contact" className="btn g" style={{ fontSize: '12px', padding: '6px 16px' }}>
-                Open full project inquiry form ↗
+                {c.fullFormLabel}
               </Link>
             </div>
           </div>

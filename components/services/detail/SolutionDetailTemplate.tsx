@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import Motion from '@/components/Motion';
 
 import { getServiceDetailData, ServiceDetailData } from './serviceDetailData';
+import { useSiteContent } from '@/hooks/useSiteContent';
 import ServiceHero from './ServiceHero';
 import ServiceValue from './ServiceValue';
 import ServiceCapabilities from './ServiceCapabilities';
@@ -28,7 +29,8 @@ export default function SolutionDetailTemplate({
   slug = 'website-development',
   overrideData,
 }: SolutionDetailTemplateProps) {
-  const baseData = getServiceDetailData(slug);
+  const { data: cmsDetails } = useSiteContent('serviceDetails');
+  const baseData = (cmsDetails as Record<string, ServiceDetailData>)?.[slug] || getServiceDetailData(slug);
   const data: ServiceDetailData = overrideData
     ? { ...baseData, ...overrideData }
     : baseData;

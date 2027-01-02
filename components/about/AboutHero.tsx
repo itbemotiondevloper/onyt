@@ -2,8 +2,11 @@
 
 import React, { useEffect, useRef } from 'react';
 import Image from 'next/image';
+import { useSiteContent } from '@/hooks/useSiteContent';
 
 export default function AboutHero() {
+  const { data } = useSiteContent('about');
+  const ah = data.hero;
   const sectionRef = useRef<HTMLElement>(null);
 
   // Four Collage Photo Panels
@@ -87,17 +90,18 @@ export default function AboutHero() {
         {/* Main Left Headline (Alabaster + Kinetic Flame Italic) */}
         <div className="absolute left-[5.2%] top-[20%] z-30 max-w-[48vw]">
           <h1 className="font-display font-bold text-[var(--fg)] text-4xl sm:text-6xl md:text-7xl lg:text-[4.8vw] xl:text-[5.2vw] 2xl:text-[5.6rem] uppercase leading-[0.92] tracking-[-0.035em] mb-1 sm:mb-2">
-            <span className="block">SIX YEARS IN.</span>
-            <span className="block">SHARPER THAN</span>
+            <span className="block">{ah.line1}</span>
+            <span className="block">{ah.line2}</span>
           </h1>
 
           <div className="font-display font-bold text-[var(--ac)] text-4xl sm:text-6xl md:text-7xl lg:text-[4.8vw] xl:text-[5.2vw] 2xl:text-[5.6rem] uppercase leading-[0.92] tracking-[-0.035em]">
             <span className="block italic hover:translate-x-1.5 transition-transform duration-300 cursor-default">
-              EVER.
+              {ah.accentWord}
             </span>
           </div>
           <p className="font-body text-sm sm:text-base text-[var(--mut)] leading-relaxed max-w-md mt-6">
-            Onyt is a 360° brand growth partner that builds brands, gets them noticed and helps them scale. We bring strategy, design, marketing and technology together, so every part of your brand works in the same direction.          </p>
+            {ah.description}
+          </p>
         </div>
 
 
@@ -111,11 +115,9 @@ export default function AboutHero() {
         <div className="absolute right-[8.5%] bottom-[12.5%] z-30 flex flex-col items-start text-left">
           <span className="w-6 h-[1.5px] bg-white/40 mb-3" aria-hidden="true" />
           <div className="font-mono text-[10px] uppercase tracking-widest text-[var(--mut)] leading-relaxed flex flex-col gap-0.5">
-            <span>BRANDING</span>
-            <span>DIGITAL MARKETING</span>
-            <span>WEBSITES &amp; APPS</span>
-            <span>SCALING</span>
-            <span>CYBER SECURITY</span>
+            {ah.disciplines.map((d, i) => (
+              <span key={i}>{d}</span>
+            ))}
           </div>
         </div>
 
@@ -216,13 +218,13 @@ export default function AboutHero() {
         {/* Headline */}
         <div>
           <h1 className="font-display font-bold text-[var(--fg)] text-3xl sm:text-5xl uppercase leading-[0.95] tracking-tight mb-1.5">
-            <span>SIX YEARS IN.</span>
+            <span>{ah.line1}</span>
             <br />
-            <span>SHARPER THAN</span>
+            <span>{ah.line2}</span>
           </h1>
 
           <div className="font-display font-bold text-[var(--ac)] text-3xl sm:text-5xl uppercase leading-[0.95] tracking-tight">
-            <span className="italic">EVER.</span>
+            <span className="italic">{ah.accentWord}</span>
           </div>
         </div>
 
@@ -269,7 +271,7 @@ export default function AboutHero() {
         {/* Supporting Copy */}
         <div className="pt-4 border-t border-[var(--ln)] flex flex-col gap-3">
           <p className="font-body text-sm text-[var(--mut)] leading-relaxed">
-            onyt is a creative and digital agency that builds brands, gets them noticed and helps them grow. We bring strategy, design, marketing and technology together, so every part of your brand works in the same direction.
+            {ah.description}
           </p>
           <div className="w-8 h-[2px] bg-[#FF4D00]" />
         </div>

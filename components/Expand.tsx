@@ -1,8 +1,11 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import { useSiteContent } from '@/hooks/useSiteContent';
 
 export default function Expand() {
+  const { data } = useSiteContent('home');
+  const ex = data.expand;
   const videoRef = useRef<HTMLVideoElement>(null);
   const modalVideoRef = useRef<HTMLVideoElement>(null);
   const modalContainerRef = useRef<HTMLDivElement>(null);
@@ -64,7 +67,9 @@ export default function Expand() {
         <div className="xw cursor-pointer" id="xw" onClick={openModal}>
           <video
             ref={videoRef}
-            src="/logomotion-pulse-1920x1080-2.mp4"
+            src={ex.videoSrc}
+            poster="/logomotion-poster.jpg"
+            preload="auto"
             muted={isMuted}
             loop
             autoPlay
@@ -100,8 +105,8 @@ export default function Expand() {
           </div>
 
           <div className="cp2">
-            <h3>Brands built to be felt, campaigns built to convert.</h3>
-            <p>Identity, media and product design working as one system.</p>
+            <h3>{ex.headline}</h3>
+            <p>{ex.subtext}</p>
           </div>
         </div>
       </div>
@@ -124,7 +129,7 @@ export default function Expand() {
 
           <video
             ref={modalVideoRef}
-            src="/logomotion-pulse-1920x1080-2.mp4"
+            src={ex.videoSrc}
             controls
             autoPlay
             loop

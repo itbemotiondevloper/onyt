@@ -6,7 +6,8 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import Motion from '@/components/Motion';
 import { leadsService } from '@/services/leads.service';
-import { ArrowDownRight, ArrowUpRight, Check } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Check, User, Mail, Building2, Phone, FileText, Target } from 'lucide-react';
+import { useSiteContent } from '@/hooks/useSiteContent';
 
 const DISCIPLINES = [
   'Performance Marketing',
@@ -17,6 +18,9 @@ const DISCIPLINES = [
 ];
 
 export default function ContactPage() {
+  const { data: contactData } = useSiteContent('contact');
+  const ch = contactData.hero;
+  const cf = contactData.form;
   const [istTime, setIstTime] = useState('--:--');
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const [name, setName] = useState('');
@@ -30,6 +34,16 @@ export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
+
+  const filledCount = [
+    name.trim(),
+    email.trim(),
+    brandName.trim(),
+    companyBrief.trim(),
+    message.trim(),
+    consent ? '1' : '',
+  ].filter(Boolean).length;
+  const briefProgress = Math.round((filledCount / 6) * 100);
 
   useEffect(() => {
     const updateClock = () => {
@@ -149,7 +163,7 @@ export default function ContactPage() {
 
               <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[var(--mut)]">
                 <span className="w-2 h-2 rounded-full bg-[#35d07f] animate-pulse" />
-                <span>Now booking Q1 2027 · {istTime} IST</span>
+                <span>{ch.availability} · {istTime} IST</span>
               </div>
             </div>
 
@@ -160,9 +174,9 @@ export default function ContactPage() {
                   className="text-4xl sm:text-6xl lg:text-[5vw] xl:text-[5.4rem] font-extrabold tracking-tight text-[var(--fg)] uppercase leading-[0.92]"
                   style={{ fontFamily: 'var(--d)' }}
                 >
-                  Build what
+                  {ch.line1}
                   <br />
-                  moves <span className="text-[var(--ac)]">markets.</span>
+                  {ch.line2} <span className="text-[var(--ac)]">{ch.accentWord}</span>
                 </h1>
               </div>
 
@@ -171,28 +185,28 @@ export default function ContactPage() {
                   className="text-base sm:text-lg text-[var(--mut)] leading-relaxed"
                   style={{ fontFamily: 'var(--b)' }}
                 >
-                  Strategy, brand, engineering, and performance — aligned under one sharp team.
+                  {ch.subtitle}
                 </p>
                 <div className="flex flex-wrap items-center gap-4">
                   <a href="#inquiry-form" className="btn">
-                    <span>Write a brief</span>
+                    <span>{ch.ctaLabel}</span>
                     <ArrowDownRight className="w-4 h-4" />
                   </a>
                   <a
-                    href="mailto:hello@onyt.in"
+                    href={`mailto:${ch.email}`}
                     className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--fg)] hover:text-[var(--ac)] transition-colors"
                   >
-                    <span>hello@onyt.in</span>
+                    <span>{ch.email}</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </a>
                 </div>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs text-[var(--mut)]">
-                  <a href="tel:+919033921032" className="hover:text-[var(--ac)] transition-colors">
-                    +91 90339 21032
+                  <a href={`tel:${ch.phone1.replace(/\s+/g, '')}`} className="hover:text-[var(--ac)] transition-colors">
+                    {ch.phone1}
                   </a>
                   <span aria-hidden="true">·</span>
-                  <a href="tel:+917778888017" className="hover:text-[var(--ac)] transition-colors">
-                    +91 77788 88017
+                  <a href={`tel:${ch.phone2.replace(/\s+/g, '')}`} className="hover:text-[var(--ac)] transition-colors">
+                    {ch.phone2}
                   </a>
                 </div>
               </div>
@@ -201,33 +215,55 @@ export default function ContactPage() {
         </section>
 
         {/* ══ 02. CENTERED PROJECT BRIEF FORM ══ */}
-        <section id="inquiry-form" className="w-full !py-12 sm:!py-14 !px-6 sm:!px-10 lg:!px-16 flex justify-center">
-          <div className="w-full max-w-[760px] !mx-auto flex flex-col gap-6 sm:gap-7">
-            {/* Top Centered Heading */}
-            <div className="flex flex-col items-center text-center gap-2">
+        <section id="inquiry-form" className="relative w-full min-h-[calc(100svh-72px)] py-8 sm:py-10 px-5 sm:px-10 lg:px-16 flex items-center justify-center overflow-hidden">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[360px] rounded-full bg-[var(--ac)]/[0.05] blur-[110px]"
+          />
+
+          <div className="relative z-10 w-full max-w-[760px] mx-auto flex flex-col gap-4 sm:gap-5">
+            {/* Compact Centered Heading */}
+            <div className="flex flex-col items-center text-center gap-1.5">
               <h2
-                className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--fg)] uppercase leading-[0.98]"
+                className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--fg)] uppercase leading-[0.96]"
                 style={{ fontFamily: 'var(--d)' }}
               >
                 Start a <span className="text-[var(--ac)]">conversation.</span>
               </h2>
               <p
-                className="text-xs sm:text-sm text-[var(--mut)] leading-relaxed max-w-md"
+                className="text-xs sm:text-sm text-[var(--mut)] leading-snug max-w-md"
                 style={{ fontFamily: 'var(--b)' }}
               >
                 A few clear lines are enough. A founder or senior lead replies within one working day.
               </p>
             </div>
 
-            {/* Centered Studio Card Form */}
-            <div className="w-full rounded-3xl border border-[var(--ln)] bg-[var(--cd)] p-6 sm:p-8 lg:p-9 shadow-[0_24px_60px_rgba(0,0,0,0.22)] relative overflow-hidden">
+            {/* Compact Studio Card Form */}
+            <div className="w-full rounded-2xl border border-[var(--ln)] bg-gradient-to-b from-white/[0.04] via-[var(--cd)]/95 to-[var(--cd)] backdrop-blur-md p-5 sm:p-6 shadow-[0_32px_80px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.07)] relative overflow-hidden">
+              {/* Subtle Studio Dot Grid Texture */}
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[var(--ac)]/70 to-transparent"
+                className="pointer-events-none absolute inset-0 opacity-35"
+                style={{
+                  backgroundImage: 'radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px)',
+                  backgroundSize: '20px 20px',
+                }}
               />
+              {/* Live Top Progress Hairline */}
+              <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] bg-white/[0.06]">
+                <div
+                  className="h-full bg-gradient-to-r from-[var(--ac)] via-[#ff7a33] to-[var(--ac)] transition-all duration-500 ease-out shadow-[0_0_12px_rgba(255,77,0,0.6)]"
+                  style={{ width: `${Math.max(12, briefProgress)}%` }}
+                />
+              </div>
+              {/* Subtle Architectural Corner Brackets */}
+              <span aria-hidden="true" className="pointer-events-none absolute top-2.5 left-2.5 w-2.5 h-2.5 border-t border-l border-[var(--ac)]/65 rounded-tl-[2px]" />
+              <span aria-hidden="true" className="pointer-events-none absolute top-2.5 right-2.5 w-2.5 h-2.5 border-t border-r border-[var(--ac)]/65 rounded-tr-[2px]" />
+              <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 left-2.5 w-2.5 h-2.5 border-b border-l border-white/25 rounded-bl-[2px]" />
+              <span aria-hidden="true" className="pointer-events-none absolute bottom-2.5 right-2.5 w-2.5 h-2.5 border-b border-r border-white/25 rounded-br-[2px]" />
 
               {submitStatus === 'success' ? (
-                <div className="py-10 flex flex-col items-center text-center gap-4">
+                <div className="py-8 flex flex-col items-center text-center gap-4">
                   <div className="w-11 h-11 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-500 flex items-center justify-center">
                     <Check className="w-5 h-5" />
                   </div>
@@ -246,16 +282,13 @@ export default function ContactPage() {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                <form onSubmit={handleSubmit} className="flex flex-col gap-3.5">
                   {/* Discipline Selection */}
-                  <div className="flex flex-col items-center text-center gap-2.5 pb-2 border-b border-[var(--ln)]">
-                    <span
-                      className="text-[11px] uppercase tracking-widest text-[var(--mut)] block"
-                      style={{ fontFamily: 'var(--b)' }}
-                    >
+                  <div className="flex flex-col items-center text-center gap-2 pb-3 border-b border-[var(--ln)]">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--mut)]">
                       What are we building?
                     </span>
-                    <div className="flex flex-wrap justify-center gap-2">
+                    <div className="flex flex-wrap justify-center gap-1.5">
                       {DISCIPLINES.map((service) => {
                         const active = selectedServices.includes(service);
                         return (
@@ -263,94 +296,135 @@ export default function ContactPage() {
                             type="button"
                             key={service}
                             onClick={() => toggleService(service)}
-                            className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-all cursor-pointer ${active
-                              ? 'bg-[var(--ac)] text-white border-[var(--ac)] shadow-[0_0_16px_rgba(255,77,0,0.3)]'
-                              : 'bg-[var(--bg)]/55 text-[var(--fg)] border-[var(--ln)] hover:border-[var(--ac)]/60'
-                              }`}
+                            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border transition-all duration-200 cursor-pointer ${
+                              active
+                                ? 'bg-gradient-to-r from-[var(--ac)] to-[#ff6b26] text-white border-[var(--ac)] shadow-[0_0_18px_rgba(255,77,0,0.38)]'
+                                : 'bg-[#090706]/90 text-[var(--fg)]/85 border-[var(--ln)] hover:border-[var(--ac)]/60 hover:bg-white/[0.04] hover:text-[var(--fg)]'
+                            }`}
                           >
-                            {service}
+                            <span
+                              className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                                active ? 'bg-white' : 'bg-[var(--mut)]/50'
+                              }`}
+                            />
+                            <span>{service}</span>
                           </button>
                         );
                       })}
                     </div>
                   </div>
 
-                  {/* Inputs: Row 1 (Name + Email) */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <input
-                      type="text"
-                      required
-                      value={name}
-                      onChange={(e) => {
-                        setErrorMsg('');
-                        setName(e.target.value);
-                      }}
-                      placeholder="Your name *"
-                      className="w-full rounded-xl border border-[var(--ln)] bg-[var(--bg)]/60 px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--mut)]/40 focus:border-[var(--ac)] outline-none transition-colors"
-                    />
-                    <input
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => {
-                        setErrorMsg('');
-                        setEmail(e.target.value);
-                      }}
-                      placeholder="Work email *"
-                      className="w-full rounded-xl border border-[var(--ln)] bg-[var(--bg)]/60 px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--mut)]/40 focus:border-[var(--ac)] outline-none transition-colors"
-                    />
+                  {/* Row 1: Name + Email */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="group relative flex items-center rounded-xl border border-[var(--ln)] bg-[var(--bg)]/85 shadow-[inset_0_2px_6px_rgba(0,0,0,0.35)] focus-within:border-[var(--ac)] focus-within:shadow-[0_0_20px_rgba(255,77,0,0.14)] transition-all">
+                      <User className="w-3.5 h-3.5 ml-3.5 shrink-0 text-[var(--mut)]/70 group-focus-within:text-[var(--ac)] transition-colors" />
+                      <input
+                        id="contact-name"
+                        name="name"
+                        type="text"
+                        required
+                        value={name}
+                        onChange={(e) => {
+                          setErrorMsg('');
+                          setName(e.target.value);
+                        }}
+                        placeholder="Your name *"
+                        className="w-full bg-transparent px-3 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--mut)]/45 outline-none"
+                      />
+                      <span className="pr-3 font-mono text-[9px] text-[var(--mut)]/40 group-focus-within:text-[var(--ac)]/80 transition-colors select-none">01</span>
+                    </div>
+
+                    <div className="group relative flex items-center rounded-xl border border-[var(--ln)] bg-[var(--bg)]/85 shadow-[inset_0_2px_6px_rgba(0,0,0,0.35)] focus-within:border-[var(--ac)] focus-within:shadow-[0_0_20px_rgba(255,77,0,0.14)] transition-all">
+                      <Mail className="w-3.5 h-3.5 ml-3.5 shrink-0 text-[var(--mut)]/70 group-focus-within:text-[var(--ac)] transition-colors" />
+                      <input
+                        id="contact-email"
+                        name="email"
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => {
+                          setErrorMsg('');
+                          setEmail(e.target.value);
+                        }}
+                        placeholder="Work email *"
+                        className="w-full bg-transparent px-3 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--mut)]/45 outline-none"
+                      />
+                      <span className="pr-3 font-mono text-[9px] text-[var(--mut)]/40 group-focus-within:text-[var(--ac)]/80 transition-colors select-none">02</span>
+                    </div>
                   </div>
 
-                  {/* Inputs: Row 2 (Brand Name + Phone) */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <input
-                      type="text"
-                      required
-                      value={brandName}
-                      onChange={(e) => {
-                        setErrorMsg('');
-                        setBrandName(e.target.value);
-                      }}
-                      placeholder="Brand name *"
-                      className="w-full rounded-xl border border-[var(--ln)] bg-[var(--bg)]/60 px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--mut)]/40 focus:border-[var(--ac)] outline-none transition-colors"
-                    />
-                    <input
-                      type="tel"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      placeholder="Phone or WhatsApp (Optional)"
-                      className="w-full rounded-xl border border-[var(--ln)] bg-[var(--bg)]/60 px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--mut)]/40 focus:border-[var(--ac)] outline-none transition-colors"
-                    />
+                  {/* Row 2: Brand Name + Phone */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="group relative flex items-center rounded-xl border border-[var(--ln)] bg-[var(--bg)]/85 shadow-[inset_0_2px_6px_rgba(0,0,0,0.35)] focus-within:border-[var(--ac)] focus-within:shadow-[0_0_20px_rgba(255,77,0,0.14)] transition-all">
+                      <Building2 className="w-3.5 h-3.5 ml-3.5 shrink-0 text-[var(--mut)]/70 group-focus-within:text-[var(--ac)] transition-colors" />
+                      <input
+                        id="contact-brand"
+                        name="brandName"
+                        type="text"
+                        required
+                        value={brandName}
+                        onChange={(e) => {
+                          setErrorMsg('');
+                          setBrandName(e.target.value);
+                        }}
+                        placeholder="Brand name *"
+                        className="w-full bg-transparent px-3 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--mut)]/45 outline-none"
+                      />
+                      <span className="pr-3 font-mono text-[9px] text-[var(--mut)]/40 group-focus-within:text-[var(--ac)]/80 transition-colors select-none">03</span>
+                    </div>
+
+                    <div className="group relative flex items-center rounded-xl border border-[var(--ln)] bg-[var(--bg)]/85 shadow-[inset_0_2px_6px_rgba(0,0,0,0.35)] focus-within:border-[var(--ac)] focus-within:shadow-[0_0_20px_rgba(255,77,0,0.14)] transition-all">
+                      <Phone className="w-3.5 h-3.5 ml-3.5 shrink-0 text-[var(--mut)]/70 group-focus-within:text-[var(--ac)] transition-colors" />
+                      <input
+                        id="contact-phone"
+                        name="phone"
+                        type="tel"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="Phone or WhatsApp (Optional)"
+                        className="w-full bg-transparent px-3 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--mut)]/45 outline-none"
+                      />
+                      <span className="pr-3 font-mono text-[9px] text-[var(--mut)]/40 group-focus-within:text-[var(--ac)]/80 transition-colors select-none">04</span>
+                    </div>
                   </div>
 
-                  {/* Company Brief (Mandatory) */}
-                  <div>
-                    <textarea
-                      rows={2}
-                      required
-                      value={companyBrief}
-                      onChange={(e) => {
-                        setErrorMsg('');
-                        setCompanyBrief(e.target.value);
-                      }}
-                      placeholder="Company brief *"
-                      className="w-full rounded-xl border border-[var(--ln)] bg-[var(--bg)]/60 px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--mut)]/40 focus:border-[var(--ac)] outline-none transition-colors resize-none"
-                    />
-                  </div>
+                  {/* Row 3: Company Brief + Project & Goals side-by-side */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="group relative flex items-start rounded-xl border border-[var(--ln)] bg-[var(--bg)]/85 shadow-[inset_0_2px_6px_rgba(0,0,0,0.35)] focus-within:border-[var(--ac)] focus-within:shadow-[0_0_20px_rgba(255,77,0,0.14)] transition-all">
+                      <FileText className="w-3.5 h-3.5 ml-3.5 mt-3 shrink-0 text-[var(--mut)]/70 group-focus-within:text-[var(--ac)] transition-colors" />
+                      <textarea
+                        id="contact-company-brief"
+                        name="companyBrief"
+                        rows={3}
+                        required
+                        value={companyBrief}
+                        onChange={(e) => {
+                          setErrorMsg('');
+                          setCompanyBrief(e.target.value);
+                        }}
+                        placeholder="Company brief *"
+                        className="w-full bg-transparent px-3 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--mut)]/45 outline-none resize-none"
+                      />
+                      <span className="pr-3 pt-3 font-mono text-[9px] text-[var(--mut)]/40 group-focus-within:text-[var(--ac)]/80 transition-colors select-none">05</span>
+                    </div>
 
-                  {/* Project & Goals (No Timeline Word) */}
-                  <div>
-                    <textarea
-                      rows={2}
-                      required
-                      value={message}
-                      onChange={(e) => {
-                        setErrorMsg('');
-                        setMessage(e.target.value);
-                      }}
-                      placeholder="Tell us about your project and goals *"
-                      className="w-full rounded-xl border border-[var(--ln)] bg-[var(--bg)]/60 px-4 py-3 text-sm text-[var(--fg)] placeholder:text-[var(--mut)]/40 focus:border-[var(--ac)] outline-none transition-colors resize-none"
-                    />
+                    <div className="group relative flex items-start rounded-xl border border-[var(--ln)] bg-[var(--bg)]/85 shadow-[inset_0_2px_6px_rgba(0,0,0,0.35)] focus-within:border-[var(--ac)] focus-within:shadow-[0_0_20px_rgba(255,77,0,0.14)] transition-all">
+                      <Target className="w-3.5 h-3.5 ml-3.5 mt-3 shrink-0 text-[var(--mut)]/70 group-focus-within:text-[var(--ac)] transition-colors" />
+                      <textarea
+                        id="contact-goals"
+                        name="message"
+                        rows={3}
+                        required
+                        value={message}
+                        onChange={(e) => {
+                          setErrorMsg('');
+                          setMessage(e.target.value);
+                        }}
+                        placeholder="Tell us about your project and goals *"
+                        className="w-full bg-transparent px-3 py-2.5 text-sm text-[var(--fg)] placeholder:text-[var(--mut)]/45 outline-none resize-none"
+                      />
+                      <span className="pr-3 pt-3 font-mono text-[9px] text-[var(--mut)]/40 group-focus-within:text-[var(--ac)]/80 transition-colors select-none">06</span>
+                    </div>
                   </div>
 
                   {errorMsg && (
@@ -362,9 +436,9 @@ export default function ContactPage() {
                     </p>
                   )}
 
-                  {/* Consent + Compact Pill Submit */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-[var(--ln)]">
-                    <label className="flex items-start gap-2.5 cursor-pointer max-w-md">
+                  {/* Consent + Submit */}
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-[var(--ln)]">
+                    <label className="flex items-start gap-2.5 cursor-pointer max-w-md group select-none">
                       <input
                         type="checkbox"
                         checked={consent}
@@ -372,8 +446,18 @@ export default function ContactPage() {
                           setErrorMsg('');
                           setConsent(e.target.checked);
                         }}
-                        className="mt-0.5 w-4 h-4 accent-[var(--ac)] shrink-0"
+                        className="sr-only"
                       />
+                      <span
+                        aria-hidden="true"
+                        className={`mt-0.5 w-4 h-4 rounded-[4px] border flex items-center justify-center shrink-0 transition-all ${
+                          consent
+                            ? 'bg-[var(--ac)] border-[var(--ac)] text-white shadow-[0_0_10px_rgba(255,77,0,0.4)]'
+                            : 'bg-[var(--bg)]/80 border-[var(--ln)] group-hover:border-[var(--ac)]/60'
+                        }`}
+                      >
+                        {consent && <Check className="w-3 h-3 stroke-[3]" />}
+                      </span>
                       <span className="text-xs text-[var(--mut)] leading-relaxed">
                         I agree to be contacted by onyt regarding this enquiry and acknowledge the{' '}
                         <Link

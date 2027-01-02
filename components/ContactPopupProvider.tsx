@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { usePathname } from 'next/navigation';
 import { X, ArrowRight, Check } from 'lucide-react';
 import { leadsService } from '@/services/leads.service';
+import { useSiteContent } from '@/hooks/useSiteContent';
 
 const SERVICE_OPTIONS = [
   'Branding',
@@ -15,6 +16,9 @@ const SERVICE_OPTIONS = [
 ];
 
 export default function ContactPopupProvider() {
+  const { data: globalContent } = useSiteContent('global');
+  const popupCopy = globalContent.popup;
+  const serviceOptions = popupCopy.serviceOptions?.length ? popupCopy.serviceOptions : SERVICE_OPTIONS;
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [form, setForm] = useState({
@@ -171,10 +175,10 @@ export default function ContactPopupProvider() {
           <form onSubmit={handleSubmit} className="flex flex-col gap-5">
             <div className="pr-10 flex flex-col gap-1.5">
               <h2 className="text-2xl sm:text-3xl font-bold tracking-tight" style={{ fontFamily: 'var(--d)' }}>
-                Tell us about <span className="text-[#FF4D00]">your project.</span>
+                {popupCopy.headingPlain} <span className="text-[#FF4D00]">{popupCopy.headingAccent}</span>
               </h2>
               <p className="text-xs sm:text-sm text-white/60">
-                A few lines is enough — we&apos;ll reply with honest next steps.
+                {popupCopy.subtitle}
               </p>
             </div>
 
@@ -226,7 +230,7 @@ export default function ContactPopupProvider() {
                 What do you need help with? <span className="text-[#FF4D00]">*</span>
               </label>
               <div className="flex flex-wrap gap-2">
-                {SERVICE_OPTIONS.map((svc) => {
+                {serviceOptions.map((svc) => {
                   const active = form.services.includes(svc);
                   return (
                     <button
@@ -234,8 +238,8 @@ export default function ContactPopupProvider() {
                       key={svc}
                       onClick={() => toggleService(svc)}
                       className={`px-3.5 py-2 rounded-xl text-xs font-medium border transition-all cursor-pointer ${active
-                          ? 'bg-[#FF4D00] text-white border-[#FF4D00]'
-                          : 'bg-[#070605] text-white/75 border-white/15 hover:border-[#FF4D00]/50'
+                        ? 'bg-[#FF4D00] text-white border-[#FF4D00]'
+                        : 'bg-[#070605] text-white/75 border-white/15 hover:border-[#FF4D00]/50'
                         }`}
                     >
                       {svc}

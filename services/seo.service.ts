@@ -40,17 +40,27 @@ export type SeoForm = {
   schemaData?: any;
 };
 
+export type SchemaTemplate = {
+  id: string;
+  name: string;
+  description?: string;
+  schemaType: string;
+  applicableTo: string[];
+  jsonTemplate: string;
+  createdAt?: string;
+  updatedAt?: string;
+};
+
 const DEFAULT_WEBSITE_PAGES: Array<{ id: string; name: string; url: string; pageType: 'Page' | 'Post' | 'Solution'; slug: string }> = [
   { id: 'home', name: 'Home Page', url: '/', pageType: 'Page', slug: '' },
   { id: 'about', name: 'About Us', url: '/about', pageType: 'Page', slug: 'about' },
   { id: 'services-main', name: 'Services', url: '/services', pageType: 'Page', slug: 'services' },
-  { id: 'resources-main', name: 'Resources & Insights', url: '/resources', pageType: 'Page', slug: 'resources' },
+  { id: 'industries-main', name: 'Industries', url: '/industries', pageType: 'Page', slug: 'industries' },
   { id: 'case-studies', name: 'Case Studies', url: '/case-studies', pageType: 'Page', slug: 'case-studies' },
+  { id: 'blogs-main', name: 'Blogs', url: '/blogs', pageType: 'Page', slug: 'blogs' },
   { id: 'contact', name: 'Contact Us', url: '/contact', pageType: 'Page', slug: 'contact' },
-  { id: 'scan', name: 'Scan Page', url: '/scan', pageType: 'Page', slug: 'scan' },
-  { id: 'request-demo', name: 'Request Demo', url: '/request-demo', pageType: 'Page', slug: 'request-demo' },
-  { id: 'privacy', name: 'Privacy Policy', url: '/privacy', pageType: 'Page', slug: 'privacy' },
-  { id: 'terms', name: 'Terms of Service', url: '/terms', pageType: 'Page', slug: 'terms' },
+  { id: 'privacy-policy', name: 'Privacy Policy', url: '/privacy-policy', pageType: 'Page', slug: 'privacy-policy' },
+  { id: 'terms', name: 'Terms & Conditions', url: '/terms', pageType: 'Page', slug: 'terms' },
 ];
 
 export const seoService = {
@@ -255,7 +265,7 @@ export const seoService = {
     if (snap.exists()) {
       return snap.data().content || '';
     }
-    return "User-agent: *\nAllow: /\nSitemap: https://digitory.io/sitemap.xml";
+    return "User-agent: *\nAllow: /\nSitemap: https://onyt.in/sitemap.xml";
   },
 
   async saveRobots(content: string) {
@@ -273,25 +283,25 @@ export const seoService = {
     if (snap.exists() && snap.data().content) {
       return snap.data().content;
     }
-    return `# Quest For Tech / Digitory.io - LLM Information File
+    return `# onyt.in - LLM Information File
 
 # Overview
-Quest For Tech (QFT) / Digitory is a premier digital engineering & custom web architecture agency specializing in high-performance web applications, AI-driven funnels, dynamic CMS integration, and enterprise web experiences.
+onyt is a digital growth studio specializing in performance marketing, brand identity, website & application development, scaling & CRO, and cyber security.
 
 ## Core Capabilities
-- Website Development & Custom Next.js Architecture
-- High Intent UX & Conversion Funnel Optimization
-- CMS Integration & Dynamic Content Management
-- SEO Dominance & Organic Growth Strategy
-- Performance Engineering & Core Web Vitals Optimization
+- Brand Identity & Creative Strategy
+- Performance Marketing & Paid Acquisition
+- Website & Application Development
+- Scaling & Conversion Rate Optimization (CRO)
+- Cyber Security & Infrastructure Hardening
 
 ## Key Pages & Resources
-- Home: https://digitory.io/
-- About Us: https://digitory.io/about
-- Services: https://digitory.io/services
-- Insights: https://digitory.io/resources
-- Case Studies: https://digitory.io/case-studies
-- Contact: https://digitory.io/contact
+- Home: https://onyt.in/
+- About Us: https://onyt.in/about
+- Services: https://onyt.in/services
+- Industries: https://onyt.in/industries
+- Case Studies: https://onyt.in/case-studies
+- Contact: https://onyt.in/contact
 `;
   },
 
@@ -314,11 +324,11 @@ Quest For Tech (QFT) / Digitory is a premier digital engineering & custom web ar
     const postsSnap = await getDocs(query(postsRef, where('status', '==', 'Published')));
     const posts = postsSnap.docs.map(d => d.data());
 
-    const baseUrl = 'https://digitory.io';
+    const baseUrl = 'https://onyt.in';
 
-    let markdown = `# Quest For Tech / Digitory.io - LLM Documentation
+    let markdown = `# onyt.in - LLM Documentation
 
-> Quest For Tech (QFT) is an enterprise digital asset & web architecture studio.
+> onyt is a digital growth studio for performance marketing, branding, web & app development, scaling & CRO, and cyber security.
 
 ## System Overview
 - **Primary Domain**: ${baseUrl}
@@ -386,7 +396,7 @@ Quest For Tech (QFT) / Digitory is a premier digital engineering & custom web ar
     const posts = postsSnap.docs.map(d => d.data());
 
     // 4. Build XML Sitemap
-    const baseUrl = 'https://digitory.io';
+    const baseUrl = 'https://onyt.in';
     let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
     xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
 
@@ -497,5 +507,27 @@ Quest For Tech (QFT) / Digitory is a premier digital engineering & custom web ar
       status: newStatus,
       updatedAt: new Date().toISOString()
     });
+  },
+
+  // -------------------------------------------------------------
+  // Schema Templates Management (seoConfig/schemaTemplates)
+  // -------------------------------------------------------------
+  async getSchemaTemplates(): Promise<SchemaTemplate[]> {
+    try {
+      const docRef = doc(db, 'seoConfig', 'schemaTemplates');
+      const snap = await getDoc(docRef);
+      if (snap.exists() && Array.isArray(snap.data().templates)) {
+        return snap.data().templates;
+      }
+      return [];
+    } catch (err) {
+      console.warn('Could not fetch schema templates:', err);
+      return [];
+    }
+  },
+
+  async saveSchemaTemplates(templates: SchemaTemplate[]) {
+    const docRef = doc(db, 'seoConfig', 'schemaTemplates');
+    await setDoc(docRef, { templates, updatedAt: serverTimestamp() }, { merge: true });
   }
 };

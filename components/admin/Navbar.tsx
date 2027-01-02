@@ -41,7 +41,7 @@ const links: ILink[] = [
     permission: "manage_contacts",
   },
   {
-    label: "Terms & Policies",
+    label: "Website Content",
     href: "/admin/pages",
     Icon: FileText,
     permission: "manage_blogs",

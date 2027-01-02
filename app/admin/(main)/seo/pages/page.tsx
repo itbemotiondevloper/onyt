@@ -380,7 +380,7 @@ export default function SeoPagesList() {
                       type="url"
                       value={form.canonicalUrl}
                       onChange={e => setForm({ ...form, canonicalUrl: e.target.value })}
-                      placeholder="https://digitory.io/your-page"
+                      placeholder="https://onyt.in/your-page"
                       className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-zinc-100 dark:text-white"
                     />
                   </div>

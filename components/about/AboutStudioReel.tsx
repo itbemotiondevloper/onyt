@@ -147,6 +147,8 @@ export default function AboutStudioReel() {
             <video
               ref={videoRef}
               src={studioReel.videoSrc}
+              poster="/logomotion-poster.jpg"
+              preload="auto"
               muted
               loop
               autoPlay

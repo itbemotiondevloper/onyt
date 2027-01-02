@@ -262,11 +262,9 @@ export function initMotion(): () => void {
   function cl(v: number) { return Math.max(0, Math.min(1, v)); }
 
   function updateWorkLayout() {
-    if (wp && wt && innerWidth > 900) {
-      var m = wt.scrollWidth - innerWidth;
+    if (wp && wt) {
+      var m = Math.max(0, wt.scrollWidth - innerWidth);
       wp.style.height = (m + innerHeight) + 'px';
-    } else if (wp) {
-      wp.style.height = '';
     }
   }
   updateWorkLayout();
@@ -281,22 +279,21 @@ export function initMotion(): () => void {
     if (reel) reel.style.setProperty('--hp', String(hp));
     if (h1) h1.style.transform = 'translate3d(0,' + (-hp * 60) + 'px,0)';
 
-    if (innerWidth > 900) {
-      if (xw) {
-        var bXw = xw.getBoundingClientRect();
-        var pXw = cl((innerHeight - bXw.top - innerHeight * 0.08) / (innerHeight * 0.62));
-        xw.style.transform = 'scale(' + (0.62 + 0.38 * pXw) + ')';
-        xw.style.borderRadius = (40 - 14 * pXw) + 'px';
-      }
+    if (xw) {
+      var bXw = xw.getBoundingClientRect();
+      var pXw = cl((innerHeight - bXw.top - innerHeight * 0.08) / (innerHeight * 0.62));
+      var minScale = innerWidth > 900 ? 0.62 : 0.84;
+      xw.style.transform = 'scale(' + (minScale + (1 - minScale) * pXw) + ')';
+      xw.style.borderRadius = ((innerWidth > 900 ? 40 : 28) - 14 * pXw) + 'px';
+    }
 
-      if (wp && wt) {
-        var rWp = wp.getBoundingClientRect();
-        var m = wt.scrollWidth - innerWidth;
-        var totalDist = wp.offsetHeight - innerHeight;
-        if (totalDist > 0) {
-          var prog = cl(-rWp.top / totalDist);
-          wt.style.transform = 'translate3d(' + (-prog * m) + 'px,0,0)';
-        }
+    if (wp && wt) {
+      var rWp = wp.getBoundingClientRect();
+      var m = Math.max(0, wt.scrollWidth - innerWidth);
+      var totalDist = wp.offsetHeight - innerHeight;
+      if (totalDist > 0) {
+        var prog = cl(-rWp.top / totalDist);
+        wt.style.transform = 'translate3d(' + (-prog * m) + 'px,0,0)';
       }
     }
 

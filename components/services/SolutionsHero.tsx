@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { useSiteContent } from '@/hooks/useSiteContent';
 
 interface HeroNode {
   id: string;
@@ -63,6 +64,8 @@ const HERO_NODES: HeroNode[] = [
 ];
 
 export default function SolutionsHero() {
+  const { data } = useSiteContent('services');
+  const sh = data.hero;
   const heroRef = useRef<HTMLElement>(null);
   const eyebrowRef = useRef<HTMLDivElement>(null);
   const line1Ref = useRef<HTMLSpanElement>(null);
@@ -192,7 +195,7 @@ export default function SolutionsHero() {
                   className="block opacity-0"
                   style={{ fontSize: 'clamp(42px, 7.5vw, 120px)' }}
                 >
-                  Ideas to
+                  {sh.line1}
                 </span>
               </span>
               <span className="block overflow-hidden pb-2">
@@ -201,7 +204,7 @@ export default function SolutionsHero() {
                   className="block opacity-0 text-[var(--ac)]"
                   style={{ fontSize: 'clamp(46px, 8vw, 130px)' }}
                 >
-                  Impact.
+                  {sh.line2}
                 </span>
               </span>
             </h1>
@@ -212,8 +215,7 @@ export default function SolutionsHero() {
                 className="text-[16px] leading-relaxed text-[var(--mut)] font-normal"
                 style={{ fontFamily: 'var(--b)' }}
               >
-                Strategy, creativity, technology and data &mdash;<br className="hidden sm:inline" />
-                brought together to help your business grow sustainably.
+                {sh.description}
               </p>
             </div>
 
@@ -224,7 +226,7 @@ export default function SolutionsHero() {
                 className="inline-flex items-center gap-2.5 bg-[var(--ac)] text-white text-[13px] font-semibold rounded-full px-7 py-3.5 hover:bg-[var(--a2)] transition-all duration-200 shadow-md shadow-[var(--ac)]/25 group"
                 style={{ fontFamily: 'var(--b)' }}
               >
-                Let&apos;s Talk
+                {sh.ctaLabel}
                 <span className="text-[15px] group-hover:translate-x-1 transition-transform duration-200">→</span>
               </Link>
 
@@ -242,7 +244,7 @@ export default function SolutionsHero() {
                   className="text-[11.5px] text-[var(--mut)] font-medium"
                   style={{ fontFamily: 'var(--b)' }}
                 >
-                  Integrated Digital Capabilities
+                  {sh.badgeText}
                 </span>
               </div>
             </div>

@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowDownRight, ArrowUpRight, Search } from 'lucide-react';
+import { useSiteContent } from '@/hooks/useSiteContent';
 
 interface BlogHeroProps {
   selectedCategory?: string;
@@ -32,6 +33,8 @@ export default function BlogHero({
   searchQuery = '',
   onSearchChange,
 }: BlogHeroProps) {
+  const { data } = useSiteContent('caseStudies');
+  const ch = data.hero;
   const [internalCategory, setInternalCategory] = useState('All Case Studies');
   const activeCategory = onSelectCategory ? selectedCategory : internalCategory;
   const categories = CASE_STUDY_CATEGORIES;
@@ -89,8 +92,7 @@ export default function BlogHero({
                 className="text-base sm:text-xl text-[var(--mut)] leading-relaxed max-w-xl"
                 style={{ fontFamily: 'var(--b)' }}
               >
-                How we turn brand clarity, custom engineering, and performance marketing into
-                measurable category growth — documented without fluff.
+                {ch.subtitle}
               </p>
 
               <div className="flex flex-wrap items-center gap-4">
@@ -107,7 +109,7 @@ export default function BlogHero({
 
             {/* Right: Clean 2x2 Hairline Studio Proof Strip */}
             <div className="lg:col-span-5 grid grid-cols-2 border border-[var(--ln)] rounded-2xl overflow-hidden bg-[var(--cd)]">
-              {STUDIO_PROOF.map((stat, idx) => (
+              {(ch.proofStats || STUDIO_PROOF).map((stat, idx) => (
                 <div
                   key={stat.label}
                   className={`p-5 sm:p-6 flex flex-col justify-between gap-2 ${

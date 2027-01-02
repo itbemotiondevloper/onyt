@@ -99,7 +99,7 @@ export default function SeoManagementPage() {
     
     // In local development target is localhost, which Google API cannot access. We fallback to realistic simulated scores
     const targetUrl = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-      ? 'https://digitory.io' + (currentAuditedPage.url || '')
+      ? 'https://onyt-site.onyt-dev.workers.dev' + (currentAuditedPage.url || '')
       : window.location.origin + (currentAuditedPage.url || '');
 
     try {
@@ -421,7 +421,7 @@ export default function SeoManagementPage() {
                             value={keywordsInput}
                             onChange={e => setKeywordsInput(e.target.value)}
                             className="w-full px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900 text-sm focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-zinc-100"
-                            placeholder="restaurant app, order management"
+                            placeholder="performance marketing, branding, web development"
                           />
                         </div>
                         <div>
@@ -580,7 +580,7 @@ export default function SeoManagementPage() {
                 <div className="space-y-3.5 border-t border-zinc-150 dark:border-zinc-800/80 pt-4">
                   <h4 className="text-[10px] font-bold text-zinc-400 uppercase tracking-wide">Live Google Search Preview</h4>
                   <div className="bg-white dark:bg-zinc-900 p-4 rounded-xl border border-zinc-150 dark:border-zinc-800 text-left">
-                    <p className="text-[10px] text-zinc-450 dark:text-zinc-500 font-mono mb-1">https://digitory.io{currentAuditedPage?.url || ''}</p>
+                    <p className="text-[10px] text-zinc-450 dark:text-zinc-500 font-mono mb-1">https://onyt.in{currentAuditedPage?.url || ''}</p>
                     <h3 className="text-blue-800 dark:text-blue-400 font-semibold text-sm hover:underline truncate">{currentAuditedPage?.seo?.title || currentAuditedPage?.name}</h3>
                     <p className="text-xs text-zinc-500 dark:text-zinc-450 line-clamp-2 mt-1 leading-relaxed">{currentAuditedPage?.seo?.description || 'No description provided'}</p>
                   </div>

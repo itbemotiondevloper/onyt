@@ -30,7 +30,7 @@ export default function SolutionsTab({ showToast, setConfirmModal }: SolutionsTa
       ]);
       setData(items || []);
       if (s) {
-        setGridTitle(s.solutionsGridTitle || 'Twelve powerful features to help your restaurant run better');
+        setGridTitle(s.solutionsGridTitle || 'Five core disciplines to help your brand grow');
         setGridDesc(
           s.solutionsGridDesc || 'Click on any feature card below to open its full specifications and details on a new page.'
         );
@@ -127,7 +127,7 @@ export default function SolutionsTab({ showToast, setConfirmModal }: SolutionsTa
                 type="text"
                 value={gridTitle}
                 onChange={(e) => setGridTitle(e.target.value)}
-                placeholder="Twelve powerful features to help your restaurant run better"
+                placeholder="Five core disciplines to help your brand grow"
                 className="w-full px-3 py-2 rounded-xl text-sm border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 focus:outline-none focus:ring-1 focus:ring-zinc-900 dark:focus:ring-zinc-100"
               />
             </div>
